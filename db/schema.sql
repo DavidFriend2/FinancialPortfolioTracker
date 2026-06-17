@@ -93,16 +93,6 @@ CREATE TABLE portfolio_tracker_schema.WATCHES
     PRIMARY KEY (WLIST_ID, STOCK)
 );
 
--- Create the WATCHES associative table
-CREATE TABLE portfolio_tracker_schema.WATCHES
-(
-    WLIST_ID BIGINT     NOT NULL,
-    CONSTRAINT FK_WATCH_LIST FOREIGN KEY (WLIST_ID) REFERENCES portfolio_tracker_schema.WATCH_LIST (LIST_ID),
-    STOCK    VARCHAR(5) NOT NULL,
-    CONSTRAINT FK_STOCK FOREIGN KEY (STOCK) REFERENCES portfolio_tracker_schema.STOCK (TICKER_SYMBOL),
-    PRIMARY KEY (WLIST_ID, STOCK)
-);
-
 -- Create the TRANSACTION table
 CREATE TYPE portfolio_tracker_schema.TRANSACTION_TYPE AS ENUM ('BUY', 'SELL');
 CREATE TABLE portfolio_tracker_schema.TRANSACTION
