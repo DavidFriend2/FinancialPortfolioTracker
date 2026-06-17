@@ -58,10 +58,10 @@ CREATE TABLE portfolio_tracker_schema.PORTFOLIO
 -- Create the WATCH_LIST table
 CREATE TABLE portfolio_tracker_schema.WATCH_LIST
 (
-    LIST_ID BIGSERIAL PRIMARY KEY,
-    OWNER_ID BIGINT NOT NULL,
+    LIST_ID    BIGSERIAL PRIMARY KEY,
+    OWNER_ID   BIGINT NOT NULL,
     CONSTRAINT FK_USER FOREIGN KEY (OWNER_ID) REFERENCES portfolio_tracker_schema.USER (USER_ID),
-    DATE_ADDED DATE NOT NULL DEFAULT NOW()
+    DATE_ADDED DATE   NOT NULL DEFAULT NOW()
 );
 
 -- Create the Administrator table with proper attributes
