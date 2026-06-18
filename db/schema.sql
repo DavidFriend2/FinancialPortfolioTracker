@@ -52,7 +52,7 @@ CREATE TABLE portfolio_tracker_schema.PORTFOLIO
     CASH_BALANCE NUMERIC(12, 2)                          NOT NULL DEFAULT 0 CHECK (CASH_BALANCE >= 0),
     TYPE         portfolio_tracker_schema.PORTFOLIO_TYPE NOT NULL DEFAULT 'TAXABLE',
     OWNER        BIGINT                                  NOT NULL,
-    CONSTRAINT FK_USER FOREIGN KEY (OWNER) REFERENCES portfolio_tracker_schema.USER (USER_ID)
+    CONSTRAINT FK_INVESTOR FOREIGN KEY (OWNER) REFERENCES portfolio_tracker_schema.INVESTOR (INVESTOR_ID)
 );
 
 -- Create the WATCH_LIST table
