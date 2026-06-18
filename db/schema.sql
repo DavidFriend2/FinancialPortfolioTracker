@@ -52,7 +52,7 @@ CREATE TABLE portfolio_tracker_schema.PORTFOLIO
     CASH_BALANCE NUMERIC(12, 2)                          NOT NULL DEFAULT 0 CHECK (CASH_BALANCE >= 0),
     TYPE         portfolio_tracker_schema.PORTFOLIO_TYPE NOT NULL DEFAULT 'TAXABLE',
     OWNER        BIGINT                                  NOT NULL,
-    CONSTRAINT FK_USER FOREIGN KEY (OWNER) REFERENCES portfolio_tracker_schema.USER (USER_ID)
+    CONSTRAINT FK_INVESTOR FOREIGN KEY (OWNER) REFERENCES portfolio_tracker_schema.INVESTOR (INVESTOR_ID)
 );
 
 -- Create the WATCH_LIST table
@@ -68,11 +68,52 @@ CREATE TABLE portfolio_tracker_schema.WATCH_LIST
 CREATE TABLE portfolio_tracker_schema.ADMINISTRATOR
 (
     ADMIN_ID      BIGSERIAL PRIMARY KEY,
-    USERNAME      VARCHAR(50)  NOT NULL UNIQUE CHECK (username ~ '^[A-Za-z0-9_-]+$' AND username ~ '[A-Za-z0-9]'),
-    EMAIL         VARCHAR(255) NOT NULL UNIQUE CHECK (email ~ '^[^@]+@[^@]+\.[^@]+$'),
+    USERNAME      VARCHAR(50)  NOT NULL UNIQUE CHECK (EMAIL ~ '^[A-Za-z0-9_-]+$' AND USERNAME ~ '[A-Za-z0-9]'),
+    EMAIL         VARCHAR(255) NOT NULL UNIQUE CHECK (EMAIL ~ '^[^@]+@[^@]+\.[^@]+$'),
     PASSWORD_HASH TEXT         NOT NULL
 );
 
--- Create the ENUM Transaction_Type (T_TYPE)
--- as a transaction type must have value buy or sell.
+-- Create the STOCK table
+CREATE TABLE portfolio_tracker_schema.STOCK
+(
+    TICKER_SYMBOL VARCHAR(5) PRIMARY KEY CHECK (TICKER_SYMBOL ~ '^[A-Z]{1,5}$'),
+    COMPANY_NAME  VARCHAR(250) NOT NULL,
+    EXCHANGE      VARCHAR(250) NOT NULL,
+    UPDATED_BY    BIGINT       NOT NULL,
+    CONSTRAINT FK_ADMIN FOREIGN KEY (UPDATED_BY) REFERENCES portfolio_tracker_schema.ADMINISTRATOR (ADMIN_ID)
+);
+
+-- Create the WATCHES associative table
+CREATE TABLE portfolio_tracker_schema.WATCHES
+(
+    WLIST_ID BIGINT     NOT NULL,
+    CONSTRAINT FK_WATCH_LIST FOREIGN KEY (WLIST_ID) REFERENCES portfolio_tracker_schema.WATCH_LIST (LIST_ID),
+    STOCK    VARCHAR(5) NOT NULL,
+    CONSTRAINT FK_STOCK FOREIGN KEY (STOCK) REFERENCES portfolio_tracker_schema.STOCK (TICKER_SYMBOL),
+    PRIMARY KEY (WLIST_ID, STOCK)
+);
+
+-- Create the TRANSACTION table
 CREATE TYPE portfolio_tracker_schema.TRANSACTION_TYPE AS ENUM ('BUY', 'SELL');
+CREATE TABLE portfolio_tracker_schema.TRANSACTION
+(
+    TRANSACTION_ID BIGSERIAL PRIMARY KEY,
+    COST           NUMERIC(12, 2) NOT NULL CHECK (COST > 0),
+    SHARES_QTY     BIGINT         NOT NULL CHECK (SHARES_QTY > 0),
+    DATE_TIME      TIMESTAMP      NOT NULL DEFAULT NOW(),
+    TYPE           portfolio_tracker_schema.TRANSACTION_TYPE,
+    PORTFOLIO_ID   BIGINT         NOT NULL,
+    CONSTRAINT FK_PORTFOLIO FOREIGN KEY (PORTFOLIO_ID) REFERENCES portfolio_tracker_schema.PORTFOLIO (PORTFOLIO_ID),
+    STOCK          VARCHAR(5)     NOT NULL,
+    CONSTRAINT FK_STOCK FOREIGN KEY (STOCK) REFERENCES portfolio_tracker_schema.STOCK (TICKER_SYMBOL)
+);
+
+-- Create the HISTORICAL_STOCK_PRICE table
+CREATE TABLE portfolio_tracker_schema.HISTORICAL_STOCK_PRICE
+(
+    STOCK_PRICE_ID BIGSERIAL PRIMARY KEY,
+    DATE_TIME      TIMESTAMP      NOT NULL DEFAULT NOW(),
+    PRICE          NUMERIC(12, 2) NOT NULL CHECK (PRICE > 0),
+    STOCK          VARCHAR(5)     NOT NULL,
+    CONSTRAINT FK_STOCK FOREIGN KEY (STOCK) REFERENCES portfolio_tracker_schema.STOCK (TICKER_SYMBOL)
+);
