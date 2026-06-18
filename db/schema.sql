@@ -68,7 +68,7 @@ CREATE TABLE portfolio_tracker_schema.WATCH_LIST
 CREATE TABLE portfolio_tracker_schema.ADMINISTRATOR
 (
     ADMIN_ID      BIGSERIAL PRIMARY KEY,
-    USERNAME      VARCHAR(50)  NOT NULL UNIQUE CHECK (EMAIL ~ '^[A-Za-z0-9_-]+$' AND USERNAME ~ '[A-Za-z0-9]'),
+    USERNAME      VARCHAR(50)  NOT NULL UNIQUE CHECK (USERNAME ~ '^[A-Za-z0-9_-]+$' AND USERNAME ~ '[A-Za-z0-9]'),
     EMAIL         VARCHAR(255) NOT NULL UNIQUE CHECK (EMAIL ~ '^[^@]+@[^@]+\.[^@]+$'),
     PASSWORD_HASH TEXT         NOT NULL
 );
