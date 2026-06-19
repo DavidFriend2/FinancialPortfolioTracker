@@ -1,705 +1,1295 @@
 -- Populates the portfolio_tracker tables with initial records
 
 -- USER is a keyword in Postgres, so the schema must be explicitly written.
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'JohnDoe', 'johndoe@gmail.com', 'AD56445DF'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'JaneDoe', 'janedoe9@gmail.com', 'AD56445E1'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'PennyCent', 'pc324@gmail.com', 'DD564C5DF'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'FrogLover', 'froglove2@gmail.com', 'CD56AA5DF'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'SparkFan', 'sparks54@gmail.com', 'ED56AA5EF'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'PizzaLover543', 'pizza5454@gmail.com', 'EEAACCDD5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'HotDogLover123', 'hd123@gmail.com', '13AACCDD5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'BlueTiger7465', 'bTigers@gmail.com', '13AADCDD6'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'CloudyLion', 'cloudylion@gmail.com', '33AACCDD5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'SweetStrawberry', 'strawberrysweet@gmail.com', 'A3AACCFD5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'BoxySquare', 'LotsOfBoxes@gmail.com', 'DDFACCDD5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'TriangularFish', 'triangularfish@gmail.com', '23AACCDD5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'LovelyTonic', 'lovelytonic@gmail.com', '43AABBED5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'PopcornCheese', 'popcorncheese@gmail.com', '13EC6CDD5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'GrandEagle', 'ge324@gmail.com', '13AACEFD5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'HumbleFalcon', 'humblefalcon3@gmail.com', '53AACCDC5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'NavyLover', 'navylove@gmail.com', 'B33243DC5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'ShipFan', 'shipsahoy@gmail.com', 'E3AACCDD6'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'AgileDeer', 'ad123@gmail.com', 'B3AACCDD7'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'LittleTomato', 'littletomate@gmail.com', 'D3AACCDD8'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'StrawberryShortcake', 'strawberrycakes@gmail.com', '93AAC1DD5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'BigCheese', 'cheesefan@gmail.com', '63ABCCDD5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'NePatriot', 'Patriots@gmail.com', '53AACCDD5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'Banshee3', 'banshee@gmail.com', '43AABCDC5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'MatchaTea', 'matchaTea@gmail.com', 'AADACCEF1'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'RamenLover', 'ramenlife@gmail.com', '43AADCDD5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'RocksAndStones', 'mineralfan@gmail.com', '54AACCDA5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'HardSkeleton', 'hardskeleton@gmail.com', '56AACCBD5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'RoughDiamond', 'pinkdiamond@gmail.com', '57AAACDD5'); 
-INSERT INTO portfolio_tracker_schema.USER VALUES(DEFAULT, 'ShinyCoal', 'shinycoal143@gmail.com', '59AAECDD5');
+INSERT INTO portfolio_tracker_schema.USER (username, email, password_hash)
+VALUES ('JohnDoe', 'johndoe@gmail.com', 'AD56445DF'),
+       ('JaneDoe', 'janedoe9@gmail.com', 'AD56445E1'),
+       ('PennyCent', 'pc324@gmail.com', 'DD564C5DF'),
+       ('FrogLover', 'froglove2@gmail.com', 'CD56AA5DF'),
+       ('SparkFan', 'sparks54@gmail.com', 'ED56AA5EF'),
+       ('PizzaLover543', 'pizza5454@gmail.com', 'EEAACCDD5'),
+       ('HotDogLover123', 'hd123@gmail.com', '13AACCDD5'),
+       ('BlueTiger7465', 'bTigers@gmail.com', '13AADCDD6'),
+       ('CloudyLion', 'cloudylion@gmail.com', '33AACCDD5'),
+       ('SweetStrawberry', 'strawberrysweet@gmail.com', 'A3AACCFD5'),
+       ('BoxySquare', 'LotsOfBoxes@gmail.com', 'DDFACCDD5'),
+       ('TriangularFish', 'triangularfish@gmail.com', '23AACCDD5'),
+       ('LovelyTonic', 'lovelytonic@gmail.com', '43AABBED5'),
+       ('PopcornCheese', 'popcorncheese@gmail.com', '13EC6CDD5'),
+       ('GrandEagle', 'ge324@gmail.com', '13AACEFD5'),
+       ('HumbleFalcon', 'humblefalcon3@gmail.com', '53AACCDC5'),
+       ('NavyLover', 'navylove@gmail.com', 'B33243DC5'),
+       ('ShipFan', 'shipsahoy@gmail.com', 'E3AACCDD6'),
+       ('AgileDeer', 'ad123@gmail.com', 'B3AACCDD7'),
+       ('LittleTomato', 'littletomate@gmail.com', 'D3AACCDD8'),
+       ('StrawberryShortcake', 'strawberrycakes@gmail.com', '93AAC1DD5'),
+       ('BigCheese', 'cheesefan@gmail.com', '63ABCCDD5'),
+       ('NePatriot', 'Patriots@gmail.com', '53AACCDD5'),
+       ('Banshee3', 'banshee@gmail.com', '43AABCDC5'),
+       ('MatchaTea', 'matchaTea@gmail.com', 'AADACCEF1'),
+       ('RamenLover', 'ramenlife@gmail.com', '43AADCDD5'),
+       ('RocksAndStones', 'mineralfan@gmail.com', '54AACCDA5'),
+       ('HardSkeleton', 'hardskeleton@gmail.com', '56AACCBD5'),
+       ('RoughDiamond', 'pinkdiamond@gmail.com', '57AAACDD5'),
+       ('ShinyCoal', 'shinycoal143@gmail.com', '59AAECDD5'),
+       ('user00', 'user00@gmail.com', '5431EBAEB'),
+       ('user01', 'user01@gmail.com', '58BC1CAE2'),
+       ('user02', 'user02@gmail.com', '1E2A99473'),
+       ('user03', 'user03@gmail.com', '2A9D2729D'),
+       ('user04', 'user04@gmail.com', '00B5AD15F'),
+       ('user05', 'user05@gmail.com', '7D7096522'),
+       ('user06', 'user06@gmail.com', '978CDADA9'),
+       ('user07', 'user07@gmail.com', 'C7A2C4ECC'),
+       ('user08', 'user08@gmail.com', '37430E335'),
+       ('user09', 'user09@gmail.com', 'DF33DB627'),
+       ('user10', 'user10@gmail.com', '4AC0C2C7B'),
+       ('user11', 'user11@gmail.com', 'E9F513B42'),
+       ('user12', 'user12@gmail.com', '445BAED42'),
+       ('user13', 'user13@gmail.com', '2766475F8'),
+       ('user14', 'user14@gmail.com', 'D0F037C61'),
+       ('user15', 'user15@gmail.com', '111F291B5'),
+       ('user16', 'user16@gmail.com', '06CD270EF'),
+       ('user17', 'user17@gmail.com', '1FF859318'),
+       ('user18', 'user18@gmail.com', '280C9B53E'),
+       ('user19', 'user19@gmail.com', '33807FC9D'),
+       ('user20', 'user20@gmail.com', '6F140D53A'),
+       ('user21', 'user21@gmail.com', '413FAAEB9'),
+       ('user22', 'user22@gmail.com', '323AB84E7'),
+       ('user23', 'user23@gmail.com', '753507641'),
+       ('user24', 'user24@gmail.com', 'BD4A7EEA3'),
+       ('user25', 'user25@gmail.com', '208371FE0'),
+       ('user26', 'user26@gmail.com', '3B5BB19E7'),
+       ('user27', 'user27@gmail.com', 'F969BBACE'),
+       ('user28', 'user28@gmail.com', '1D7826967'),
+       ('user29', 'user29@gmail.com', 'BA0091056');
 
 -- Populate the Administrators
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'JohnHammer', 'johnhammer@gmail.com', 'ABCDEF123'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'JaneHammer', 'janehammer@gmail.com', 'DECDEF735'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'JasonKeel', 'jasonkeel@gmail.com', 'CBCDEF775'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'JeanSmith', 'jeansmith@gmail.com', 'DBCDEF866'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'LeonVandertramp', 'leonvandertramp@gmail.com', 'ACCDEF327'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'BillPlaster', 'billplaster@gmail.com', '121DEF728'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'AlicePlace', 'aliceplace@gmail.com', '111DE4129'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'AndrewSteele', 'andrewsteele@gmail.com', '87CD3F12A'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'BrianValle', 'brianvalle@gmail.com', '434D2F12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'PeterPomegranate', 'peterpomegranate@gmail.com', '7BCD1F12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'LaurenSmith', 'laurensmith@gmail.com', '6BCD5F12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'PeterVidar', 'petervidar@gmail.com', '2BCD7F12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'MarieWright', 'mariewright@gmail.com', '4BCD8F12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'JacobBeauregard', 'jacobbeauregard@gmail.com', '5BCD2F12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'GerardFisher', 'gerardfisher@gmail.com', '2BCD6F12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'PamWilliams', 'pamwilliams@gmail.com', '1BCD5F12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'JohnBrown', 'johnbrown@gmail.com', '9BCD5F12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'JenniferDavis', 'jenniferdavis@gmail.com', '8BCDAF12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'ChristopherMiller', 'christophermiller@gmail.com', '7BCDCF12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'JohnJones', 'johnjones@gmail.com', '6BCD6F12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'JackSmith', 'jacksmith@gmail.com', '5BCD2F12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'WilsonHarris', 'wilsonharris@gmail.com', 'BBCD3F12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'WilliamMartin', 'williammartin@gmail.com', 'DBCDCF12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'ChloeFisher', 'chloefisher@gmail.com', 'EBCDAF12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'ReneeDupont', 'reneedupont@gmail.com', '4BCDDF12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'RudolfYork', 'rudolfyork@gmail.com', 'FBCDFF12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'HenryBaker', 'henrybaker@gmail.com', '1BC1CF12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'JoeTanner', 'joetanner@gmail.com', 'ABC1AF12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'JamesMartinez', 'jamesmartinez@gmail.com', 'EBC2AF12B'); 
-INSERT INTO portfolio_tracker_schema.ADMINISTRATOR VALUES(DEFAULT, 'EricKleiner', 'erickleiner@gmail.com', 'A3CD4F12B');
+INSERT INTO portfolio_tracker_schema.ADMINISTRATOR (username, email, password_hash)
+VALUES ('JohnHammer', 'johnhammer@gmail.com', 'ABCDEF123'),
+       ('JaneHammer', 'janehammer@gmail.com', 'DECDEF735'),
+       ('JasonKeel', 'jasonkeel@gmail.com', 'CBCDEF775'),
+       ('JeanSmith', 'jeansmith@gmail.com', 'DBCDEF866'),
+       ('LeonVandertramp', 'leonvandertramp@gmail.com', 'ACCDEF327'),
+       ('BillPlaster', 'billplaster@gmail.com', '121DEF728'),
+       ('AlicePlace', 'aliceplace@gmail.com', '111DE4129'),
+       ('AndrewSteele', 'andrewsteele@gmail.com', '87CD3F12A'),
+       ('BrianValle', 'brianvalle@gmail.com', '434D2F12B'),
+       ('PeterPomegranate', 'peterpomegranate@gmail.com', '7BCD1F12B'),
+       ('LaurenSmith', 'laurensmith@gmail.com', '6BCD5F12B'),
+       ('PeterVidar', 'petervidar@gmail.com', '2BCD7F12B'),
+       ('MarieWright', 'mariewright@gmail.com', '4BCD8F12B'),
+       ('JacobBeauregard', 'jacobbeauregard@gmail.com', '5BCD2F12B'),
+       ('GerardFisher', 'gerardfisher@gmail.com', '2BCD6F12B'),
+       ('PamWilliams', 'pamwilliams@gmail.com', '1BCD5F12B'),
+       ('JohnBrown', 'johnbrown@gmail.com', '9BCD5F12B'),
+       ('JenniferDavis', 'jenniferdavis@gmail.com', '8BCDAF12B'),
+       ('ChristopherMiller', 'christophermiller@gmail.com', '7BCDCF12B'),
+       ('JohnJones', 'johnjones@gmail.com', '6BCD6F12B'),
+       ('JackSmith', 'jacksmith@gmail.com', '5BCD2F12B'),
+       ('WilsonHarris', 'wilsonharris@gmail.com', 'BBCD3F12B'),
+       ('WilliamMartin', 'williammartin@gmail.com', 'DBCDCF12B'),
+       ('ChloeFisher', 'chloefisher@gmail.com', 'EBCDAF12B'),
+       ('ReneeDupont', 'reneedupont@gmail.com', '4BCDDF12B'),
+       ('RudolfYork', 'rudolfyork@gmail.com', 'FBCDFF12B'),
+       ('HenryBaker', 'henrybaker@gmail.com', '1BC1CF12B'),
+       ('JoeTanner', 'joetanner@gmail.com', 'ABC1AF12B'),
+       ('JamesMartinez', 'jamesmartinez@gmail.com', 'EBC2AF12B'),
+       ('EricKleiner', 'erickleiner@gmail.com', 'A3CD4F12B');
+
+-- Populate financial_advisor
+INSERT INTO portfolio_tracker_schema.financial_advisor (license_no, user_id)
+VALUES (7335770355, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'JohnDoe')),
+       (1747815846, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'JaneDoe')),
+       (3623544788, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'PennyCent')),
+       (3504258552, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'FrogLover')),
+       (6361646987, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'SparkFan')),
+       (5080121051, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'PizzaLover543')),
+       (4092003210, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'HotDogLover123')),
+       (5513468849, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'BlueTiger7465')),
+       (2118912324, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'CloudyLion')),
+       (6629595889, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'SweetStrawberry')),
+       (2142044339, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'BoxySquare')),
+       (9233111670, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'TriangularFish')),
+       (9329851556, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'LovelyTonic')),
+       (1035131279, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'PopcornCheese')),
+       (8764649345, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'GrandEagle')),
+       (5532181963, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'HumbleFalcon')),
+       (1053660295, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'NavyLover')),
+       (0593863968, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'ShipFan')),
+       (5236928982, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'AgileDeer')),
+       (7256176414, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'LittleTomato')),
+       (3610666784, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'StrawberryShortcake')),
+       (0748103436, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'BigCheese')),
+       (0661528324, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'NePatriot')),
+       (0432650774, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'Banshee3')),
+       (7812585145, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'MatchaTea')),
+       (0145245571, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'RamenLover')),
+       (3416116676, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'RocksAndStones')),
+       (2418902176, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'HardSkeleton')),
+       (1987711197, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'RoughDiamond')),
+       (5435137546, (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'ShinyCoal'));
 
 -- Populate Investor
--- Takes one USER_ID from USER to randomly populate INVESTOR
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-		
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-		
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-		
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-		
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-		
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-		
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
-
-INSERT INTO portfolio_tracker_schema.INVESTOR 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.INVESTOR) 
-		ORDER BY RANDOM() LIMIT 1), 
-		NULL);
+INSERT INTO portfolio_tracker_schema.investor (user_id, advised_by)
+VALUES ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user00'), 8764649345),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user01'), 1747815846),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user02'), 3504258552),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user03'), 3623544788),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user04'), 2118912324),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user05'), NULL),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user06'), 3416116676),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user07'), 5080121051),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user08'), 5080121051),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user09'), 3623544788),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user10'), 9329851556),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user11'), 1035131279),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user12'), 0661528324),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user13'), 0432650774),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user14'), 7256176414),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user15'), 1987711197),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user16'), 7256176414),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user17'), NULL),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user18'), 1987711197),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user19'), 7812585145),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user20'), 3623544788),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user21'), 9329851556),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user22'), 3610666784),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user23'), 4092003210),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user24'), 5236928982),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user25'), 2118912324),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user26'), 2142044339),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user27'), 3504258552),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user28'), 5532181963),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user29'), 7335770355);
 
 -- Populate Site Usage Log
--- Use same method as in INVESTOR to randomly populate SITE_USAGE_LOG.
--- TODO: Add Advisor Logs
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
+INSERT INTO portfolio_tracker_schema.site_usage_log (log_type, user_id, user_type)
+VALUES ('PAGE_VISIT', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user11'), 'INVESTOR'),
+       ('SESSION_START', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user16'), 'INVESTOR'),
+       ('LOGIN', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'BoxySquare'), 'ADVISOR'),
+       ('LOGIN', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user17'), 'INVESTOR'),
+       ('LOGIN', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user10'), 'INVESTOR'),
+       ('LOGIN', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user15'), 'INVESTOR'),
+       ('LOGIN', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user10'), 'INVESTOR'),
+       ('SESSION_START', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'MatchaTea'), 'ADVISOR'),
+       ('PAGE_VISIT', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'GrandEagle'), 'ADVISOR'),
+       ('SESSION_START', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'BoxySquare'), 'ADVISOR'),
+       ('SESSION_START', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user03'), 'INVESTOR'),
+       ('SESSION_START', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user02'), 'INVESTOR'),
+       ('PAGE_VISIT', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'ShipFan'), 'ADVISOR'),
+       ('LOGIN', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'FrogLover'), 'ADVISOR'),
+       ('LOGIN', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user26'), 'INVESTOR'),
+       ('LOGIN', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'PopcornCheese'), 'ADVISOR'),
+       ('LOGIN', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user26'), 'INVESTOR'),
+       ('LOGIN', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user26'), 'INVESTOR'),
+       ('LOGIN', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'JohnDoe'), 'ADVISOR'),
+       ('PAGE_VISIT', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user28'), 'INVESTOR'),
+       ('SESSION_START', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'ShinyCoal'), 'ADVISOR'),
+       ('PAGE_VISIT', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'BigCheese'), 'ADVISOR'),
+       ('SESSION_START', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'RoughDiamond'),
+        'ADVISOR'),
+       ('PAGE_VISIT', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'NePatriot'), 'ADVISOR'),
+       ('LOGIN', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'SparkFan'), 'ADVISOR'),
+       ('PAGE_VISIT', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user03'), 'INVESTOR'),
+       ('PAGE_VISIT', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'BigCheese'), 'ADVISOR'),
+       ('LOGIN', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user07'), 'INVESTOR'),
+       ('LOGIN', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'MatchaTea'), 'ADVISOR'),
+       ('PAGE_VISIT', (SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user16'), 'INVESTOR');
 
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'PAGE_VISIT', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
+-- Populate stock
+INSERT INTO portfolio_tracker_schema.stock (ticker_symbol, company_name, exchange, updated_by)
+VALUES ('AAPL', 'Apple Inc', 'NASDAQ',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'LaurenSmith')),
+       ('MSFT', 'Microsoft Corporation', 'NASDAQ',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'JacobBeauregard')),
+       ('AMZN', 'Amazon.com Inc', 'NASDAQ',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'BrianValle')),
+       ('GOOGL', 'Alphabet Inc Class A', 'NASDAQ',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'MarieWright')),
+       ('GOOG', 'Alphabet Inc Class C', 'NASDAQ',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'JackSmith')),
+       ('META', 'Meta Platforms Inc', 'NASDAQ',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'LaurenSmith')),
+       ('TSLA', 'Tesla Inc', 'NASDAQ',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'AlicePlace')),
+       ('NVDA', 'NVIDIA Corporation', 'NASDAQ',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'BillPlaster')),
+       ('NFLX', 'Netflix Inc', 'NASDAQ',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'JohnBrown')),
+       ('ADBE', 'Adobe Inc', 'NASDAQ',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'EricKleiner')),
+       ('ORCL', 'Oracle Corporation', 'NYSE',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'JoeTanner')),
+       ('CRM', 'Salesforce Inc', 'NYSE',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'LaurenSmith')),
+       ('INTC', 'Intel Corporation', 'NASDAQ',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'JamesMartinez')),
+       ('AMD', 'Advanced Micro Devices Inc', 'NASDAQ',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'GerardFisher')),
+       ('IBM', 'International Business Machines Corporation', 'NYSE',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'PeterVidar')),
+       ('CSCO', 'Cisco Systems Inc', 'NASDAQ',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'RudolfYork')),
+       ('QCOM', 'Qualcomm Incorporated', 'NASDAQ',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'ReneeDupont')),
+       ('AVGO', 'Broadcom Inc', 'NASDAQ',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'RudolfYork')),
+       ('TXN', 'Texas Instruments Incorporated', 'NASDAQ',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'ChristopherMiller')),
+       ('UBER', 'Uber Technologies Inc', 'NYSE',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'JaneHammer')),
+       ('LYFT', 'Lyft Inc', 'NASDAQ',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'JacobBeauregard')),
+       ('DIS', 'The Walt Disney Company', 'NYSE',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'AndrewSteele')),
+       ('NKE', 'Nike Inc', 'NYSE',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'JohnHammer')),
+       ('MCD', 'McDonald''s Corporation', 'NYSE',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'WilsonHarris')),
+       ('SBUX', 'Starbucks Corporation', 'NASDAQ',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'WilliamMartin')),
+       ('BA', 'Boeing Company', 'NYSE',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'WilliamMartin')),
+       ('GE', 'General Electric Company', 'NYSE',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'JacobBeauregard')),
+       ('JPM', 'JPMorgan Chase & Co', 'NYSE',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'JasonKeel')),
+       ('BAC', 'Bank of America Corporation', 'NYSE',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'WilliamMartin')),
+       ('V', 'Visa Inc', 'NYSE',
+        (SELECT admin_id FROM portfolio_tracker_schema.administrator WHERE username = 'JeanSmith'));
 
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'SESSION_START', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
+-- Populate historical_stock_price
+INSERT INTO portfolio_tracker_schema.historical_stock_price (date_time, price, stock)
+VALUES (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 297.22, 'AAPL'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 295.95, 'AAPL'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 299.24, 'AAPL'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 296.42, 'AAPL'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 291.13, 'AAPL'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 295.63, 'AAPL'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 291.58, 'AAPL'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 290.55, 'AAPL'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 301.54, 'AAPL'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 307.34, 'AAPL'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 311.23, 'AAPL'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 310.26, 'AAPL'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 315.20, 'AAPL'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 306.31, 'AAPL'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 312.06, 'AAPL'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 312.51, 'AAPL'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 310.85, 'AAPL'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 308.33, 'AAPL'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 308.82, 'AAPL'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 304.99, 'AAPL'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 302.25, 'AAPL'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 298.97, 'AAPL'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 377.90, 'MSFT'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 378.91, 'MSFT'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 393.83, 'MSFT'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 399.76, 'MSFT'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 390.74, 'MSFT'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 390.34, 'MSFT'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 397.36, 'MSFT'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 403.41, 'MSFT'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 411.74, 'MSFT'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 416.67, 'MSFT'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 428.05, 'MSFT'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 427.34, 'MSFT'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 441.31, 'MSFT'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 460.52, 'MSFT'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 450.24, 'MSFT'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 426.99, 'MSFT'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 412.67, 'MSFT'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 416.03, 'MSFT'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 418.57, 'MSFT'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 419.09, 'MSFT'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 421.06, 'MSFT'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 417.42, 'MSFT'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 242.97, 'AMZN'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 237.50, 'AMZN'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 246.00, 'AMZN'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 246.02, 'AMZN'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 238.55, 'AMZN'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 241.51, 'AMZN'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 238.00, 'AMZN'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 244.19, 'AMZN'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 245.22, 'AMZN'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 246.03, 'AMZN'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 253.79, 'AMZN'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 250.02, 'AMZN'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 256.52, 'AMZN'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 261.26, 'AMZN'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 270.64, 'AMZN'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 274.00, 'AMZN'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 271.85, 'AMZN'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 265.29, 'AMZN'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 266.32, 'AMZN'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 268.46, 'AMZN'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 265.01, 'AMZN'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 259.34, 'AMZN'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 367.55, 'GOOGL'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 363.79, 'GOOGL'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 373.25, 'GOOGL'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 369.35, 'GOOGL'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 359.68, 'GOOGL'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 357.77, 'GOOGL'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 356.38, 'GOOGL'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 364.26, 'GOOGL'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 363.31, 'GOOGL'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 368.53, 'GOOGL'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 372.19, 'GOOGL'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 358.99, 'GOOGL'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 361.85, 'GOOGL'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 376.37, 'GOOGL'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 380.34, 'GOOGL'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 390.13, 'GOOGL'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 388.83, 'GOOGL'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 388.88, 'GOOGL'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 382.97, 'GOOGL'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 387.66, 'GOOGL'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 388.91, 'GOOGL'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 387.66, 'GOOGL'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 365.99, 'GOOG'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 362.10, 'GOOG'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 371.10, 'GOOG'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 367.11, 'GOOG'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 358.16, 'GOOG'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 356.56, 'GOOG'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 353.32, 'GOOG'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 362.29, 'GOOG'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 361.17, 'GOOG'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 365.76, 'GOOG'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 369.27, 'GOOG'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 355.68, 'GOOG'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 358.39, 'GOOG'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 372.58, 'GOOG'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 376.43, 'GOOG'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 386.12, 'GOOG'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 384.83, 'GOOG'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 384.84, 'GOOG'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 379.38, 'GOOG'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 383.47, 'GOOG'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 384.90, 'GOOG'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 384.90, 'GOOG'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 574.03, 'META'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 567.58, 'META'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 600.21, 'META'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 593.48, 'META'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 566.98, 'META'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 568.43, 'META'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 570.98, 'META'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 584.59, 'META'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 585.39, 'META'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 593.00, 'META'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 627.57, 'META'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 622.98, 'META'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 597.63, 'META'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 600.47, 'META'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 632.51, 'META'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 635.29, 'META'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 635.26, 'META'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 612.34, 'META'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 610.26, 'META'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 607.38, 'META'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 605.06, 'META'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 602.61, 'META'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 394.80, 'TSLA'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 396.38, 'TSLA'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 404.66, 'TSLA'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 411.15, 'TSLA'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 406.43, 'TSLA'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 399.15, 'TSLA'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 381.59, 'TSLA'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 396.68, 'TSLA'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 408.95, 'TSLA'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 391.00, 'TSLA'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 418.45, 'TSLA'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 423.70, 'TSLA'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 423.74, 'TSLA'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 415.88, 'TSLA'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 435.79, 'TSLA'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 442.10, 'TSLA'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 440.36, 'TSLA'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 433.59, 'TSLA'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 426.01, 'TSLA'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 417.85, 'TSLA'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 417.26, 'TSLA'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 404.11, 'TSLA'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 210.15, 'NVDA'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 204.65, 'NVDA'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 207.41, 'NVDA'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 212.45, 'NVDA'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 205.19, 'NVDA'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 204.87, 'NVDA'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 200.42, 'NVDA'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 208.19, 'NVDA'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 208.64, 'NVDA'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 205.10, 'NVDA'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 218.66, 'NVDA'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 214.75, 'NVDA'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 222.82, 'NVDA'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 224.36, 'NVDA'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 211.14, 'NVDA'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 214.25, 'NVDA'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 212.60, 'NVDA'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 214.86, 'NVDA'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 215.33, 'NVDA'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 219.51, 'NVDA'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 223.47, 'NVDA'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 220.61, 'NVDA'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 77.33, 'NFLX'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 76.96, 'NFLX'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 78.72, 'NFLX'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 81.67, 'NFLX'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 80.34, 'NFLX'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 81.27, 'NFLX'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 82.00, 'NFLX'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 81.41, 'NFLX'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 82.64, 'NFLX'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 82.18, 'NFLX'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 81.56, 'NFLX'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 81.52, 'NFLX'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 83.33, 'NFLX'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 85.85, 'NFLX'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 86.02, 'NFLX'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 86.36, 'NFLX'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 87.35, 'NFLX'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 87.68, 'NFLX'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 88.60, 'NFLX'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 89.30, 'NFLX'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 88.09, 'NFLX'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 89.33, 'NFLX'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 196.13, 'ADBE'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 196.28, 'ADBE'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 207.32, 'ADBE'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 206.36, 'ADBE'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 204.02, 'ADBE'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 218.80, 'ADBE'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 233.38, 'ADBE'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 237.88, 'ADBE'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 244.99, 'ADBE'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 251.44, 'ADBE'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 258.42, 'ADBE'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 256.24, 'ADBE'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 262.11, 'ADBE'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 274.03, 'ADBE'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 259.21, 'ADBE'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 241.44, 'ADBE'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 238.24, 'ADBE'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 240.49, 'ADBE'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 244.76, 'ADBE'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 244.10, 'ADBE'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 253.37, 'ADBE'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 254.99, 'ADBE'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 185.28, 'ORCL'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 183.53, 'ORCL'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 188.33, 'ORCL'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 192.64, 'ORCL'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 184.13, 'ORCL'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 184.10, 'ORCL'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 201.26, 'ORCL'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 205.81, 'ORCL'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 211.82, 'ORCL'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 213.68, 'ORCL'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 236.34, 'ORCL'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 230.33, 'ORCL'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 244.58, 'ORCL'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 248.15, 'ORCL'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 225.78, 'ORCL'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 203.70, 'ORCL'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 190.96, 'ORCL'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 193.06, 'ORCL'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 192.08, 'ORCL'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 189.77, 'ORCL'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 188.16, 'ORCL'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 181.46, 'ORCL'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 153.20, 'CRM'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 155.02, 'CRM'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 161.71, 'CRM'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 164.55, 'CRM'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 165.89, 'CRM'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 166.45, 'CRM'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 170.92, 'CRM'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 175.35, 'CRM'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 182.55, 'CRM'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 185.66, 'CRM'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 188.75, 'CRM'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 190.61, 'CRM'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 200.84, 'CRM'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 209.60, 'CRM'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 191.10, 'CRM'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 176.17, 'CRM'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 177.51, 'CRM'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 179.08, 'CRM'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 180.07, 'CRM'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 176.31, 'CRM'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 180.10, 'CRM'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 179.42, 'CRM'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 134.19, 'INTC'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 121.10, 'INTC'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 117.05, 'INTC'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 127.86, 'INTC'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 124.57, 'INTC'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 116.96, 'INTC'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 107.04, 'INTC'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 107.92, 'INTC'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 110.27, 'INTC'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 99.17, 'INTC'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 111.78, 'INTC'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 112.71, 'INTC'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 107.93, 'INTC'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 109.33, 'INTC'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 114.68, 'INTC'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 120.89, 'INTC'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 121.77, 'INTC'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 123.52, 'INTC'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 119.84, 'INTC'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 118.50, 'INTC'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 118.96, 'INTC'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 110.80, 'INTC'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 531.64, 'AMD'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 512.48, 'AMD'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 507.29, 'AMD'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 547.26, 'AMD'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 511.57, 'AMD'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 488.45, 'AMD'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 452.40, 'AMD'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 475.51, 'AMD'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 490.33, 'AMD'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 466.38, 'AMD'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 523.20, 'AMD'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 542.52, 'AMD'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 521.54, 'AMD'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 510.13, 'AMD'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 516.10, 'AMD'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 518.09, 'AMD'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 495.54, 'AMD'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 503.89, 'AMD'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 467.51, 'AMD'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 449.59, 'AMD'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 447.58, 'AMD'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 414.05, 'AMD'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 249.72, 'IBM'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 262.35, 'IBM'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 270.81, 'IBM'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 268.71, 'IBM'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 272.24, 'IBM'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 274.85, 'IBM'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 272.36, 'IBM'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 277.49, 'IBM'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 280.82, 'IBM'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 284.84, 'IBM'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 301.77, 'IBM'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 305.63, 'IBM'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 329.23, 'IBM'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 320.42, 'IBM'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 297.80, 'IBM'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 264.22, 'IBM'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 255.20, 'IBM'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 250.69, 'IBM'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 253.84, 'IBM'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 252.97, 'IBM'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 225.00, 'IBM'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 222.33, 'IBM'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 119.64, 'CSCO'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 117.33, 'CSCO'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 119.57, 'CSCO'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 120.17, 'CSCO'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 121.10, 'CSCO'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 121.83, 'CSCO'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 118.80, 'CSCO'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 120.36, 'CSCO'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 124.15, 'CSCO'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 121.64, 'CSCO'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 130.00, 'CSCO'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 126.50, 'CSCO'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 128.00, 'CSCO'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 121.33, 'CSCO'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 120.42, 'CSCO'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 118.64, 'CSCO'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 119.67, 'CSCO'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 118.33, 'CSCO'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 120.41, 'CSCO'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 118.20, 'CSCO'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 114.35, 'CSCO'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 115.38, 'CSCO'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 227.89, 'QCOM'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 212.97, 'QCOM'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 214.07, 'QCOM'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 220.81, 'QCOM'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 211.72, 'QCOM'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 202.96, 'QCOM'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 191.20, 'QCOM'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 205.42, 'QCOM'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 217.77, 'QCOM'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 215.94, 'QCOM'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 242.57, 'QCOM'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 250.01, 'QCOM'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 240.84, 'QCOM'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 228.99, 'QCOM'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 251.02, 'QCOM'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 243.29, 'QCOM'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 233.40, 'QCOM'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 248.82, 'QCOM'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 238.16, 'QCOM'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 213.41, 'QCOM'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 202.51, 'QCOM'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 195.61, 'QCOM'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 407.53, 'AVGO'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 392.90, 'AVGO'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 376.71, 'AVGO'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 393.94, 'AVGO'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 382.07, 'AVGO'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 385.57, 'AVGO'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 372.10, 'AVGO'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 392.16, 'AVGO'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 396.60, 'AVGO'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 385.73, 'AVGO'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 418.91, 'AVGO'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 479.23, 'AVGO'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 481.57, 'AVGO'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 459.97, 'AVGO'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 446.77, 'AVGO'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 426.58, 'AVGO'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 421.86, 'AVGO'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 422.01, 'AVGO'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 414.14, 'AVGO'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 414.57, 'AVGO'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 417.76, 'AVGO'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 411.07, 'AVGO'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 320.95, 'TXN'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 301.88, 'TXN'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 305.71, 'TXN'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 313.34, 'TXN'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 301.12, 'TXN'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 297.10, 'TXN'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 282.01, 'TXN'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 288.63, 'TXN'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 290.90, 'TXN'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 285.06, 'TXN'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 305.37, 'TXN'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 308.59, 'TXN'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 308.12, 'TXN'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 293.20, 'TXN'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 305.68, 'TXN'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 315.95, 'TXN'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 317.45, 'TXN'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 324.89, 'TXN'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 309.21, 'TXN'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 298.39, 'TXN'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 304.88, 'TXN'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 302.31, 'TXN'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 71.75, 'UBER'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 70.91, 'UBER'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 73.25, 'UBER'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 72.85, 'UBER'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 68.85, 'UBER'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 69.55, 'UBER'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 68.61, 'UBER'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 70.38, 'UBER'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 70.06, 'UBER'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 70.71, 'UBER'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 72.21, 'UBER'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 71.69, 'UBER'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 71.62, 'UBER'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 73.77, 'UBER'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 70.40, 'UBER'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 70.92, 'UBER'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 70.73, 'UBER'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 70.12, 'UBER'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 71.82, 'UBER'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 73.61, 'UBER'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 74.60, 'UBER'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 74.09, 'UBER'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 14.27, 'LYFT'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 14.15, 'LYFT'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 14.28, 'LYFT'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 14.24, 'LYFT'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 13.54, 'LYFT'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 13.71, 'LYFT'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 13.39, 'LYFT'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 13.87, 'LYFT'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 14.02, 'LYFT'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 13.65, 'LYFT'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 14.12, 'LYFT'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 14.09, 'LYFT'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 14.11, 'LYFT'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 14.86, 'LYFT'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 14.11, 'LYFT'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 13.82, 'LYFT'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 13.70, 'LYFT'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 13.58, 'LYFT'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 13.90, 'LYFT'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 13.48, 'LYFT'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 13.35, 'LYFT'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 13.18, 'LYFT'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 103.74, 'DIS'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 100.86, 'DIS'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 101.28, 'DIS'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 101.69, 'DIS'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 100.04, 'DIS'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 100.34, 'DIS'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 98.61, 'DIS'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 99.33, 'DIS'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 98.87, 'DIS'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 99.71, 'DIS'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 99.34, 'DIS'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 99.39, 'DIS'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 101.41, 'DIS'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 102.85, 'DIS'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 101.83, 'DIS'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 103.73, 'DIS'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 104.18, 'DIS'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 103.28, 'DIS'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 103.00, 'DIS'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 103.58, 'DIS'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 104.08, 'DIS'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 102.29, 'DIS'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 45.17, 'NKE'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 44.19, 'NKE'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 45.04, 'NKE'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 45.20, 'NKE'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 44.93, 'NKE'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 45.96, 'NKE'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 43.96, 'NKE'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 44.65, 'NKE'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 43.23, 'NKE'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 42.98, 'NKE'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 43.62, 'NKE'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 43.81, 'NKE'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 43.73, 'NKE'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 45.93, 'NKE'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 46.23, 'NKE'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 47.37, 'NKE'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 45.98, 'NKE'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 44.94, 'NKE'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 44.67, 'NKE'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 44.39, 'NKE'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 44.19, 'NKE'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 42.42, 'NKE'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 279.32, 'MCD'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 283.82, 'MCD'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 287.93, 'MCD'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 286.12, 'MCD'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 284.81, 'MCD'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 284.77, 'MCD'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 282.52, 'MCD'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 282.25, 'MCD'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 277.78, 'MCD'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 279.84, 'MCD'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 272.72, 'MCD'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 273.29, 'MCD'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 276.36, 'MCD'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 276.11, 'MCD'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 279.20, 'MCD'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 277.97, 'MCD'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 280.92, 'MCD'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 279.26, 'MCD'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 282.27, 'MCD'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 284.18, 'MCD'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 280.27, 'MCD'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 280.80, 'MCD'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 100.88, 'SBUX'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 99.82, 'SBUX'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 101.68, 'SBUX'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 101.59, 'SBUX'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 103.04, 'SBUX'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 102.28, 'SBUX'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 98.76, 'SBUX'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 97.41, 'SBUX'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 94.82, 'SBUX'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 95.29, 'SBUX'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 94.14, 'SBUX'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 95.89, 'SBUX'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 95.51, 'SBUX'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 96.51, 'SBUX'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 99.16, 'SBUX'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 100.75, 'SBUX'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 102.10, 'SBUX'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 101.42, 'SBUX'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 103.11, 'SBUX'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 104.13, 'SBUX'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 106.50, 'SBUX'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 106.38, 'SBUX'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 221.39, 'BA'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 225.63, 'BA'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 227.49, 'BA'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 228.95, 'BA'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 219.05, 'BA'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 221.63, 'BA'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 209.00, 'BA'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 214.51, 'BA'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 215.92, 'BA'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 215.45, 'BA'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 217.42, 'BA'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 210.58, 'BA'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 217.70, 'BA'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 224.30, 'BA'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 231.15, 'BA'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 228.78, 'BA'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 224.30, 'BA'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 218.90, 'BA'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 219.02, 'BA'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 219.61, 'BA'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 222.20, 'BA'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 215.01, 'BA'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 357.83, 'GE'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 357.03, 'GE'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 351.73, 'GE'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 342.26, 'GE'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 335.30, 'GE'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 332.76, 'GE'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 318.71, 'GE'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 330.44, 'GE'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 322.04, 'GE'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 328.00, 'GE'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 327.65, 'GE'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 314.64, 'GE'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 317.72, 'GE'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 324.60, 'GE'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 323.76, 'GE'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 320.82, 'GE'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 317.21, 'GE'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 314.49, 'GE'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 302.84, 'GE'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 301.76, 'GE'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 300.17, 'GE'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 285.28, 'GE'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 328.65, 'JPM'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 333.46, 'JPM'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 331.14, 'JPM'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 319.40, 'JPM'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 320.72, 'JPM'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 313.49, 'JPM'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 309.14, 'JPM'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 312.70, 'JPM'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 311.11, 'JPM'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 312.37, 'JPM'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 310.89, 'JPM'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 300.85, 'JPM'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 300.96, 'JPM'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 296.58, 'JPM'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 299.31, 'JPM'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 296.73, 'JPM'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 299.28, 'JPM'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 306.74, 'JPM'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 306.38, 'JPM'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 303.00, 'JPM'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 301.98, 'JPM'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 295.70, 'JPM'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 56.34, 'BAC'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 56.53, 'BAC'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 56.84, 'BAC'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 55.87, 'BAC'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 56.02, 'BAC'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 55.16, 'BAC'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 54.54, 'BAC'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 54.42, 'BAC'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 53.63, 'BAC'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 53.83, 'BAC'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 54.17, 'BAC'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 52.40, 'BAC'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 52.48, 'BAC'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 51.51, 'BAC'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 51.60, 'BAC'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 50.77, 'BAC'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 51.10, 'BAC'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 52.20, 'BAC'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 51.80, 'BAC'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 51.49, 'BAC'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 51.23, 'BAC'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 50.70, 'BAC'),
+       (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 328.36, 'V'),
+       (TO_TIMESTAMP('2026-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 330.38, 'V'),
+       (TO_TIMESTAMP('2026-06-16 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 333.12, 'V'),
+       (TO_TIMESTAMP('2026-06-15 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 323.82, 'V'),
+       (TO_TIMESTAMP('2026-06-12 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 322.39, 'V'),
+       (TO_TIMESTAMP('2026-06-11 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 319.05, 'V'),
+       (TO_TIMESTAMP('2026-06-10 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 322.96, 'V'),
+       (TO_TIMESTAMP('2026-06-09 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 325.05, 'V'),
+       (TO_TIMESTAMP('2026-06-08 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 319.67, 'V'),
+       (TO_TIMESTAMP('2026-06-05 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 323.57, 'V'),
+       (TO_TIMESTAMP('2026-06-04 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 320.18, 'V'),
+       (TO_TIMESTAMP('2026-06-03 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 312.40, 'V'),
+       (TO_TIMESTAMP('2026-06-02 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 317.32, 'V'),
+       (TO_TIMESTAMP('2026-06-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 322.77, 'V'),
+       (TO_TIMESTAMP('2026-05-29 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 326.36, 'V'),
+       (TO_TIMESTAMP('2026-05-28 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 324.95, 'V'),
+       (TO_TIMESTAMP('2026-05-27 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 327.61, 'V'),
+       (TO_TIMESTAMP('2026-05-26 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 326.48, 'V'),
+       (TO_TIMESTAMP('2026-05-22 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 328.88, 'V'),
+       (TO_TIMESTAMP('2026-05-21 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 331.12, 'V'),
+       (TO_TIMESTAMP('2026-05-20 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 330.75, 'V'),
+       (TO_TIMESTAMP('2026-05-19 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 329.91, 'V');
 
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
+-- Populate portfolio
+INSERT INTO portfolio_tracker_schema.portfolio (name, cash_balance, type, owner)
+VALUES ('portfolio00', 4388, 'OTHER', (SELECT i.investor_id
+                                       FROM portfolio_tracker_schema.investor i
+                                                INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                       WHERE u.username = 'user00')),
+       ('portfolio01', 15819, 'EDUCATION', (SELECT i.investor_id
+                                            FROM portfolio_tracker_schema.investor i
+                                                     INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                            WHERE u.username = 'user01')),
+       ('portfolio02', 23789, 'OTHER', (SELECT i.investor_id
+                                        FROM portfolio_tracker_schema.investor i
+                                                 INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                        WHERE u.username = 'user02')),
+       ('portfolio03', 13586, 'EDUCATION', (SELECT i.investor_id
+                                            FROM portfolio_tracker_schema.investor i
+                                                     INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                            WHERE u.username = 'user03')),
+       ('portfolio04', 42165, 'OTHER', (SELECT i.investor_id
+                                        FROM portfolio_tracker_schema.investor i
+                                                 INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                        WHERE u.username = 'user04')),
+       ('portfolio05', 40753, 'RETIREMENT', (SELECT i.investor_id
+                                             FROM portfolio_tracker_schema.investor i
+                                                      INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                             WHERE u.username = 'user05')),
+       ('portfolio06', 30155, 'TAXABLE', (SELECT i.investor_id
+                                          FROM portfolio_tracker_schema.investor i
+                                                   INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                          WHERE u.username = 'user06')),
+       ('portfolio07', 39453, 'EDUCATION', (SELECT i.investor_id
+                                            FROM portfolio_tracker_schema.investor i
+                                                     INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                            WHERE u.username = 'user07')),
+       ('portfolio08', 27897, 'EDUCATION', (SELECT i.investor_id
+                                            FROM portfolio_tracker_schema.investor i
+                                                     INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                            WHERE u.username = 'user08')),
+       ('portfolio09', 28155, 'TAXABLE', (SELECT i.investor_id
+                                          FROM portfolio_tracker_schema.investor i
+                                                   INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                          WHERE u.username = 'user09')),
+       ('portfolio10', 34509, 'EDUCATION', (SELECT i.investor_id
+                                            FROM portfolio_tracker_schema.investor i
+                                                     INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                            WHERE u.username = 'user10')),
+       ('portfolio11', 31870, 'EDUCATION', (SELECT i.investor_id
+                                            FROM portfolio_tracker_schema.investor i
+                                                     INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                            WHERE u.username = 'user11')),
+       ('portfolio12', 12231, 'OTHER', (SELECT i.investor_id
+                                        FROM portfolio_tracker_schema.investor i
+                                                 INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                        WHERE u.username = 'user12')),
+       ('portfolio13', 30649, 'EDUCATION', (SELECT i.investor_id
+                                            FROM portfolio_tracker_schema.investor i
+                                                     INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                            WHERE u.username = 'user13')),
+       ('portfolio14', 9646, 'TAXABLE', (SELECT i.investor_id
+                                         FROM portfolio_tracker_schema.investor i
+                                                  INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                         WHERE u.username = 'user14')),
+       ('portfolio15', 21248, 'EDUCATION', (SELECT i.investor_id
+                                            FROM portfolio_tracker_schema.investor i
+                                                     INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                            WHERE u.username = 'user15')),
+       ('portfolio16', 19947, 'RETIREMENT', (SELECT i.investor_id
+                                             FROM portfolio_tracker_schema.investor i
+                                                      INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                             WHERE u.username = 'user16')),
+       ('portfolio17', 21759, 'RETIREMENT', (SELECT i.investor_id
+                                             FROM portfolio_tracker_schema.investor i
+                                                      INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                             WHERE u.username = 'user17')),
+       ('portfolio18', 5028, 'TAXABLE', (SELECT i.investor_id
+                                         FROM portfolio_tracker_schema.investor i
+                                                  INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                         WHERE u.username = 'user18')),
+       ('portfolio19', 17829, 'TAXABLE', (SELECT i.investor_id
+                                          FROM portfolio_tracker_schema.investor i
+                                                   INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                          WHERE u.username = 'user19')),
+       ('portfolio20', 3469, 'RETIREMENT', (SELECT i.investor_id
+                                            FROM portfolio_tracker_schema.investor i
+                                                     INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                            WHERE u.username = 'user20')),
+       ('portfolio21', 37041, 'TAXABLE', (SELECT i.investor_id
+                                          FROM portfolio_tracker_schema.investor i
+                                                   INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                          WHERE u.username = 'user21')),
+       ('portfolio22', 12312, 'EDUCATION', (SELECT i.investor_id
+                                            FROM portfolio_tracker_schema.investor i
+                                                     INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                            WHERE u.username = 'user22')),
+       ('portfolio23', 8442, 'RETIREMENT', (SELECT i.investor_id
+                                            FROM portfolio_tracker_schema.investor i
+                                                     INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                            WHERE u.username = 'user23')),
+       ('portfolio24', 4896, 'RETIREMENT', (SELECT i.investor_id
+                                            FROM portfolio_tracker_schema.investor i
+                                                     INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                            WHERE u.username = 'user24')),
+       ('portfolio25', 3958, 'RETIREMENT', (SELECT i.investor_id
+                                            FROM portfolio_tracker_schema.investor i
+                                                     INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                            WHERE u.username = 'user25')),
+       ('portfolio26', 49687, 'TAXABLE', (SELECT i.investor_id
+                                          FROM portfolio_tracker_schema.investor i
+                                                   INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                          WHERE u.username = 'user26')),
+       ('portfolio27', 8041, 'TAXABLE', (SELECT i.investor_id
+                                         FROM portfolio_tracker_schema.investor i
+                                                  INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                         WHERE u.username = 'user27')),
+       ('portfolio28', 21772, 'OTHER', (SELECT i.investor_id
+                                        FROM portfolio_tracker_schema.investor i
+                                                 INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                        WHERE u.username = 'user28')),
+       ('portfolio29', 10144, 'TAXABLE', (SELECT i.investor_id
+                                          FROM portfolio_tracker_schema.investor i
+                                                   INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
+                                          WHERE u.username = 'user29'));
 
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'PAGE_VISIT', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
+-- Populate watch_list
+INSERT INTO portfolio_tracker_schema.watch_list (owner_id)
+VALUES ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user03')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'LittleTomato')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user19')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'NavyLover')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'TriangularFish')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'HotDogLover123')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user07')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user28')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user05')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'LittleTomato')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user25')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'LovelyTonic')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'RocksAndStones')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user29')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'BigCheese')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user13')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user27')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'SweetStrawberry')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user14')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user02')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'BoxySquare')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user11')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user14')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'Banshee3')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'PopcornCheese')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'SparkFan')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user13')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user06')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user16')),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user11'));
 
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
+-- Populate watches
+INSERT INTO portfolio_tracker_schema.watches (wlist_id, stock)
+VALUES ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       ((SELECT w.list_id
+         FROM portfolio_tracker_schema.watch_list w
+                  INNER JOIN portfolio_tracker_schema.user u ON u.user_id = w.owner_id
+         ORDER BY RANDOM()
+         LIMIT 1), (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1));
 
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'PAGE_VISIT', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'PAGE_VISIT', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'SESSION_START', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'SESSION_START', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'SESSION_START', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'SESSION_START', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-INSERT INTO portfolio_tracker_schema.SITE_USAGE_LOG 
-	VALUES(DEFAULT, DEFAULT, 'LOGIN', 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT USER_ID FROM portfolio_tracker_schema.SITE_USAGE_LOG) 
-		ORDER BY RANDOM() LIMIT 1), 
-		'INVESTOR');
-
-
--- Populate Transaction
--- TODO: Must wait for stocks to be done.
-
--- Populate Watch List
--- Use the same method as INVESTOR to populate owner_id randomly.
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST) 
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST) 
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST) 
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
-INSERT INTO portfolio_tracker_schema.WATCH_LIST 
-	VALUES(DEFAULT, 
-		(SELECT USER_ID FROM portfolio_tracker_schema.USER WHERE USER_ID NOT IN 
-		(SELECT OWNER_ID FROM portfolio_tracker_schema.WATCH_LIST)
-		ORDER BY RANDOM() LIMIT 1), 
-		DEFAULT);
-
--- Populate Watches
--- TODO: Wait for Stock to be populated.
+-- Populate transaction
+INSERT INTO portfolio_tracker_schema.transaction (cost, shares_qty, type, portfolio_id, stock)
+VALUES (1240, 4, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (1701, 7, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (270, 2, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (1482, 3, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (3332, 7, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (990, 2, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (1376, 4, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (922, 2, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (3536, 8, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (1309, 7, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (852, 3, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (365, 1, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (1421, 7, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (2233, 7, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (582, 3, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (1512, 4, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (1320, 8, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (2000, 10, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (4480, 10, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (233, 1, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (650, 2, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (3339, 7, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (192, 8, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (2814, 6, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (1776, 4, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (3073, 7, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (256, 8, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (917, 7, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (1804, 4, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (968, 2, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1));
