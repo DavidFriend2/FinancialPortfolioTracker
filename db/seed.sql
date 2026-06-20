@@ -924,123 +924,123 @@ VALUES (TO_TIMESTAMP('2026-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS'), 297.22, 'A
 
 -- Populate portfolio
 INSERT INTO portfolio_tracker_schema.portfolio (name, cash_balance, type, owner)
-VALUES ('portfolio00', 4388, 'OTHER', (SELECT i.investor_id
+VALUES ('portfolio00', 4388, 'OTHER', (SELECT i.user_id
                                        FROM portfolio_tracker_schema.investor i
                                                 INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                        WHERE u.username = 'user00')),
-       ('portfolio01', 15819, 'EDUCATION', (SELECT i.investor_id
+       ('portfolio01', 15819, 'EDUCATION', (SELECT i.user_id
                                             FROM portfolio_tracker_schema.investor i
                                                      INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                             WHERE u.username = 'user01')),
-       ('portfolio02', 23789, 'OTHER', (SELECT i.investor_id
+       ('portfolio02', 23789, 'OTHER', (SELECT i.user_id
                                         FROM portfolio_tracker_schema.investor i
                                                  INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                         WHERE u.username = 'user02')),
-       ('portfolio03', 13586, 'EDUCATION', (SELECT i.investor_id
+       ('portfolio03', 13586, 'EDUCATION', (SELECT i.user_id
                                             FROM portfolio_tracker_schema.investor i
                                                      INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                             WHERE u.username = 'user03')),
-       ('portfolio04', 42165, 'OTHER', (SELECT i.investor_id
+       ('portfolio04', 42165, 'OTHER', (SELECT i.user_id
                                         FROM portfolio_tracker_schema.investor i
                                                  INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                         WHERE u.username = 'user04')),
-       ('portfolio05', 40753, 'RETIREMENT', (SELECT i.investor_id
+       ('portfolio05', 40753, 'RETIREMENT', (SELECT i.user_id
                                              FROM portfolio_tracker_schema.investor i
                                                       INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                              WHERE u.username = 'user05')),
-       ('portfolio06', 30155, 'TAXABLE', (SELECT i.investor_id
+       ('portfolio06', 30155, 'TAXABLE', (SELECT i.user_id
                                           FROM portfolio_tracker_schema.investor i
                                                    INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                           WHERE u.username = 'user06')),
-       ('portfolio07', 39453, 'EDUCATION', (SELECT i.investor_id
+       ('portfolio07', 39453, 'EDUCATION', (SELECT i.user_id
                                             FROM portfolio_tracker_schema.investor i
                                                      INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                             WHERE u.username = 'user07')),
-       ('portfolio08', 27897, 'EDUCATION', (SELECT i.investor_id
+       ('portfolio08', 27897, 'EDUCATION', (SELECT i.user_id
                                             FROM portfolio_tracker_schema.investor i
                                                      INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                             WHERE u.username = 'user08')),
-       ('portfolio09', 28155, 'TAXABLE', (SELECT i.investor_id
+       ('portfolio09', 28155, 'TAXABLE', (SELECT i.user_id
                                           FROM portfolio_tracker_schema.investor i
                                                    INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                           WHERE u.username = 'user09')),
-       ('portfolio10', 34509, 'EDUCATION', (SELECT i.investor_id
+       ('portfolio10', 34509, 'EDUCATION', (SELECT i.user_id
                                             FROM portfolio_tracker_schema.investor i
                                                      INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                             WHERE u.username = 'user10')),
-       ('portfolio11', 31870, 'EDUCATION', (SELECT i.investor_id
+       ('portfolio11', 31870, 'EDUCATION', (SELECT i.user_id
                                             FROM portfolio_tracker_schema.investor i
                                                      INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                             WHERE u.username = 'user11')),
-       ('portfolio12', 12231, 'OTHER', (SELECT i.investor_id
+       ('portfolio12', 12231, 'OTHER', (SELECT i.user_id
                                         FROM portfolio_tracker_schema.investor i
                                                  INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                         WHERE u.username = 'user12')),
-       ('portfolio13', 30649, 'EDUCATION', (SELECT i.investor_id
+       ('portfolio13', 30649, 'EDUCATION', (SELECT i.user_id
                                             FROM portfolio_tracker_schema.investor i
                                                      INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                             WHERE u.username = 'user13')),
-       ('portfolio14', 9646, 'TAXABLE', (SELECT i.investor_id
+       ('portfolio14', 9646, 'TAXABLE', (SELECT i.user_id
                                          FROM portfolio_tracker_schema.investor i
                                                   INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                          WHERE u.username = 'user14')),
-       ('portfolio15', 21248, 'EDUCATION', (SELECT i.investor_id
+       ('portfolio15', 21248, 'EDUCATION', (SELECT i.user_id
                                             FROM portfolio_tracker_schema.investor i
                                                      INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                             WHERE u.username = 'user15')),
-       ('portfolio16', 19947, 'RETIREMENT', (SELECT i.investor_id
+       ('portfolio16', 19947, 'RETIREMENT', (SELECT i.user_id
                                              FROM portfolio_tracker_schema.investor i
                                                       INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                              WHERE u.username = 'user16')),
-       ('portfolio17', 21759, 'RETIREMENT', (SELECT i.investor_id
+       ('portfolio17', 21759, 'RETIREMENT', (SELECT i.user_id
                                              FROM portfolio_tracker_schema.investor i
                                                       INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                              WHERE u.username = 'user17')),
-       ('portfolio18', 5028, 'TAXABLE', (SELECT i.investor_id
+       ('portfolio18', 5028, 'TAXABLE', (SELECT i.user_id
                                          FROM portfolio_tracker_schema.investor i
                                                   INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                          WHERE u.username = 'user18')),
-       ('portfolio19', 17829, 'TAXABLE', (SELECT i.investor_id
+       ('portfolio19', 17829, 'TAXABLE', (SELECT i.user_id
                                           FROM portfolio_tracker_schema.investor i
                                                    INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                           WHERE u.username = 'user19')),
-       ('portfolio20', 3469, 'RETIREMENT', (SELECT i.investor_id
+       ('portfolio20', 3469, 'RETIREMENT', (SELECT i.user_id
                                             FROM portfolio_tracker_schema.investor i
                                                      INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                             WHERE u.username = 'user20')),
-       ('portfolio21', 37041, 'TAXABLE', (SELECT i.investor_id
+       ('portfolio21', 37041, 'TAXABLE', (SELECT i.user_id
                                           FROM portfolio_tracker_schema.investor i
                                                    INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                           WHERE u.username = 'user21')),
-       ('portfolio22', 12312, 'EDUCATION', (SELECT i.investor_id
+       ('portfolio22', 12312, 'EDUCATION', (SELECT i.user_id
                                             FROM portfolio_tracker_schema.investor i
                                                      INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                             WHERE u.username = 'user22')),
-       ('portfolio23', 8442, 'RETIREMENT', (SELECT i.investor_id
+       ('portfolio23', 8442, 'RETIREMENT', (SELECT i.user_id
                                             FROM portfolio_tracker_schema.investor i
                                                      INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                             WHERE u.username = 'user23')),
-       ('portfolio24', 4896, 'RETIREMENT', (SELECT i.investor_id
+       ('portfolio24', 4896, 'RETIREMENT', (SELECT i.user_id
                                             FROM portfolio_tracker_schema.investor i
                                                      INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                             WHERE u.username = 'user24')),
-       ('portfolio25', 3958, 'RETIREMENT', (SELECT i.investor_id
+       ('portfolio25', 3958, 'RETIREMENT', (SELECT i.user_id
                                             FROM portfolio_tracker_schema.investor i
                                                      INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                             WHERE u.username = 'user25')),
-       ('portfolio26', 49687, 'TAXABLE', (SELECT i.investor_id
+       ('portfolio26', 49687, 'TAXABLE', (SELECT i.user_id
                                           FROM portfolio_tracker_schema.investor i
                                                    INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                           WHERE u.username = 'user26')),
-       ('portfolio27', 8041, 'TAXABLE', (SELECT i.investor_id
+       ('portfolio27', 8041, 'TAXABLE', (SELECT i.user_id
                                          FROM portfolio_tracker_schema.investor i
                                                   INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                          WHERE u.username = 'user27')),
-       ('portfolio28', 21772, 'OTHER', (SELECT i.investor_id
+       ('portfolio28', 21772, 'OTHER', (SELECT i.user_id
                                         FROM portfolio_tracker_schema.investor i
                                                  INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                         WHERE u.username = 'user28')),
-       ('portfolio29', 10144, 'TAXABLE', (SELECT i.investor_id
+       ('portfolio29', 10144, 'TAXABLE', (SELECT i.user_id
                                           FROM portfolio_tracker_schema.investor i
                                                    INNER JOIN portfolio_tracker_schema.user u ON i.user_id = u.user_id
                                           WHERE u.username = 'user29'));
