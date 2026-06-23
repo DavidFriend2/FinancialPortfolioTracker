@@ -5,8 +5,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.models.models import SiteUsageLog
-from app.schemas.schemas import SiteUsageLogCreate, SiteUsageLogOut
+from app.models import SiteUsageLog
+from app.schemas import SiteUsageLogCreate, SiteUsageLogOut
 
 router = APIRouter(prefix="/site-logs", tags=["Site Usage Logs"])
 

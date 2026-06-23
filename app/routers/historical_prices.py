@@ -5,8 +5,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.models.models import HistoricalStockPrice
-from app.schemas.schemas import HistoricalStockPriceCreate, HistoricalStockPriceOut
+from app.models import HistoricalStockPrice
+from app.schemas import HistoricalStockPriceCreate, HistoricalStockPriceOut
 
 router = APIRouter(prefix="/historical-prices", tags=["Historical Stock Prices"])
 

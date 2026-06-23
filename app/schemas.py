@@ -6,7 +6,18 @@ from typing import Optional
 from pydantic import BaseModel, EmailStr, field_validator
 import re
 
-from app.models.models import LogType, UserType, PortfolioType, TransactionType
+from app.models import LogType, UserType, PortfolioType, TransactionType
+
+
+# ── Authentication ─────────────────────────────────────────────────────────────
+
+class LoginIn(BaseModel):
+    username: str
+    password: str
+
+
+class LoginOut(BaseModel):
+    token: str
 
 
 # ── User ───────────────────────────────────────────────────────────────────────
@@ -66,35 +77,6 @@ class InvestorUpdate(BaseModel):
 class InvestorOut(BaseModel):
     user_id: int
     advised_by: Optional[int]
-
-    model_config = {"from_attributes": True}
-
-
-# ── Administrator ──────────────────────────────────────────────────────────────
-
-class AdminCreate(BaseModel):
-    username: str
-    email: EmailStr
-    password_hash: str
-
-    @field_validator("username")
-    @classmethod
-    def validate_username(cls, v: str) -> str:
-        if not re.match(r'^[A-Za-z0-9_-]+$', v) or not re.search(r'[A-Za-z0-9]', v):
-            raise ValueError("Username must contain only alphanumeric characters, underscores, or hyphens")
-        return v
-
-
-class AdminUpdate(BaseModel):
-    username: Optional[str] = None
-    email: Optional[EmailStr] = None
-    password_hash: Optional[str] = None
-
-
-class AdminOut(BaseModel):
-    admin_id: int
-    username: str
-    email: str
 
     model_config = {"from_attributes": True}
 
