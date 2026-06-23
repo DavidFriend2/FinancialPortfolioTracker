@@ -5,8 +5,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.models.models import Transaction
-from app.schemas.schemas import TransactionCreate, TransactionOut
+from app.models import Transaction
+from app.schemas import TransactionCreate, TransactionOut
 
 router = APIRouter(prefix="/transactions", tags=["Transactions"])
 

@@ -8,7 +8,6 @@ from sqlalchemy import (
 from sqlalchemy.orm import DeclarativeBase, relationship
 from sqlalchemy.sql import func
 
-
 SCHEMA = "portfolio_tracker_schema"
 
 
@@ -111,7 +110,8 @@ class Portfolio(Base):
     portfolio_id = Column("portfolio_id", BigInteger, primary_key=True, autoincrement=True)
     name = Column("name", String(250), nullable=False)
     cash_balance = Column("cash_balance", Numeric(12, 2), nullable=False, default=0)
-    type = Column("type", Enum(PortfolioType, schema=SCHEMA, name="portfolio_type"), nullable=False, default=PortfolioType.TAXABLE)
+    type = Column("type", Enum(PortfolioType, schema=SCHEMA, name="portfolio_type"), nullable=False,
+                  default=PortfolioType.TAXABLE)
     owner = Column("owner", BigInteger, ForeignKey(f"{SCHEMA}.investor.user_id"), nullable=False)
 
     owner_investor = relationship("Investor", back_populates="portfolios")
@@ -131,9 +131,9 @@ class Stock(Base):
     updated_by = Column("updated_by", BigInteger, ForeignKey(f"{SCHEMA}.administrator.admin_id"), nullable=False)
 
     updated_by_admin = relationship("Administrator", back_populates="stocks")
-    transactions = relationship("Transaction", back_populates="stock")
-    price_history = relationship("HistoricalStockPrice", back_populates="stock")
-    watches = relationship("Watches", back_populates="stock")
+    transactions = relationship("Transaction", back_populates="stock_ref")
+    price_history = relationship("HistoricalStockPrice", back_populates="stock_ref")
+    watches = relationship("Watches", back_populates="stock_ref")
 
 
 class Transaction(Base):

@@ -5,8 +5,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.models.models import FinancialAdvisor
-from app.schemas.schemas import FinancialAdvisorCreate, FinancialAdvisorOut
+from app.models import FinancialAdvisor
+from app.schemas import FinancialAdvisorCreate, FinancialAdvisorOut
 
 router = APIRouter(prefix="/advisors", tags=["Financial Advisors"])
 

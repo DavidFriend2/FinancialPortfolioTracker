@@ -5,8 +5,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.models.models import Portfolio
-from app.schemas.schemas import PortfolioCreate, PortfolioUpdate, PortfolioOut
+from app.models import Portfolio
+from app.schemas import PortfolioCreate, PortfolioUpdate, PortfolioOut
 
 router = APIRouter(prefix="/portfolios", tags=["Portfolios"])
 
