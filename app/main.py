@@ -1,6 +1,7 @@
 """ Main entry point for the portfolio tracker API """
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from app.routers import (
     db_connection,
     users,
@@ -16,6 +17,14 @@ from app.routers import (
 )
 
 app = FastAPI(title="Financial Portfolio Tracker API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(db_connection.router)
 app.include_router(users.router)
