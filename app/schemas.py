@@ -9,7 +9,7 @@ import re
 from app.models import LogType, PortfolioType, TransactionType
 
 
-# ── Authentication ─────────────────────────────────────────────────────────────
+# ── Authentication ─────────────────────────────────────text(────────────────────────
 
 class LoginIn(BaseModel):
     username: str
@@ -17,6 +17,9 @@ class LoginIn(BaseModel):
 
 
 class LoginOut(BaseModel):
+    user_id: int
+    username: str
+    role: str
     token: str
 
 

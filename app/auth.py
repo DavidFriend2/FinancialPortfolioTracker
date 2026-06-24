@@ -9,7 +9,7 @@ from sqlalchemy import text, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.models import User
+from app.models import User, UserType, Investor
 
 SECRET_KEY = 'cs4604'
 ALGORITHM = 'HS256'
@@ -36,6 +36,25 @@ async def authenticate(username: str, password: str, db: AsyncSession = Depends(
         return None
 
     return user
+
+# Finds the user type for the provided generic user entity
+async def get_user_type(user: User, db: AsyncSession = Depends(get_db)):
+    # User is an administrator
+    if user.is_admin:
+        return UserType.ADMIN
+
+    # Determine whether the user is an investor
+    result = await db.execute(
+        select(Investor).from_statement(text(
+            'SELECT * FROM portfolio_tracker_schema.investor WHERE user_id = :user_id'
+        )),
+        {'user_id': user.user_id}
+    )
+    if result.scalar_one_or_none() is not None:
+        return UserType.INVESTOR
+
+    # User is an advisor if it is not an admin or investor
+    return UserType.ADVISOR
 
 
 # Generates a JWT encoded with the provided data

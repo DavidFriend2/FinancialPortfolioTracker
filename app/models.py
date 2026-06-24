@@ -23,6 +23,12 @@ class LogType(str, enum.Enum):
     SESSION_START = "SESSION_START"
 
 
+class UserType(str, enum.Enum):
+    INVESTOR = "INVESTOR"
+    ADVISOR = "ADVISOR"
+    ADMIN = "ADMIN"
+
+
 class PortfolioType(str, enum.Enum):
     TAXABLE = "TAXABLE"
     RETIREMENT = "RETIREMENT"
