@@ -181,7 +181,13 @@ VALUES ('JohnDoe', 'johndoe@gmail.com',
        ('JamesMartinez', 'jamesmartinez@gmail.com',
         '$argon2id$v=19$m=65536,t=3,p=4$q44kDL3hXOmrLDctyURJlA$HDots1DayDVQCMkdSR0uHi/pS2iibL/EnnJDk9yRY18', TRUE),
        ('EricKleiner', 'erickleiner@gmail.com',
-        '$argon2id$v=19$m=65536,t=3,p=4$1d2FPuEyDNprAQlZh1Gq0A$dyZqUjYVVN524Qc/MxHr3ealy0eMw2A8JADZSacnYdg', TRUE);
+        '$argon2id$v=19$m=65536,t=3,p=4$1d2FPuEyDNprAQlZh1Gq0A$dyZqUjYVVN524Qc/MxHr3ealy0eMw2A8JADZSacnYdg', TRUE),
+       ('investor', 'investor@gmail.com',
+        '$argon2id$v=19$m=65536,t=3,p=4$BEXCrD0y+UieNk3ygT240Q$3dhGnLUuPUBFZCHaFZ4h6cS34IZrpTnqAJTbHRXiObI', FALSE),
+       ('advisor', 'advisor@gmail.com',
+        '$argon2id$v=19$m=65536,t=3,p=4$HtVw4LX5PIz/iWCkPk+jvQ$zbycHAFGKzyHqvRgq2Jn2TdQVRPiJYMRW5w5cKFwKjE', FALSE),
+       ('admin', 'admin@gmail.com',
+        '$argon2id$v=19$m=65536,t=3,p=4$o2UKFHf6XvHb8IY2xeNNyQ$TY4hscOQOAqJaJEaQvErZYYrJliYcbXhxTmX/Q8Sw8w', TRUE);
 
 -- Populate financial_advisor
 INSERT INTO portfolio_tracker_schema.financial_advisor (user_id, license_no)
@@ -214,7 +220,8 @@ VALUES ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'Joh
        ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'RocksAndStones'), 7873591501),
        ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'HardSkeleton'), 7131094711),
        ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'RoughDiamond'), 0092746719),
-       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'ShinyCoal'), 7389475000);
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'ShinyCoal'), 7389475000),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'advisor'), 1234567890);
 
 -- Populate Investor
 INSERT INTO portfolio_tracker_schema.investor (user_id, advisor_id)
@@ -274,7 +281,9 @@ VALUES ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'use
        ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user28'),
         (SELECT user_id FROM portfolio_tracker_schema.financial_advisor WHERE license_no = 0891425255)),
        ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'user29'),
-        (SELECT user_id FROM portfolio_tracker_schema.financial_advisor WHERE license_no = 3464782844));
+        (SELECT user_id FROM portfolio_tracker_schema.financial_advisor WHERE license_no = 3464782844)),
+       ((SELECT user_id FROM portfolio_tracker_schema.user WHERE username = 'investor'),
+        (SELECT user_id FROM portfolio_tracker_schema.financial_advisor WHERE license_no = 1234567890));
 
 -- Populate Site Usage Log
 INSERT INTO portfolio_tracker_schema.site_usage_log (log_type, user_id)

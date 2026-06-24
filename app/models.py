@@ -3,7 +3,7 @@
 import enum
 from sqlalchemy import (
     BigInteger, CheckConstraint, Column, Date, DateTime, Enum,
-    ForeignKey, Numeric, String, Text
+    ForeignKey, Numeric, String, Text, Boolean
 )
 from sqlalchemy.orm import DeclarativeBase, relationship
 from sqlalchemy.sql import func
@@ -26,6 +26,7 @@ class LogType(str, enum.Enum):
 class UserType(str, enum.Enum):
     INVESTOR = "INVESTOR"
     ADVISOR = "ADVISOR"
+    ADMIN = "ADMIN"
 
 
 class PortfolioType(str, enum.Enum):
@@ -54,6 +55,7 @@ class User(Base):
     username = Column("username", String(50), nullable=False, unique=True)
     email = Column("email", String(255), nullable=False, unique=True)
     password_hash = Column("password_hash", Text, nullable=False)
+    is_admin = Column("is_admin", Boolean)
 
     investor = relationship("Investor", back_populates="user", uselist=False)
     advisor = relationship("FinancialAdvisor", back_populates="user", uselist=False)
