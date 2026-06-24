@@ -6,7 +6,7 @@ from typing import Optional
 from pydantic import BaseModel, EmailStr, field_validator
 import re
 
-from app.models import LogType, UserType, PortfolioType, TransactionType
+from app.models import LogType, PortfolioType, TransactionType
 
 
 # ── Authentication ─────────────────────────────────────text(────────────────────────
@@ -48,6 +48,7 @@ class UserOut(BaseModel):
     user_id: int
     username: str
     email: str
+    is_admin: bool
 
     model_config = {"from_attributes": True}
 
@@ -70,16 +71,16 @@ class FinancialAdvisorOut(BaseModel):
 
 class InvestorCreate(BaseModel):
     user_id: int
-    advised_by: Optional[int] = None
+    advisor_id: Optional[int] = None
 
 
 class InvestorUpdate(BaseModel):
-    advised_by: Optional[int] = None
+    advisor_id: Optional[int] = None
 
 
 class InvestorOut(BaseModel):
     user_id: int
-    advised_by: Optional[int]
+    advisor_id: Optional[int]
 
     model_config = {"from_attributes": True}
 
@@ -90,7 +91,7 @@ class PortfolioCreate(BaseModel):
     name: str
     cash_balance: Decimal = Decimal("0.00")
     type: PortfolioType = PortfolioType.TAXABLE
-    owner: int
+    owner_id: int
 
 
 class PortfolioUpdate(BaseModel):
@@ -104,7 +105,7 @@ class PortfolioOut(BaseModel):
     name: str
     cash_balance: Decimal
     type: PortfolioType
-    owner: int
+    owner_id: int
 
     model_config = {"from_attributes": True}
 
@@ -115,7 +116,7 @@ class StockCreate(BaseModel):
     ticker_symbol: str
     company_name: str
     exchange: str
-    updated_by: int
+    updated_by_id: int
 
     @field_validator("ticker_symbol")
     @classmethod
@@ -128,14 +129,14 @@ class StockCreate(BaseModel):
 class StockUpdate(BaseModel):
     company_name: Optional[str] = None
     exchange: Optional[str] = None
-    updated_by: Optional[int] = None
+    updated_by_id: Optional[int] = None
 
 
 class StockOut(BaseModel):
     ticker_symbol: str
     company_name: str
     exchange: str
-    updated_by: int
+    updated_by_id: int
 
     model_config = {"from_attributes": True}
 
@@ -147,7 +148,7 @@ class TransactionCreate(BaseModel):
     shares_qty: int
     type: TransactionType
     portfolio_id: int
-    stock: str
+    ticker_symbol: str
 
     @field_validator("cost")
     @classmethod
@@ -171,7 +172,7 @@ class TransactionOut(BaseModel):
     date_time: datetime
     type: TransactionType
     portfolio_id: int
-    stock: str
+    ticker_symbol: str
 
     model_config = {"from_attributes": True}
 
@@ -180,7 +181,7 @@ class TransactionOut(BaseModel):
 
 class HistoricalStockPriceCreate(BaseModel):
     price: Decimal
-    stock: str
+    ticker_symbol: str
 
     @field_validator("price")
     @classmethod
@@ -194,7 +195,7 @@ class HistoricalStockPriceOut(BaseModel):
     stock_price_id: int
     date_time: datetime
     price: Decimal
-    stock: str
+    ticker_symbol: str
 
     model_config = {"from_attributes": True}
 
@@ -203,11 +204,13 @@ class HistoricalStockPriceOut(BaseModel):
 
 class WatchListCreate(BaseModel):
     owner_id: int
+    name: str
 
 
 class WatchListOut(BaseModel):
     list_id: int
     owner_id: int
+    name: str
     date_added: date
 
     model_config = {"from_attributes": True}
@@ -216,13 +219,13 @@ class WatchListOut(BaseModel):
 # ── Watches ────────────────────────────────────────────────────────────────────
 
 class WatchesCreate(BaseModel):
-    wlist_id: int
-    stock: str
+    watch_list_id: int
+    ticker_symbol: str
 
 
 class WatchesOut(BaseModel):
-    wlist_id: int
-    stock: str
+    watch_list_id: int
+    ticker_symbol: str
 
     model_config = {"from_attributes": True}
 
@@ -232,7 +235,6 @@ class WatchesOut(BaseModel):
 class SiteUsageLogCreate(BaseModel):
     log_type: LogType
     user_id: int
-    user_type: UserType
 
 
 class SiteUsageLogOut(BaseModel):
@@ -240,6 +242,5 @@ class SiteUsageLogOut(BaseModel):
     date_time: datetime
     log_type: LogType
     user_id: int
-    user_type: UserType
 
     model_config = {"from_attributes": True}

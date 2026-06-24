@@ -2,8 +2,8 @@
 
 import enum
 from sqlalchemy import (
-    BigInteger, CheckConstraint, Column, Date, DateTime, Enum,
-    ForeignKey, Numeric, String, Text, Boolean
+    BigInteger, Boolean, CheckConstraint, Column, Date, DateTime, Enum,
+    ForeignKey, Numeric, String, Text
 )
 from sqlalchemy.orm import DeclarativeBase, relationship
 from sqlalchemy.sql import func
@@ -55,20 +55,21 @@ class User(Base):
     username = Column("username", String(50), nullable=False, unique=True)
     email = Column("email", String(255), nullable=False, unique=True)
     password_hash = Column("password_hash", Text, nullable=False)
-    is_admin = Column("is_admin", Boolean)
+    is_admin = Column("is_admin", Boolean, nullable=False, default=False)
 
     investor = relationship("Investor", back_populates="user", uselist=False)
     advisor = relationship("FinancialAdvisor", back_populates="user", uselist=False)
     watch_lists = relationship("WatchList", back_populates="owner")
     site_logs = relationship("SiteUsageLog", back_populates="user")
+    updated_stocks = relationship("Stock", back_populates="updated_by_user")
 
 
 class FinancialAdvisor(Base):
     __tablename__ = "financial_advisor"
     __table_args__ = {"schema": SCHEMA}
 
-    license_no = Column("license_no", BigInteger, primary_key=True)
-    user_id = Column("user_id", BigInteger, ForeignKey(f"{SCHEMA}.user.user_id"), nullable=False, unique=True)
+    license_no = Column("license_no", BigInteger, nullable=False, unique=True)
+    user_id = Column("user_id", BigInteger, ForeignKey(f"{SCHEMA}.user.user_id"), primary_key=True)
 
     user = relationship("User", back_populates="advisor")
     investors = relationship("Investor", back_populates="advisor")
@@ -79,27 +80,11 @@ class Investor(Base):
     __table_args__ = {"schema": SCHEMA}
 
     user_id = Column("user_id", BigInteger, ForeignKey(f"{SCHEMA}.user.user_id"), primary_key=True)
-    advised_by = Column("advised_by", BigInteger, ForeignKey(f"{SCHEMA}.financial_advisor.license_no"), nullable=True)
+    advisor_id = Column("advisor_id", BigInteger, ForeignKey(f"{SCHEMA}.financial_advisor.user_id"), nullable=True)
 
     user = relationship("User", back_populates="investor")
     advisor = relationship("FinancialAdvisor", back_populates="investors")
     portfolios = relationship("Portfolio", back_populates="owner_investor")
-
-
-class Administrator(Base):
-    __tablename__ = "administrator"
-    __table_args__ = (
-        CheckConstraint(r"username ~ '^[A-Za-z0-9_-]+$' AND username ~ '[A-Za-z0-9]'", name="ck_admin_username"),
-        CheckConstraint(r"email ~ '^[^@]+@[^@]+\.[^@]+$'", name="ck_admin_email"),
-        {"schema": SCHEMA},
-    )
-
-    admin_id = Column("admin_id", BigInteger, primary_key=True, autoincrement=True)
-    username = Column("username", String(50), nullable=False, unique=True)
-    email = Column("email", String(255), nullable=False, unique=True)
-    password_hash = Column("password_hash", Text, nullable=False)
-
-    stocks = relationship("Stock", back_populates="updated_by_admin")
 
 
 class Portfolio(Base):
@@ -114,7 +99,7 @@ class Portfolio(Base):
     cash_balance = Column("cash_balance", Numeric(12, 2), nullable=False, default=0)
     type = Column("type", Enum(PortfolioType, schema=SCHEMA, name="portfolio_type"), nullable=False,
                   default=PortfolioType.TAXABLE)
-    owner = Column("owner", BigInteger, ForeignKey(f"{SCHEMA}.investor.user_id"), nullable=False)
+    owner_id = Column("owner_id", BigInteger, ForeignKey(f"{SCHEMA}.investor.user_id"), nullable=False)
 
     owner_investor = relationship("Investor", back_populates="portfolios")
     transactions = relationship("Transaction", back_populates="portfolio")
@@ -130,9 +115,9 @@ class Stock(Base):
     ticker_symbol = Column("ticker_symbol", String(5), primary_key=True)
     company_name = Column("company_name", String(250), nullable=False)
     exchange = Column("exchange", String(250), nullable=False)
-    updated_by = Column("updated_by", BigInteger, ForeignKey(f"{SCHEMA}.administrator.admin_id"), nullable=False)
+    updated_by_id = Column("updated_by_id", BigInteger, ForeignKey(f"{SCHEMA}.user.user_id"), nullable=False)
 
-    updated_by_admin = relationship("Administrator", back_populates="stocks")
+    updated_by_user = relationship("User", back_populates="stocks")
     transactions = relationship("Transaction", back_populates="stock_ref")
     price_history = relationship("HistoricalStockPrice", back_populates="stock_ref")
     watches = relationship("Watches", back_populates="stock_ref")
@@ -152,7 +137,7 @@ class Transaction(Base):
     date_time = Column("date_time", DateTime, nullable=False, server_default=func.now())
     type = Column("type", Enum(TransactionType, schema=SCHEMA, name="transaction_type"))
     portfolio_id = Column("portfolio_id", BigInteger, ForeignKey(f"{SCHEMA}.portfolio.portfolio_id"), nullable=False)
-    stock = Column("stock", String(5), ForeignKey(f"{SCHEMA}.stock.ticker_symbol"), nullable=False)
+    ticker_symbol = Column("ticker_symbol", String(5), ForeignKey(f"{SCHEMA}.stock.ticker_symbol"), nullable=False)
 
     portfolio = relationship("Portfolio", back_populates="transactions")
     stock_ref = relationship("Stock", back_populates="transactions")
@@ -168,7 +153,7 @@ class HistoricalStockPrice(Base):
     stock_price_id = Column("stock_price_id", BigInteger, primary_key=True, autoincrement=True)
     date_time = Column("date_time", DateTime, nullable=False, server_default=func.now())
     price = Column("price", Numeric(12, 2), nullable=False)
-    stock = Column("stock", String(5), ForeignKey(f"{SCHEMA}.stock.ticker_symbol"), nullable=False)
+    ticker_symbol = Column("ticker_symbol", String(5), ForeignKey(f"{SCHEMA}.stock.ticker_symbol"), nullable=False)
 
     stock_ref = relationship("Stock", back_populates="price_history")
 
@@ -179,6 +164,7 @@ class WatchList(Base):
 
     list_id = Column("list_id", BigInteger, primary_key=True, autoincrement=True)
     owner_id = Column("owner_id", BigInteger, ForeignKey(f"{SCHEMA}.user.user_id"), nullable=False)
+    name = Column("name", String(250), nullable=False)
     date_added = Column("date_added", Date, nullable=False, server_default=func.current_date())
 
     owner = relationship("User", back_populates="watch_lists")
@@ -189,8 +175,8 @@ class Watches(Base):
     __tablename__ = "watches"
     __table_args__ = {"schema": SCHEMA}
 
-    wlist_id = Column("wlist_id", BigInteger, ForeignKey(f"{SCHEMA}.watch_list.list_id"), primary_key=True)
-    stock = Column("stock", String(5), ForeignKey(f"{SCHEMA}.stock.ticker_symbol"), primary_key=True)
+    watch_list_id = Column("watch_list_id", BigInteger, ForeignKey(f"{SCHEMA}.watch_list.list_id"), primary_key=True)
+    ticker_symbol = Column("ticker_symbol", String(5), ForeignKey(f"{SCHEMA}.stock.ticker_symbol"), primary_key=True)
 
     watch_list = relationship("WatchList", back_populates="watches")
     stock_ref = relationship("Stock", back_populates="watches")
@@ -204,6 +190,5 @@ class SiteUsageLog(Base):
     date_time = Column("date_time", DateTime, nullable=False, server_default=func.now())
     log_type = Column("log_type", Enum(LogType, schema=SCHEMA, name="log_type"), nullable=False)
     user_id = Column("user_id", BigInteger, ForeignKey(f"{SCHEMA}.user.user_id"), nullable=False)
-    user_type = Column("user_type", Enum(UserType, schema=SCHEMA, name="user_type"), nullable=False)
 
     user = relationship("User", back_populates="site_logs")
