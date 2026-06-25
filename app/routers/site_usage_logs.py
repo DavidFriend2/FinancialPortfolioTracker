@@ -13,7 +13,17 @@ router = APIRouter(prefix="/site-usage-logs", tags=["Site Usage Logs"])
 
 @router.get("", response_model=list[SiteUsageLogOut])
 async def list_site_usage_logs(db: AsyncSession = Depends(get_db)):
-    result = await db.execute(select(SiteUsageLog))
+    result = await db.execute(select(SiteUsageLog).order_by(SiteUsageLog.date_time.desc()))
+    return result.scalars().all()
+
+
+@router.get("/user/{user_id}", response_model=list[SiteUsageLogOut])
+async def list_logs_by_user(user_id: int, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(
+        select(SiteUsageLog)
+        .where(SiteUsageLog.user_id == user_id)
+        .order_by(SiteUsageLog.date_time.desc())
+    )
     return result.scalars().all()
 
 

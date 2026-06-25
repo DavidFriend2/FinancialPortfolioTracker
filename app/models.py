@@ -26,6 +26,7 @@ class LogType(str, enum.Enum):
 class UserType(str, enum.Enum):
     INVESTOR = "INVESTOR"
     ADVISOR = "ADVISOR"
+    ADMIN = "ADMIN"
 
 
 class PortfolioType(str, enum.Enum):
@@ -134,7 +135,7 @@ class Transaction(Base):
     cost = Column("cost", Numeric(12, 2), nullable=False)
     shares_qty = Column("shares_qty", BigInteger, nullable=False)
     date_time = Column("date_time", DateTime, nullable=False, server_default=func.now())
-    type = Column("type", Enum(TransactionType, schema=SCHEMA, name="transaction_type"))
+    type = Column("type", Enum(TransactionType, schema=SCHEMA, name="transaction_type"), nullable=False)
     portfolio_id = Column("portfolio_id", BigInteger, ForeignKey(f"{SCHEMA}.portfolio.portfolio_id"), nullable=False)
     ticker_symbol = Column("ticker_symbol", String(5), ForeignKey(f"{SCHEMA}.stock.ticker_symbol"), nullable=False)
 

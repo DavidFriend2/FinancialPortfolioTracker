@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.routers import (
     db_connection,
+    login,
     users,
     financial_advisors,
     investors,
@@ -27,6 +28,7 @@ app.add_middleware(
 )
 
 app.include_router(db_connection.router)
+app.include_router(login.router)
 app.include_router(users.router)
 app.include_router(financial_advisors.router)
 app.include_router(investors.router)

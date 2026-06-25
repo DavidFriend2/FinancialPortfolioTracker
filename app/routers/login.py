@@ -1,4 +1,4 @@
-""" Login router """
+""" Login endpoint """
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -18,6 +18,6 @@ async def login(payload: LoginIn, db: AsyncSession = Depends(get_db)):
     if user is None:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='Incorrect username or password')
 
-    role = await get_user_type(user)
+    role = await get_user_type(user, db)
     token = generate_token({'sub': user.username})
     return LoginOut(user_id=user.user_id, username=user.username, role=role, token=token)

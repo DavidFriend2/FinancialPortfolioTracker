@@ -80,7 +80,7 @@ LIMIT 5;
 -- Recent historical prices for AAPL
 SELECT date_time, price
 FROM portfolio_tracker_schema.historical_stock_price
-WHERE stock = 'AAPL'
+WHERE ticker_symbol = 'AAPL'
 ORDER BY date_time DESC
 LIMIT 5;
 ```
@@ -132,6 +132,31 @@ A read-only ReDoc view is also available at `http://localhost:8000/redoc`.
 ## 4. Option B — curl Commands
 
 Run these from Git Bash, PowerShell 7+, or WSL. The server must be running.
+
+### Login
+
+Three test accounts are pre-seeded (passwords match the username):
+
+```bash
+# Investor account
+curl -X POST http://localhost:8000/login \
+  -H "Content-Type: application/json" \
+  -d "{\"username\": \"investor\", \"password\": \"investor\"}"
+
+# Advisor account
+curl -X POST http://localhost:8000/login \
+  -H "Content-Type: application/json" \
+  -d "{\"username\": \"advisor\", \"password\": \"advisor\"}"
+
+# Admin account
+curl -X POST http://localhost:8000/login \
+  -H "Content-Type: application/json" \
+  -d "{\"username\": \"admin\", \"password\": \"admin\"}"
+```
+
+Returns `{"user_id": ..., "username": ..., "role": "INVESTOR"|"ADVISOR"|"ADMIN", "token": "..."}`.
+
+---
 
 ### DB Connection
 
@@ -358,8 +383,11 @@ curl -X DELETE http://localhost:8000/historical-stock-prices/1
 ### Site Usage Logs
 
 ```bash
-# List all logs
+# List all logs (newest first)
 curl http://localhost:8000/site-usage-logs
+
+# Get logs for a specific user
+curl http://localhost:8000/site-usage-logs/user/1
 
 # Get one
 curl http://localhost:8000/site-usage-logs/1

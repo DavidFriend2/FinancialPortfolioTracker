@@ -10,6 +10,20 @@ from pydantic import BaseModel, EmailStr, field_validator
 from app.models import LogType, PortfolioType, TransactionType, UserType
 
 
+# ── Authentication ─────────────────────────────────────────────────────────────
+
+class LoginIn(BaseModel):
+    username: str
+    password: str
+
+
+class LoginOut(BaseModel):
+    user_id: int
+    username: str
+    role: str
+    token: str
+
+
 # ── User ───────────────────────────────────────────────────────────────────────
 
 class UserCreate(BaseModel):
@@ -67,7 +81,7 @@ class InvestorUpdate(BaseModel):
 
 class InvestorOut(BaseModel):
     user_id: int
-    advisor_id: Optional[int]
+    advisor_id: Optional[int] = None
 
     model_config = {"from_attributes": True}
 
