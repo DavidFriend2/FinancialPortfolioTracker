@@ -1,55 +1,78 @@
-""" Watch List router """
+""" CRUD endpoints for WatchList and Watches """
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.models import WatchList
-from app.schemas import WatchListCreate, WatchListUpdate, WatchListResponse
+from app.models import WatchList, Watches
+from app.schemas import WatchListCreate, WatchListOut, WatchesAdd, WatchesOut
 
-router = APIRouter(prefix="/watch-lists", tags=["Watch Lists"])
+router = APIRouter(prefix="/watchlists", tags=["Watch Lists"])
 
 
-@router.get("", response_model=list[WatchListResponse])
-async def get_watch_lists(db: AsyncSession = Depends(get_db)):
+@router.get("", response_model=list[WatchListOut])
+async def list_watchlists(db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(WatchList))
     return result.scalars().all()
 
 
-@router.get("/{list_id}", response_model=WatchListResponse)
-async def get_watch_list(list_id: int, db: AsyncSession = Depends(get_db)):
-    watch_list = await db.get(WatchList, list_id)
-    if not watch_list:
-        raise HTTPException(status_code=404, detail="Watch list not found")
-    return watch_list
+@router.get("/user/{owner_id}", response_model=list[WatchListOut])
+async def list_watchlists_by_user(owner_id: int, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(WatchList).where(WatchList.owner_id == owner_id))
+    return result.scalars().all()
 
 
-@router.post("", response_model=WatchListResponse, status_code=201)
-async def create_watch_list(payload: WatchListCreate, db: AsyncSession = Depends(get_db)):
-    watch_list = WatchList(**payload.model_dump())
-    db.add(watch_list)
+@router.get("/{list_id}", response_model=WatchListOut)
+async def get_watchlist(list_id: int, db: AsyncSession = Depends(get_db)):
+    wl = await db.get(WatchList, list_id)
+    if not wl:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Watch list not found")
+    return wl
+
+
+@router.post("", response_model=WatchListOut, status_code=status.HTTP_201_CREATED)
+async def create_watchlist(payload: WatchListCreate, db: AsyncSession = Depends(get_db)):
+    wl = WatchList(**payload.model_dump())
+    db.add(wl)
     await db.commit()
-    await db.refresh(watch_list)
-    return watch_list
+    await db.refresh(wl)
+    return wl
 
 
-@router.patch("/{list_id}", response_model=WatchListResponse)
-async def update_watch_list(list_id: int, payload: WatchListUpdate, db: AsyncSession = Depends(get_db)):
-    watch_list = await db.get(WatchList, list_id)
-    if not watch_list:
-        raise HTTPException(status_code=404, detail="Watch list not found")
-    for field, value in payload.model_dump(exclude_none=True).items():
-        setattr(watch_list, field, value)
+@router.delete("/{list_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_watchlist(list_id: int, db: AsyncSession = Depends(get_db)):
+    wl = await db.get(WatchList, list_id)
+    if not wl:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Watch list not found")
+    await db.delete(wl)
     await db.commit()
-    await db.refresh(watch_list)
-    return watch_list
 
 
-@router.delete("/{list_id}", status_code=204)
-async def delete_watch_list(list_id: int, db: AsyncSession = Depends(get_db)):
-    watch_list = await db.get(WatchList, list_id)
-    if not watch_list:
-        raise HTTPException(status_code=404, detail="Watch list not found")
-    await db.delete(watch_list)
+# ── Watches (stocks inside a watchlist) ───────────────────────────────────────
+
+@router.get("/{list_id}/stocks", response_model=list[WatchesOut])
+async def list_watched_stocks(list_id: int, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(Watches).where(Watches.watch_list_id == list_id))
+    return result.scalars().all()
+
+
+@router.post("/{list_id}/stocks", response_model=WatchesOut, status_code=status.HTTP_201_CREATED)
+async def add_stock_to_watchlist(list_id: int, payload: WatchesAdd, db: AsyncSession = Depends(get_db)):
+    existing = await db.get(Watches, (list_id, payload.ticker_symbol.upper()))
+    if existing:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Stock already in watch list")
+    entry = Watches(watch_list_id=list_id, ticker_symbol=payload.ticker_symbol.upper())
+    db.add(entry)
+    await db.commit()
+    await db.refresh(entry)
+    return entry
+
+
+@router.delete("/{list_id}/stocks/{ticker_symbol}", status_code=status.HTTP_204_NO_CONTENT)
+async def remove_stock_from_watchlist(list_id: int, ticker_symbol: str, db: AsyncSession = Depends(get_db)):
+    entry = await db.get(Watches, (list_id, ticker_symbol.upper()))
+    if not entry:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Stock not in watch list")
+    await db.delete(entry)
     await db.commit()

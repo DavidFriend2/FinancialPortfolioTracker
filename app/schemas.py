@@ -1,178 +1,234 @@
 """ Pydantic schemas for request/response validation """
 
-from datetime import datetime
+import re
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Optional
 
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, field_validator
+
+from app.models import LogType, PortfolioType, TransactionType, UserType
 
 
-# --- User ---
+# ── User ───────────────────────────────────────────────────────────────────────
 
-class UserBase(BaseModel):
+class UserCreate(BaseModel):
     username: str
     email: EmailStr
-    is_admin: bool = False
-
-class UserCreate(UserBase):
     password_hash: str
 
-class UserResponse(UserBase):
+    @field_validator("username")
+    @classmethod
+    def validate_username(cls, v: str) -> str:
+        if not re.match(r'^[A-Za-z0-9_-]+$', v) or not re.search(r'[A-Za-z0-9]', v):
+            raise ValueError("Username must contain only alphanumeric characters, underscores, or hyphens")
+        return v
+
+
+class UserUpdate(BaseModel):
+    username: Optional[str] = None
+    email: Optional[EmailStr] = None
+    password_hash: Optional[str] = None
+
+
+class UserOut(BaseModel):
     user_id: int
-    class Config:
-        from_attributes = True
+    username: str
+    email: str
+    is_admin: bool
+
+    model_config = {"from_attributes": True}
 
 
-# --- Financial Advisor ---
+# ── Financial Advisor ──────────────────────────────────────────────────────────
 
-class FinancialAdvisorBase(BaseModel):
-    license_no: str
-
-class FinancialAdvisorCreate(FinancialAdvisorBase):
+class FinancialAdvisorCreate(BaseModel):
+    license_no: int
     user_id: int
 
-class FinancialAdvisorResponse(FinancialAdvisorBase):
+
+class FinancialAdvisorOut(BaseModel):
+    license_no: int
     user_id: int
-    class Config:
-        from_attributes = True
+
+    model_config = {"from_attributes": True}
 
 
-# --- Investor ---
+# ── Investor ───────────────────────────────────────────────────────────────────
 
-class InvestorBase(BaseModel):
+class InvestorCreate(BaseModel):
+    user_id: int
     advisor_id: Optional[int] = None
 
-class InvestorCreate(InvestorBase):
+
+class InvestorUpdate(BaseModel):
+    advisor_id: Optional[int] = None
+
+
+class InvestorOut(BaseModel):
     user_id: int
+    advisor_id: Optional[int]
 
-class InvestorResponse(InvestorBase):
-    user_id: int
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}
 
 
-# --- Site Usage Log ---
+# ── Portfolio ──────────────────────────────────────────────────────────────────
 
-class SiteUsageLogBase(BaseModel):
-    date_time: datetime
-    log_type: str
-    user_id: int
-
-class SiteUsageLogCreate(SiteUsageLogBase):
-    pass
-
-class SiteUsageLogResponse(SiteUsageLogBase):
-    log_id: int
-    class Config:
-        from_attributes = True
-
-
-# --- Portfolio ---
-
-class PortfolioBase(BaseModel):
+class PortfolioCreate(BaseModel):
     name: str
     cash_balance: Decimal = Decimal("0.00")
-    type: str
+    type: PortfolioType = PortfolioType.TAXABLE
     owner_id: int
 
-class PortfolioCreate(PortfolioBase):
-    pass
 
 class PortfolioUpdate(BaseModel):
     name: Optional[str] = None
     cash_balance: Optional[Decimal] = None
-    type: Optional[str] = None
+    type: Optional[PortfolioType] = None
 
-class PortfolioResponse(PortfolioBase):
+
+class PortfolioOut(BaseModel):
     portfolio_id: int
-    class Config:
-        from_attributes = True
-
-
-# --- Watch List ---
-
-class WatchListBase(BaseModel):
-    owner_id: int
     name: str
-    date_added: datetime
+    cash_balance: Decimal
+    type: PortfolioType
+    owner_id: int
 
-class WatchListCreate(WatchListBase):
-    pass
-
-class WatchListUpdate(BaseModel):
-    name: Optional[str] = None
-
-class WatchListResponse(WatchListBase):
-    list_id: int
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}
 
 
-# --- Stock ---
+# ── Stock ──────────────────────────────────────────────────────────────────────
 
-class StockBase(BaseModel):
+class StockCreate(BaseModel):
     ticker_symbol: str
     company_name: str
     exchange: str
-    updated_by_id: Optional[int] = None
+    updated_by_id: int
 
-class StockCreate(StockBase):
-    pass
+    @field_validator("ticker_symbol")
+    @classmethod
+    def validate_ticker(cls, v: str) -> str:
+        if not re.match(r'^[A-Z]{1,5}$', v):
+            raise ValueError("Ticker symbol must be 1-5 uppercase letters")
+        return v
+
 
 class StockUpdate(BaseModel):
     company_name: Optional[str] = None
     exchange: Optional[str] = None
     updated_by_id: Optional[int] = None
 
-class StockResponse(StockBase):
-    class Config:
-        from_attributes = True
 
-
-# --- Watches ---
-
-class WatchesBase(BaseModel):
-    watch_list_id: int
+class StockOut(BaseModel):
     ticker_symbol: str
+    company_name: str
+    exchange: str
+    updated_by_id: int
 
-class WatchesCreate(WatchesBase):
-    pass
-
-class WatchesResponse(WatchesBase):
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}
 
 
-# --- Transaction ---
+# ── Transaction ────────────────────────────────────────────────────────────────
 
-class TransactionBase(BaseModel):
+class TransactionCreate(BaseModel):
     cost: Decimal
-    shares_qty: Decimal
-    date_time: datetime
-    type: str
+    shares_qty: int
+    type: TransactionType
     portfolio_id: int
     ticker_symbol: str
 
-class TransactionCreate(TransactionBase):
-    pass
+    @field_validator("cost")
+    @classmethod
+    def cost_positive(cls, v: Decimal) -> Decimal:
+        if v <= 0:
+            raise ValueError("Cost must be greater than 0")
+        return v
 
-class TransactionResponse(TransactionBase):
+    @field_validator("shares_qty")
+    @classmethod
+    def shares_positive(cls, v: int) -> int:
+        if v <= 0:
+            raise ValueError("Shares quantity must be greater than 0")
+        return v
+
+
+class TransactionOut(BaseModel):
     transaction_id: int
-    class Config:
-        from_attributes = True
+    cost: Decimal
+    shares_qty: int
+    date_time: datetime
+    type: TransactionType
+    portfolio_id: int
+    ticker_symbol: str
+
+    model_config = {"from_attributes": True}
 
 
-# --- Historical Stock Price ---
+# ── Historical Stock Price ─────────────────────────────────────────────────────
 
-class HistoricalStockPriceBase(BaseModel):
+class HistoricalStockPriceCreate(BaseModel):
+    price: Decimal
+    ticker_symbol: str
+
+    @field_validator("price")
+    @classmethod
+    def price_positive(cls, v: Decimal) -> Decimal:
+        if v <= 0:
+            raise ValueError("Price must be greater than 0")
+        return v
+
+
+class HistoricalStockPriceOut(BaseModel):
+    stock_price_id: int
     date_time: datetime
     price: Decimal
     ticker_symbol: str
 
-class HistoricalStockPriceCreate(HistoricalStockPriceBase):
-    pass
+    model_config = {"from_attributes": True}
 
-class HistoricalStockPriceResponse(HistoricalStockPriceBase):
-    stock_price_id: int
-    class Config:
-        from_attributes = True
+
+# ── Watch List ─────────────────────────────────────────────────────────────────
+
+class WatchListCreate(BaseModel):
+    owner_id: int
+    name: str
+
+
+class WatchListOut(BaseModel):
+    list_id: int
+    owner_id: int
+    name: str
+    date_added: date
+
+    model_config = {"from_attributes": True}
+
+
+# ── Watches ────────────────────────────────────────────────────────────────────
+
+class WatchesAdd(BaseModel):
+    ticker_symbol: str
+
+
+class WatchesOut(BaseModel):
+    watch_list_id: int
+    ticker_symbol: str
+
+    model_config = {"from_attributes": True}
+
+
+# ── Site Usage Log ─────────────────────────────────────────────────────────────
+
+class SiteUsageLogCreate(BaseModel):
+    log_type: LogType
+    user_id: int
+    user_type: UserType
+
+
+class SiteUsageLogOut(BaseModel):
+    log_id: int
+    date_time: datetime
+    log_type: LogType
+    user_id: int
+    user_type: UserType
+
+    model_config = {"from_attributes": True}
