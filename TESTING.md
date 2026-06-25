@@ -1,26 +1,113 @@
-# API Testing Guide
-
-## Prerequisites
-
-1. PostgreSQL is running locally on port 5432.
-2. The database has been initialized. If starting fresh, run these in order:
-   ```
-   psql -U postgres -f db/init.sql
-   psql -U postgres -d portfolio_tracker -f db/schema.sql
-   psql -U postgres -d portfolio_tracker -f db/seed.sql
-   ```
+# Testing Guide
 
 ---
 
-## Start the Dev Server
+## 1. Database Setup
 
-**Activate the virtual environment (Windows):**
+### 1.1 Start PostgreSQL
+
+Make sure the PostgreSQL service is running before any of the steps below.
+
+### 1.2 Initialize the database (first time only)
+
+Run these three files in order from the project root. Each must succeed before running the next.
+
+```bash
+# Create the database and application user
+psql -U postgres -f db/init.sql
+
+# Create the schema, tables, and enum types
+psql -U postgres -d portfolio_tracker -f db/schema.sql
+
+# Populate all tables with sample data
+psql -U postgres -d portfolio_tracker -f db/seed.sql
 ```
+
+> On Windows, `psql` is typically at `C:\Program Files\PostgreSQL\<version>\bin\psql.exe`.
+> Add it to your PATH or use the full path.
+
+### 1.3 Verify the database setup with psql
+
+Connect to the database:
+
+```bash
+psql -U portfolio_tracker_db_user -d portfolio_tracker
+```
+
+Then run these queries to confirm each table was seeded:
+
+```sql
+-- Confirm schema exists
+SELECT schema_name FROM information_schema.schemata
+WHERE schema_name = 'portfolio_tracker_schema';
+
+-- Row counts for every table
+SELECT 'user'                 AS tbl, COUNT(*) FROM portfolio_tracker_schema.user
+UNION ALL
+SELECT 'administrator',               COUNT(*) FROM portfolio_tracker_schema.administrator
+UNION ALL
+SELECT 'financial_advisor',           COUNT(*) FROM portfolio_tracker_schema.financial_advisor
+UNION ALL
+SELECT 'investor',                    COUNT(*) FROM portfolio_tracker_schema.investor
+UNION ALL
+SELECT 'portfolio',                   COUNT(*) FROM portfolio_tracker_schema.portfolio
+UNION ALL
+SELECT 'stock',                       COUNT(*) FROM portfolio_tracker_schema.stock
+UNION ALL
+SELECT 'watch_list',                  COUNT(*) FROM portfolio_tracker_schema.watch_list
+UNION ALL
+SELECT 'watches',                     COUNT(*) FROM portfolio_tracker_schema.watches
+UNION ALL
+SELECT 'transaction',                 COUNT(*) FROM portfolio_tracker_schema.transaction
+UNION ALL
+SELECT 'historical_stock_price',      COUNT(*) FROM portfolio_tracker_schema.historical_stock_price
+UNION ALL
+SELECT 'site_usage_log',              COUNT(*) FROM portfolio_tracker_schema.site_usage_log;
+```
+
+Spot-check a few rows:
+
+```sql
+-- First 5 users
+SELECT user_id, username, email FROM portfolio_tracker_schema.user LIMIT 5;
+
+-- Advisors with their linked user
+SELECT fa.license_no, u.username
+FROM portfolio_tracker_schema.financial_advisor fa
+JOIN portfolio_tracker_schema.user u ON u.user_id = fa.user_id
+LIMIT 5;
+
+-- Recent historical prices for AAPL
+SELECT date_time, price
+FROM portfolio_tracker_schema.historical_stock_price
+WHERE stock = 'AAPL'
+ORDER BY date_time DESC
+LIMIT 5;
+```
+
+### 1.4 Reset the database (if you need a clean slate)
+
+```bash
+psql -U postgres -c "DROP DATABASE IF EXISTS portfolio_tracker;"
+psql -U postgres -f db/init.sql
+psql -U postgres -d portfolio_tracker -f db/schema.sql
+psql -U postgres -d portfolio_tracker -f db/seed.sql
+```
+
+---
+
+## 2. Start the API Server
+
+**Activate the virtual environment:**
+
+```bash
+# Windows
 .venv\Scripts\activate
 ```
 
 **Run the server:**
-```
+
+```bash
 uvicorn app.main:app --reload
 ```
 
@@ -28,58 +115,53 @@ The API will be available at `http://localhost:8000`.
 
 ---
 
-## Option 1: Swagger UI (Recommended)
+## 3. Option A — Swagger UI (Recommended)
 
 Open your browser to:
+
 ```
 http://localhost:8000/docs
 ```
 
-FastAPI generates interactive documentation automatically. You can expand any endpoint, click **Try it out**, fill in values, and execute the request directly in the browser. No extra tools needed.
+FastAPI generates interactive documentation automatically. Expand any endpoint, click **Try it out**, fill in values, and click **Execute**. No extra tools needed.
 
-There is also a ReDoc view at `http://localhost:8000/redoc`.
+A read-only ReDoc view is also available at `http://localhost:8000/redoc`.
 
 ---
 
-## Option 2: curl Commands
+## 4. Option B — curl Commands
 
-Run these from any terminal with `curl` available (Git Bash, PowerShell 7+, or WSL).
+Run these from Git Bash, PowerShell 7+, or WSL. The server must be running.
 
 ### DB Connection
+
 ```bash
 curl http://localhost:8000/db-connection
+# Expected: {"db_connected": true}
 ```
 
 ---
 
 ### Users
 
-**List all users:**
 ```bash
+# List all (60 seeded users)
 curl http://localhost:8000/users
-```
 
-**Get a single user:**
-```bash
+# Get one
 curl http://localhost:8000/users/1
-```
 
-**Create a user:**
-```bash
+# Create
 curl -X POST http://localhost:8000/users \
   -H "Content-Type: application/json" \
-  -d "{\"username\": \"TestUser\", \"email\": \"test@example.com\", \"password_hash\": \"ABC123\", \"is_admin\": false}"
-```
+  -d "{\"username\": \"TestUser\", \"email\": \"test@example.com\", \"password_hash\": \"ABC123\"}"
 
-**Update a user:**
-```bash
-curl -X PUT http://localhost:8000/users/1 \
+# Partial update
+curl -X PATCH http://localhost:8000/users/1 \
   -H "Content-Type: application/json" \
-  -d "{\"username\": \"JohnDoe\", \"email\": \"johndoe@gmail.com\", \"password_hash\": \"AD56445DF\", \"is_admin\": false}"
-```
+  -d "{\"email\": \"newemail@example.com\"}"
 
-**Delete a user:**
-```bash
+# Delete
 curl -X DELETE http://localhost:8000/users/1
 ```
 
@@ -87,228 +169,225 @@ curl -X DELETE http://localhost:8000/users/1
 
 ### Financial Advisors
 
-**List all advisors:**
 ```bash
+# List all (30 seeded advisors)
 curl http://localhost:8000/financial-advisors
-```
 
-**Get a single advisor (by user_id):**
-```bash
+# Get one by user_id
 curl http://localhost:8000/financial-advisors/1
-```
 
-**Create an advisor:**
-```bash
+# Create (user_id must already exist)
 curl -X POST http://localhost:8000/financial-advisors \
   -H "Content-Type: application/json" \
-  -d "{\"user_id\": 1, \"license_no\": \"7335770355\"}"
+  -d "{\"user_id\": 61, \"license_no\": 9999999999}"
+
+# Delete
+curl -X DELETE http://localhost:8000/financial-advisors/61
 ```
 
 ---
 
 ### Investors
 
-**List all investors:**
 ```bash
+# List all (30 seeded investors)
 curl http://localhost:8000/investors
-```
 
-**Get a single investor (by user_id):**
-```bash
+# Get one by user_id (investors are user IDs 31-60)
 curl http://localhost:8000/investors/31
-```
 
-**Create an investor:**
-```bash
+# Create
 curl -X POST http://localhost:8000/investors \
   -H "Content-Type: application/json" \
-  -d "{\"user_id\": 31, \"advisor_id\": 1}"
-```
+  -d "{\"user_id\": 62, \"advisor_id\": 1}"
 
----
-
-### Site Usage Logs
-
-**List all logs:**
-```bash
-curl http://localhost:8000/site-usage-logs
-```
-
-**Get a single log:**
-```bash
-curl http://localhost:8000/site-usage-logs/1
-```
-
-**Create a log entry:**
-```bash
-curl -X POST http://localhost:8000/site-usage-logs \
+# Update advisor assignment
+curl -X PATCH http://localhost:8000/investors/31 \
   -H "Content-Type: application/json" \
-  -d "{\"date_time\": \"2026-06-24T10:00:00\", \"log_type\": \"LOGIN\", \"user_id\": 1}"
+  -d "{\"advisor_id\": 2}"
 ```
 
 ---
 
 ### Portfolios
 
-**List all portfolios:**
 ```bash
+# List all
 curl http://localhost:8000/portfolios
-```
 
-**Get a single portfolio:**
-```bash
+# Get by investor (owner_id is an investor user_id)
+curl http://localhost:8000/portfolios/investor/31
+
+# Get one
 curl http://localhost:8000/portfolios/1
-```
 
-**Create a portfolio:**
-```bash
+# Create (owner_id must be an investor user_id)
 curl -X POST http://localhost:8000/portfolios \
   -H "Content-Type: application/json" \
   -d "{\"name\": \"My Retirement Fund\", \"cash_balance\": \"5000.00\", \"type\": \"RETIREMENT\", \"owner_id\": 31}"
-```
 
-**Partially update a portfolio (name or balance):**
-```bash
+# Update balance
 curl -X PATCH http://localhost:8000/portfolios/1 \
   -H "Content-Type: application/json" \
   -d "{\"cash_balance\": \"7500.00\"}"
+
+# Delete
+curl -X DELETE http://localhost:8000/portfolios/1
 ```
 
----
-
-### Watch Lists
-
-**List all watch lists:**
-```bash
-curl http://localhost:8000/watch-lists
-```
-
-**Get a single watch list:**
-```bash
-curl http://localhost:8000/watch-lists/1
-```
-
-**Create a watch list:**
-```bash
-curl -X POST http://localhost:8000/watch-lists \
-  -H "Content-Type: application/json" \
-  -d "{\"owner_id\": 1, \"name\": \"Tech Stocks\", \"date_added\": \"2026-06-24T00:00:00\"}"
-```
-
----
-
-### Watches (stocks inside a watch list)
-
-**List all watch entries:**
-```bash
-curl http://localhost:8000/watches
-```
-
-**List all stocks in a specific watch list:**
-```bash
-curl http://localhost:8000/watches/1
-```
-
-**Add a stock to a watch list:**
-```bash
-curl -X POST http://localhost:8000/watches \
-  -H "Content-Type: application/json" \
-  -d "{\"watch_list_id\": 1, \"ticker_symbol\": \"AAPL\"}"
-```
-
-**Remove a stock from a watch list:**
-```bash
-curl -X DELETE http://localhost:8000/watches/1/AAPL
-```
+Valid `type` values: `TAXABLE`, `RETIREMENT`, `EDUCATION`, `OTHER`
 
 ---
 
 ### Stocks
 
-**List all stocks:**
 ```bash
+# List all (30 seeded stocks)
 curl http://localhost:8000/stocks
-```
 
-**Get a single stock:**
-```bash
+# Get one (ticker is case-insensitive)
 curl http://localhost:8000/stocks/AAPL
-```
 
-**Create a stock:**
-```bash
+# Create
 curl -X POST http://localhost:8000/stocks \
   -H "Content-Type: application/json" \
   -d "{\"ticker_symbol\": \"PLTR\", \"company_name\": \"Palantir Technologies Inc\", \"exchange\": \"NYSE\", \"updated_by_id\": 1}"
-```
 
-**Update a stock:**
-```bash
+# Update
 curl -X PATCH http://localhost:8000/stocks/PLTR \
   -H "Content-Type: application/json" \
   -d "{\"exchange\": \"NASDAQ\"}"
+
+# Delete
+curl -X DELETE http://localhost:8000/stocks/PLTR
 ```
 
 ---
 
 ### Transactions
 
-**List all transactions:**
 ```bash
+# List all
 curl http://localhost:8000/transactions
-```
 
-**Get a single transaction:**
-```bash
-curl http://localhost:8000/transactions/1
-```
-
-**Get all transactions for a portfolio:**
-```bash
+# Get transactions for a portfolio
 curl http://localhost:8000/transactions/portfolio/1
-```
 
-**Record a buy transaction:**
-```bash
+# Get one
+curl http://localhost:8000/transactions/1
+
+# Record a BUY (date_time is set automatically by the DB if omitted)
 curl -X POST http://localhost:8000/transactions \
   -H "Content-Type: application/json" \
-  -d "{\"cost\": \"297.22\", \"shares_qty\": \"10\", \"date_time\": \"2026-06-24T09:30:00\", \"type\": \"BUY\", \"portfolio_id\": 1, \"ticker_symbol\": \"AAPL\"}"
+  -d "{\"cost\": \"297.22\", \"shares_qty\": 10, \"type\": \"BUY\", \"portfolio_id\": 1, \"ticker_symbol\": \"AAPL\"}"
+
+# Record a SELL
+curl -X POST http://localhost:8000/transactions \
+  -H "Content-Type: application/json" \
+  -d "{\"cost\": \"310.00\", \"shares_qty\": 5, \"type\": \"SELL\", \"portfolio_id\": 1, \"ticker_symbol\": \"AAPL\"}"
+
+# Delete
+curl -X DELETE http://localhost:8000/transactions/1
+```
+
+Valid `type` values: `BUY`, `SELL`
+
+---
+
+### Watch Lists
+
+```bash
+# List all watch lists
+curl http://localhost:8000/watchlists
+
+# Get watch lists for a user
+curl http://localhost:8000/watchlists/user/1
+
+# Get one
+curl http://localhost:8000/watchlists/1
+
+# Create (date_added is set automatically by the DB)
+curl -X POST http://localhost:8000/watchlists \
+  -H "Content-Type: application/json" \
+  -d "{\"owner_id\": 1, \"name\": \"Tech Stocks\"}"
+
+# Delete
+curl -X DELETE http://localhost:8000/watchlists/1
+```
+
+### Watches (stocks inside a watch list)
+
+```bash
+# List stocks in watch list 1
+curl http://localhost:8000/watchlists/1/stocks
+
+# Add a stock
+curl -X POST http://localhost:8000/watchlists/1/stocks \
+  -H "Content-Type: application/json" \
+  -d "{\"ticker_symbol\": \"AAPL\"}"
+
+# Remove a stock
+curl -X DELETE http://localhost:8000/watchlists/1/stocks/AAPL
 ```
 
 ---
 
 ### Historical Stock Prices
 
-**List all price records:**
 ```bash
+# List all price records
 curl http://localhost:8000/historical-stock-prices
-```
 
-**Get a single price record:**
-```bash
-curl http://localhost:8000/historical-stock-prices/1
-```
-
-**Get full price history for a stock (ordered by date):**
-```bash
+# Full price history for AAPL (ordered by date)
 curl http://localhost:8000/historical-stock-prices/stock/AAPL
-```
 
-**Add a price record:**
-```bash
+# Get one record
+curl http://localhost:8000/historical-stock-prices/1
+
+# Add a price record (date_time is set automatically by the DB)
 curl -X POST http://localhost:8000/historical-stock-prices \
   -H "Content-Type: application/json" \
-  -d "{\"date_time\": \"2026-06-24T00:00:00\", \"price\": \"299.50\", \"ticker_symbol\": \"AAPL\"}"
+  -d "{\"price\": \"299.50\", \"ticker_symbol\": \"AAPL\"}"
+
+# Delete
+curl -X DELETE http://localhost:8000/historical-stock-prices/1
 ```
 
 ---
 
-## Troubleshooting
+### Site Usage Logs
 
-| Problem | Likely cause |
+```bash
+# List all logs
+curl http://localhost:8000/site-usage-logs
+
+# Get one
+curl http://localhost:8000/site-usage-logs/1
+
+# Create a log entry
+curl -X POST http://localhost:8000/site-usage-logs \
+  -H "Content-Type: application/json" \
+  -d "{\"log_type\": \"LOGIN\", \"user_id\": 1, \"user_type\": \"ADVISOR\"}"
+
+# Delete
+curl -X DELETE http://localhost:8000/site-usage-logs/1
+```
+
+Valid `log_type` values: `LOGIN`, `PAGE_VISIT`, `SESSION_START`  
+Valid `user_type` values: `INVESTOR`, `ADVISOR`
+
+---
+
+## 5. Troubleshooting
+
+| Symptom | Likely cause |
 |---|---|
-| `connection refused` on startup | PostgreSQL is not running |
-| `relation does not exist` | `schema.sql` wasn't applied, or the search path is wrong |
-| `422 Unprocessable Entity` | Request body doesn't match the expected schema — check field names and types |
-| `404 Not Found` | The record with that ID doesn't exist in the database |
-| `409 Conflict` on `/watches` | That stock is already in the watch list |
+| `psql: connection refused` | PostgreSQL service is not running |
+| `role "postgres" does not exist` | Use your actual superuser name: `psql -U <your_user>` |
+| `relation does not exist` | `schema.sql` was not applied, or wrong DB — verify with `\dn` in psql |
+| `server not started` on uvicorn | Virtual environment not activated, or `uvicorn` not installed |
+| `connection refused` from API | Server not running, or wrong port |
+| `422 Unprocessable Entity` | Request body has wrong field names or types — check the valid values listed above |
+| `404 Not Found` | That ID does not exist — use the list endpoints to find valid IDs |
+| `409 Conflict` on watches | That stock is already in the watch list |
+| `500 Internal Server Error` | Check the uvicorn terminal for the Python traceback |
