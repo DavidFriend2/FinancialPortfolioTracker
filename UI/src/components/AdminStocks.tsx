@@ -1,7 +1,9 @@
 import {useEffect, useState} from "react";
 import {apiFetch} from "../util/ApiFetch.tsx";
+import "./AdminStocks.css";
+import {useNavigate} from "react-router-dom";
 
-type Stock = {
+export type Stock = {
     ticker_symbol: string,
     company_name: string,
     exchange: string,
@@ -24,17 +26,59 @@ export default function AdminStocks() {
                 setError("Could not load stocks")
             }
         }
+
         loadStocks();
-    }, []);
+    }, [stocks]);
 
-    // TODO: populate stocks and add management functionality
+    const handleDelete = async (tickerSymbol: string) => {
+        const confirmed = window.confirm("Delete this item?");
 
-    console.log(stocks);
-    console.log(error);
+        if (!confirmed) return;
+
+        await apiFetch(`/stocks/${tickerSymbol}`, {
+            method: "DELETE"
+        });
+
+        setStocks(prev => prev.filter(s => s.ticker_symbol !== tickerSymbol));
+    };
+
+    const navigate = useNavigate();
 
     return (
         <div className="page-content">
             <h2>Stocks</h2>
+            {error && <span className="error">{error}</span>}
+            {stocks.length > 0 &&
+                <div id="stock-table">
+                    <div className="table-row">
+                        <h3>Ticker symbol</h3>
+                        <h3>Company Name</h3>
+                        <h3>Exchange</h3>
+                        <h3>Last Updated By</h3>
+                        <button
+                            id="create-stock"
+                            onClick={() => navigate("/admin/stocks/create")}
+                        >
+                            Add
+                        </button>
+                    </div>
+                    <hr/>
+                    {stocks.map((stock, index) => (
+                        <div className="table-row" key={index}>
+                            <div>{stock.ticker_symbol}</div>
+                            <div>{stock.company_name}</div>
+                            <div>{stock.exchange}</div>
+                            <div>{stock.updated_by}</div>
+                            <button onClick={
+                                () => navigate(`/admin/stocks/${stock.ticker_symbol}`)
+                            }>
+                                Edit
+                            </button>
+                            <button onClick={() => handleDelete(stock.ticker_symbol)}>Delete</button>
+                        </div>
+                    ))}
+                </div>
+            }
         </div>
     );
 };

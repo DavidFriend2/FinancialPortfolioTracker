@@ -1,0 +1,32 @@
+.table-row {
+    display: grid;
+    grid-template-columns: 2fr 2fr 2fr 2fr 1fr 1fr;
+    width: 100%;
+    align-items: center;
+    gap: 1em;
+    margin-bottom: 1em;
+}
+
+#create-stock {
+    grid-column: 6;
+}
+
+.table-title {
+    margin-bottom: 1em;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+
+.table-title > h2 {
+    text-align: center;
+    margin: 0;
+}
+
+h3 {
+    margin: 0;
+}
+
+hr {
+    margin-bottom: 1em;
+}

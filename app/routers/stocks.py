@@ -48,16 +48,15 @@ async def get_stock(ticker_symbol: str, db: AsyncSession = Depends(get_db)):
     return stock
 
 
-@router.post("", response_model=StockOut, status_code=status.HTTP_201_CREATED)
+@router.post("", status_code=status.HTTP_201_CREATED)
 async def create_stock(payload: StockCreate, db: AsyncSession = Depends(get_db)):
     stock = Stock(**payload.model_dump())
     db.add(stock)
     await db.commit()
     await db.refresh(stock)
-    return stock
 
 
-@router.patch("/{ticker_symbol}", response_model=StockOut)
+@router.patch("/{ticker_symbol}")
 async def update_stock(ticker_symbol: str, payload: StockUpdate, db: AsyncSession = Depends(get_db)):
     stock = await db.get(Stock, ticker_symbol.upper())
     if not stock:
@@ -66,7 +65,6 @@ async def update_stock(ticker_symbol: str, payload: StockUpdate, db: AsyncSessio
         setattr(stock, field, value)
     await db.commit()
     await db.refresh(stock)
-    return stock
 
 
 @router.delete("/{ticker_symbol}", status_code=status.HTTP_204_NO_CONTENT)

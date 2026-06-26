@@ -16,7 +16,8 @@ import {DeletePortfolio} from "./components/DeletePortfolio.tsx";
 import {CreateWatchList} from "./components/CreateWatchList.tsx";
 import {UpdateWatchList} from "./components/UpdateWatchList.tsx";
 import {DeleteWatchList} from "./components/DeleteWatchList.tsx";
-
+import AdminStockCreate from "./components/AdminStockCreate.tsx";
+import AdminStockEdit from "./components/AdminStockEdit.tsx";
 
 export default function App() {
     return (
@@ -41,6 +42,8 @@ export default function App() {
                         {/* Protected administrator routes */}
                         <Route element={<ProtectedRoute allowedRoles={["ADMIN"]}/>}>
                             <Route path="/admin/stocks" element={<AdminStocks/>}/>
+                            <Route path="/admin/stocks/create" element={<AdminStockCreate/>}/>
+                            <Route path="/admin/stocks/:tickerSymbol" element={<AdminStockEdit/>}/>
                         </Route>
 
                         {/* Protected advisor/investor routes */}
