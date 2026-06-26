@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.auth import require_admin_user
 from app.database import get_db
 from app.models import Stock
 from app.schemas import StockCreate, StockUpdate, StockOut
@@ -26,7 +27,11 @@ async def get_stock(ticker_symbol: str, db: AsyncSession = Depends(get_db)):
 
 
 @router.post("", response_model=StockOut, status_code=status.HTTP_201_CREATED)
-async def create_stock(payload: StockCreate, db: AsyncSession = Depends(get_db)):
+async def create_stock(
+    payload: StockCreate,
+    db: AsyncSession = Depends(get_db),
+    _admin = Depends(require_admin_user),
+):
     stock = Stock(**payload.model_dump())
     db.add(stock)
     await db.commit()
@@ -35,7 +40,12 @@ async def create_stock(payload: StockCreate, db: AsyncSession = Depends(get_db))
 
 
 @router.patch("/{ticker_symbol}", response_model=StockOut)
-async def update_stock(ticker_symbol: str, payload: StockUpdate, db: AsyncSession = Depends(get_db)):
+async def update_stock(
+    ticker_symbol: str,
+    payload: StockUpdate,
+    db: AsyncSession = Depends(get_db),
+    _admin = Depends(require_admin_user),
+):
     stock = await db.get(Stock, ticker_symbol.upper())
     if not stock:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Stock not found")
@@ -47,7 +57,11 @@ async def update_stock(ticker_symbol: str, payload: StockUpdate, db: AsyncSessio
 
 
 @router.delete("/{ticker_symbol}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_stock(ticker_symbol: str, db: AsyncSession = Depends(get_db)):
+async def delete_stock(
+    ticker_symbol: str,
+    db: AsyncSession = Depends(get_db),
+    _admin = Depends(require_admin_user),
+):
     stock = await db.get(Stock, ticker_symbol.upper())
     if not stock:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Stock not found")

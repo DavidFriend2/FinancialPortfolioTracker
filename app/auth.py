@@ -1,8 +1,8 @@
 """ Authentication service """
 
 from datetime import datetime, timedelta, UTC
-from jose import jwt
-from fastapi import Depends
+from jose import JWTError, jwt
+from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from pwdlib import PasswordHash
 from sqlalchemy import text, select
@@ -55,6 +55,37 @@ async def get_user_type(user: User, db: AsyncSession = Depends(get_db)):
 
     # User is an advisor if it is not an admin or investor
     return UserType.ADVISOR
+
+
+# Gets the authenticated user from the bearer token
+async def get_current_user(token: str = Depends(oauth2), db: AsyncSession = Depends(get_db)):
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        username: str | None = payload.get("sub")
+    except JWTError:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
+
+    if username is None:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
+
+    result = await db.execute(
+        select(User).from_statement(text('SELECT * FROM portfolio_tracker_schema."user" WHERE username = :username')),
+        {"username": username},
+    )
+    user: User | None = result.scalar_one_or_none()
+    if user is None:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
+    return user
+
+
+# Requires the authenticated user to be an administrator
+async def require_admin_user(current_user: User = Depends(get_current_user)):
+    if not current_user.is_admin:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Administrator privileges required",
+        )
+    return current_user
 
 
 # Generates a JWT encoded with the provided data
