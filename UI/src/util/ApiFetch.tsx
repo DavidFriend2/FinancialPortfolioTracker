@@ -11,9 +11,10 @@ export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): 
             ...(options.headers ?? {}),
         }
     });
+    const responseJson = await response.json();
     if (response.ok) {
-        return response.json();
+        return responseJson;
     } else {
-        throw new Error("API error");
+        throw new Error(responseJson.detail ?? "An uknown error occurred");
     }
 }
