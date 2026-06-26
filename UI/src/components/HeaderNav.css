@@ -1,0 +1,20 @@
+header {
+    display: flex;
+    flex-direction: column;
+}
+
+header > div {
+    display: flex;
+    flex-direction: row;
+    gap: 1em;
+    padding: 0 1em 0.5em 1em;
+    border-bottom: thin solid var(--border);
+}
+
+#logout {
+    margin-left: auto;
+}
+
+header > div > a:hover {
+    color: var(--accent);
+}
