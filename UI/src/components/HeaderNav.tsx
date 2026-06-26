@@ -9,8 +9,31 @@ export default function HeaderNav() {
 
     let navItems: { display: string, path: string }[];
     if (role === "ADMIN") {
-        navItems = [{display: "Stocks", path: "/admin/stocks"}];
-    } else {
+        navItems = [
+            {display: "Stocks", path: "/admin/stocks"},
+            { display: "Create Watch List", path: "/CreateWatchList" },
+            { display: "Edit Watch List", path: "/UpdateWatchList" },
+            { display: "Delete Watch List", path: "/DeleteWatchList" },
+        ];
+    } 
+    else if (role == "ADVISOR") {
+        navItems = [
+            { display: "Create Watch List", path: "/CreateWatchList" },
+            { display: "Edit Watch List", path: "/UpdateWatchList" },
+            { display: "Delete Watch List", path: "/DeleteWatchList" },
+        ];
+    }
+    else if (role == "INVESTOR") {
+        navItems = [
+            { display: "Create Portfolio", path: "/CreatePortfolio" },
+            { display: "Edit Portfolio", path: "/UpdatePortfolio" },
+            { display: "Delete Portfolio", path: "/DeletePortfolio" },
+            { display: "Create Watch List", path: "/CreateWatchList" },
+            { display: "Edit Watch List", path: "/UpdateWatchList" },
+            { display: "Delete Watch List", path: "/DeleteWatchList" },
+        ];
+    }
+    else {
         return (<></>);
     }
 
