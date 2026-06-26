@@ -1,0 +1,16 @@
+form {
+    display: grid;
+    grid-template-columns: auto auto;
+    width: 35%;
+    margin: 0 auto 0 auto;
+    gap: 1em;
+}
+
+form > button {
+    width: 50%;
+    margin-top: 1em;
+}
+
+#cancel {
+    margin-left: auto;
+}

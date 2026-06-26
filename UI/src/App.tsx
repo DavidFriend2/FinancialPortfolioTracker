@@ -10,6 +10,8 @@ import AdminStocks from "./components/AdminStocks.tsx";
 import Home from "./components/Home.tsx";
 import HeaderNav from "./components/HeaderNav.tsx";
 import PublicRoute from "./routes/PublicRoute.tsx";
+import AdminStockCreate from "./components/AdminStockCreate.tsx";
+import AdminStockEdit from "./components/AdminStockEdit.tsx";
 
 export default function App() {
     return (
@@ -31,6 +33,8 @@ export default function App() {
                         {/* Protected administrator routes */}
                         <Route element={<ProtectedRoute allowedRoles={["ADMIN"]}/>}>
                             <Route path="/admin/stocks" element={<AdminStocks/>}/>
+                            <Route path="/admin/stocks/create" element={<AdminStockCreate/>}/>
+                            <Route path="/admin/stocks/:tickerSymbol" element={<AdminStockEdit/>}/>
                         </Route>
 
                         {/* Protected advisor/investor routes */}
