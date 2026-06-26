@@ -1,7 +1,7 @@
 """ CRUD endpoints for Stock """
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
@@ -13,13 +13,36 @@ router = APIRouter(prefix="/stocks", tags=["Stocks"])
 
 @router.get("", response_model=list[StockOut])
 async def list_stocks(db: AsyncSession = Depends(get_db)):
-    result = await db.execute(select(Stock))
-    return result.scalars().all()
+    result = await db.execute(text(
+        """
+        SELECT s.ticker_symbol AS ticker_symbol,
+               s.company_name  AS company_name,
+               s.exchange      AS exchange,
+               u.username      AS updated_by
+        FROM portfolio_tracker_schema.stock s
+                 INNER JOIN portfolio_tracker_schema."user" u
+                            ON s.updated_by_id = u.user_id
+        """
+    ))
+    return result.mappings().all()
 
 
 @router.get("/{ticker_symbol}", response_model=StockOut)
 async def get_stock(ticker_symbol: str, db: AsyncSession = Depends(get_db)):
-    stock = await db.get(Stock, ticker_symbol.upper())
+    result = await db.execute(text(
+        """
+        SELECT s.ticker_symbol AS ticker_symbol,
+               s.company_name  AS company_name,
+               s.exchange      AS exchange,
+               u.username      AS updated_by
+        FROM portfolio_tracker_schema.stock s
+                 INNER JOIN portfolio_tracker_schema."user" u
+                            ON s.updated_by_id = u.user_id
+        WHERE s.ticker_symbol = :ticker_symbol
+        """
+    ), {'ticker_symbol': ticker_symbol.upper()})
+
+    stock = result.mappings().one_or_none()
     if not stock:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Stock not found")
     return stock

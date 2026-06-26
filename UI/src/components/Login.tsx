@@ -55,7 +55,7 @@ export default function Login() {
     return (
         <div>
             <h1>Financial Portfolio Tracker</h1>
-            <h2>Login</h2>
+            <h2>Log In</h2>
             <form id="login-form" onSubmit={(e) => handleLogin(e)}>
                 <label htmlFor="username">Username</label>
                 <input
@@ -75,7 +75,7 @@ export default function Login() {
                     placeholder="Enter Password"
                     required
                 />
-                {error && <span>{error}</span>}
+                {error && <span className="error">{error}</span>}
                 <button type="submit">Log In</button>
             </form>
         </div>

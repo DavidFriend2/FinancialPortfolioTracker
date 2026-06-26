@@ -6,23 +6,40 @@ import {AuthProvider} from "./context/AuthContext.tsx";
 import {BrowserRouter, Route, Routes} from "react-router-dom";
 import ProtectedRoute from "./routes/ProtectedRoute.tsx";
 import Login from "./components/Login.tsx";
+import AdminStocks from "./components/AdminStocks.tsx";
+import Home from "./components/Home.tsx";
+import HeaderNav from "./components/HeaderNav.tsx";
+import PublicRoute from "./routes/PublicRoute.tsx";
 
 export default function App() {
     return (
-        <section id="center">
-            <AuthProvider>
-                <BrowserRouter>
+        <AuthProvider>
+            <BrowserRouter>
+                <HeaderNav/>
+                <section id="center">
                     <Routes>
-                        {/* Public route */}
-                        <Route path="/login" element={<Login/>}/>
+                        {/* Public routes */}
+                        <Route element={<PublicRoute/>}>
+                            <Route path="/login" element={<Login/>}/>
+                        </Route>
 
-                        {/* Protected routes */}
-                        <Route element={<ProtectedRoute/>}>
-                            <Route path="/" element={<DbConnectionStatus/>}/>
+                        {/* Protected routes for any role */}
+                        <Route element={<ProtectedRoute allowedRoles={["ADMIN", "INVESTOR", "ADVISOR"]}/>}>
+                            <Route path="/" element={<Home/>}/>
+                        </Route>
+
+                        {/* Protected administrator routes */}
+                        <Route element={<ProtectedRoute allowedRoles={["ADMIN"]}/>}>
+                            <Route path="/admin/stocks" element={<AdminStocks/>}/>
+                        </Route>
+
+                        {/* Protected advisor/investor routes */}
+                        <Route element={<ProtectedRoute allowedRoles={["ADVISOR", "INVESTOR"]}/>}>
+                            <Route path="/db-connection" element={<DbConnectionStatus/>}/>
                         </Route>
                     </Routes>
-                </BrowserRouter>
-            </AuthProvider>
-        </section>
+                </section>
+            </BrowserRouter>
+        </AuthProvider>
     );
 }

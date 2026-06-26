@@ -4,6 +4,7 @@ export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): 
     const token = localStorage.getItem("token")
     const response = await fetch(`${API_BASE_URL}${endpoint}`, {
         ...options,
+        method: options.method ?? "GET",
         headers: {
             "Content-Type": "application/json",
             ...(token ? {Authorization: `Bearer ${token}`} : {}),
