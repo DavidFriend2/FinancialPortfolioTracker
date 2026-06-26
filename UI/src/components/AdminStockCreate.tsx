@@ -1,3 +1,5 @@
+// Admin stock creation form component
+
 import * as React from "react";
 import {apiFetch} from "../util/ApiFetch.tsx";
 import {useState} from "react";
@@ -15,6 +17,7 @@ export default function AdminStockCreate() {
 
     const navigate = useNavigate();
 
+    // Submit handler
     const handleCreate = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         try {
@@ -28,8 +31,8 @@ export default function AdminStockCreate() {
                 })
             });
             navigate("/admin/stocks");
-        } catch {
-            setError("Could not add stock");
+        } catch (e: unknown) {
+            setError(e instanceof Error ? e.message : "Could not add stock");
         }
     }
 
@@ -65,7 +68,13 @@ export default function AdminStockCreate() {
                     required
                 />
                 {error && <span className="error">{error}</span>}
-                <button type="button" id="cancel" onClick={() => navigate("/admin/stocks")}>Cancel</button>
+                <button
+                    type="button"
+                    id="cancel"
+                    onClick={() => navigate("/admin/stocks")}
+                >
+                    Cancel
+                </button>
                 <button type="submit">Create</button>
             </form>
         </div>

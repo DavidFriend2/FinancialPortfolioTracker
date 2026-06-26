@@ -1,3 +1,5 @@
+// Admin stock list component
+
 import {useEffect, useState} from "react";
 import {apiFetch} from "../util/ApiFetch.tsx";
 import "./AdminStocks.css";
@@ -14,35 +16,33 @@ export default function AdminStocks() {
     const [stocks, setStocks] = useState<Stock[]>([]);
     const [error, setError] = useState("");
 
+    const navigate = useNavigate();
+
+    // Load the list of stocks from the API
     useEffect(() => {
         async function loadStocks() {
             try {
                 const stocksResp = await apiFetch<Stock[]>("/stocks");
                 setStocks(stocksResp);
                 if (stocksResp.length == 0) {
-                    setError("Could not load stocks")
+                    setError("No stocks found");
                 }
-            } catch {
-                setError("Could not load stocks")
+            } catch (err: unknown) {
+                setError(err instanceof Error ? err.message : "Could not load stocks");
             }
         }
 
         loadStocks();
     }, [stocks]);
 
+    // Delete handler
     const handleDelete = async (tickerSymbol: string) => {
-        const confirmed = window.confirm("Delete this item?");
-
-        if (!confirmed) return;
-
-        await apiFetch(`/stocks/${tickerSymbol}`, {
-            method: "DELETE"
-        });
-
-        setStocks(prev => prev.filter(s => s.ticker_symbol !== tickerSymbol));
+        const confirmed = window.confirm(`Delete stock ${tickerSymbol}?`);
+        if (confirmed) {
+            await apiFetch<void>(`/stocks/${tickerSymbol}`, {method: "DELETE"});
+            setStocks(prev => prev.filter(s => s.ticker_symbol !== tickerSymbol));
+        }
     };
-
-    const navigate = useNavigate();
 
     return (
         <div className="page-content">

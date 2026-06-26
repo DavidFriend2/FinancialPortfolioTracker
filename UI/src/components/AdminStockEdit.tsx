@@ -1,3 +1,5 @@
+// Admin stock edit form component
+
 import * as React from "react";
 import {apiFetch} from "../util/ApiFetch.tsx";
 import {useEffect, useState} from "react";
@@ -16,24 +18,26 @@ export default function AdminStockEdit() {
 
     const navigate = useNavigate();
 
+    // Load the current stock details into the form
     useEffect(() => {
         if (!tickerSymbol) {
             return;
         }
+
         async function loadStock() {
             try {
-                console.log(tickerSymbol);
                 const stock = await apiFetch<Stock>(`/stocks/${tickerSymbol}`);
                 setCompanyName(stock.company_name)
                 setExchange(stock.exchange)
-            } catch {
-                setError("Could not load stock")
+            } catch (err: unknown) {
+                setError(err instanceof Error ? err.message : "Could not edit stock");
             }
         }
 
         loadStock();
     }, [tickerSymbol]);
 
+    // Submit handler
     const handleEdit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         try {
@@ -46,8 +50,8 @@ export default function AdminStockEdit() {
                 })
             });
             navigate("/admin/stocks");
-        } catch {
-            setError("Could not edit stock");
+        } catch (err: unknown) {
+            setError(err instanceof Error ? err.message : "Could not edit stock");
         }
     }
 
@@ -76,7 +80,13 @@ export default function AdminStockEdit() {
                     required
                 />
                 {error && <span className="error">{error}</span>}
-                <button type="button" id="cancel" onClick={() => navigate("/admin/stocks")}>Cancel</button>
+                <button
+                    type="button"
+                    id="cancel"
+                    onClick={() => navigate("/admin/stocks")}
+                >
+                    Cancel
+                </button>
                 <button type="submit">Edit</button>
             </form>
         </div>

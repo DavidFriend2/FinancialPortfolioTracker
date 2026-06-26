@@ -23,6 +23,7 @@ export default function App() {
                         {/* Public routes */}
                         <Route element={<PublicRoute/>}>
                             <Route path="/login" element={<Login/>}/>
+                            <Route path="/db-connection" element={<DbConnectionStatus/>}/>
                         </Route>
 
                         {/* Protected routes for any role */}
@@ -35,11 +36,6 @@ export default function App() {
                             <Route path="/admin/stocks" element={<AdminStocks/>}/>
                             <Route path="/admin/stocks/create" element={<AdminStockCreate/>}/>
                             <Route path="/admin/stocks/:tickerSymbol" element={<AdminStockEdit/>}/>
-                        </Route>
-
-                        {/* Protected advisor/investor routes */}
-                        <Route element={<ProtectedRoute allowedRoles={["ADVISOR", "INVESTOR"]}/>}>
-                            <Route path="/db-connection" element={<DbConnectionStatus/>}/>
                         </Route>
                     </Routes>
                 </section>

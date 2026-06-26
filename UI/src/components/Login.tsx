@@ -47,8 +47,8 @@ export default function Login() {
             });
             login(response.user_id, response.username, response.role, response.token);
             navigate(from, {replace: true});
-        } catch {
-            setError("Invalid username or password");
+        } catch (err: unknown) {
+            setError(err instanceof Error ? err.message : "Invalid username or password");
         }
     }
 
