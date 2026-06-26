@@ -207,6 +207,9 @@ class WatchListCreate(BaseModel):
     owner_id: int
     name: str
 
+class WatchListUpdate(BaseModel):
+    owner_id: Optional[int] = None
+    name: Optional[str] = None
 
 class WatchListOut(BaseModel):
     list_id: int

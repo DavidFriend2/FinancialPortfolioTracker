@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
 from app.models import WatchList, Watches
-from app.schemas import WatchListCreate, WatchListOut, WatchesAdd, WatchesOut
+from app.schemas import WatchListCreate, WatchListOut, WatchesAdd, WatchesOut, WatchListUpdate
 
 router = APIRouter(prefix="/watchlists", tags=["Watch Lists"])
 
@@ -39,6 +39,16 @@ async def create_watchlist(payload: WatchListCreate, db: AsyncSession = Depends(
     await db.refresh(wl)
     return wl
 
+@router.patch("/{list_id}", response_model=WatchListOut)
+async def update_watchlist(list_id: int, payload: WatchListUpdate, db: AsyncSession = Depends(get_db)):
+    watchlist = await db.get(WatchList, list_id)
+    if not watchlist:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Watch List not found")
+    for field, value in payload.model_dump(exclude_none=True).items():
+        setattr(watchlist, field, value)
+    await db.commit()
+    await db.refresh(watchlist)
+    return watchlist
 
 @router.delete("/{list_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_watchlist(list_id: int, db: AsyncSession = Depends(get_db)):
