@@ -1,54 +1,83 @@
 import React from 'react';
 import type { FormEvent } from "react";
 import { useState } from "react";
-import {AuthProvider, useAuth} from "../context/AuthContext.tsx";
+import {useAuth} from "../context/AuthContext.tsx";
+import {apiFetch} from "../util/ApiFetch.tsx";
+import {useNavigate} from "react-router-dom";
 
 export function CreatePortfolio() {
     // Set the consts to store and set Portfolio data
-    const [portfolio_id, setPortfolio_id] = useState(1);
+    const [portfolio_id, setPortfolio_id] = useState(0);
     const [name, setName] = useState("");
     const [cash_balance, setCash_balance] = useState(0);
     const [type, setType] = useState("");
-    const [owner_id, setOwner_id] = useState(60);
+    const [owner_id, setOwner_id] = useState(0);
+    const [error, setError] = useState("");
 
     const { userId } = useAuth();
+
+    const navigate = useNavigate();
     
-    // Store data as a multivalued const
-    const data = {
-        portfolio_id: portfolio_id,
-        name: name,
-        cash_balance: cash_balance,
-        type: type,
-        owner_id: userId,
-    };
-
-    // Send data to the backend
-    const handleSubmit = async (e: FormEvent) => {
+    // Submit handler
+    const handleCreate = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-
-        const response = await fetch("http://localhost:8000/portfolios", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data),
-        });
-
-        // Reset fields
-        setPortfolio_id(1);
-        setName("");
-        setCash_balance(0);
-        setType("");
-        setOwner_id(60);
-    };
+        try {
+            await apiFetch<void>("/portfolios", {
+                method: "POST",
+                body: JSON.stringify({
+                    owner_id: Number(userId),
+                    name: name,
+                    cash_balance: cash_balance,
+                    type: type.toUpperCase(),
+                })
+            });
+            navigate("/portfolios");
+        } 
+        catch (e: unknown) {
+            setError(e instanceof Error ? e.message : "Could not add portfolio");
+        }
+    }
 
     return (
-        <div className="CreatePortfolio">
-            {/* Set values and call the handleSubmit function when clicked */}
-            {/* portfolio_id and owner_id may not be set by the user */}
-            <form onSubmit={handleSubmit}>
-                <input value={name} placeholder="Portfolio Name" onChange={(e) => setName(e.target.value)} />
-                <input value={cash_balance} type="number" placeholder="Balance" onChange={(e) => setCash_balance(parseFloat(e.target.value))} />
-                <input value={type} placeholder="Type" onChange={(e) => setType(e.target.value.toUpperCase())} />
-                <button type="submit">Create Portfolio</button>
+        <div className="page-content">
+            <h2>Create Portfolio</h2>
+            <form onSubmit={(e) => handleCreate(e)}>
+                <label htmlFor="name">Name</label>
+                <input
+                    id="name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Enter Name"
+                    required
+                />
+                <label htmlFor="balance">Cash Balance</label>
+                <input
+                    id="balance"
+                    type="text"
+                    value={cash_balance}
+                    onChange={(e) => setCash_balance(e.target.value)}
+                    placeholder="Enter Cash Balance"
+                    required
+                />
+                <label htmlFor="type">Type</label>
+                <input
+                    id="type"
+                    type="text"
+                    value={type}
+                    onChange={(e) => setType(e.target.value)}
+                    placeholder="Enter Type"
+                    required
+                />
+                {error && <span className="error">{error}</span>}
+                <button
+                    type="button"
+                    id="cancel"
+                    onClick={() => navigate("/portfolio")}
+                >
+                    Cancel
+                </button>
+                <button type="submit">Create</button>
             </form>
         </div>
     );
