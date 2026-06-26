@@ -11,10 +11,13 @@ export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): 
             ...(options.headers ?? {}),
         }
     });
-    const responseJson = await response.json();
+
+    const responseText = await response.text();
+    const responseJson = responseText ? JSON.parse(responseText) : null;
+
     if (response.ok) {
-        return responseJson;
+        return responseJson as T;
     } else {
-        throw new Error(responseJson.detail ?? "An uknown error occurred");
+        throw new Error(responseJson?.detail ?? "An unknown error occurred");
     }
 }

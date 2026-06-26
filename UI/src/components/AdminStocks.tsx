@@ -33,7 +33,7 @@ export default function AdminStocks() {
         }
 
         loadStocks();
-    }, [stocks]);
+    }, []);
 
     // Delete handler
     const handleDelete = async (tickerSymbol: string) => {
