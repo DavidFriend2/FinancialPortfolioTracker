@@ -9,6 +9,6 @@ export default function Home() {
     if (role === "ADMIN") {
         return <Navigate to="/admin/stocks" replace/>;
     } else {
-        return <Navigate to="/db-connection" replace/>;
+        return <Navigate to="/CreateWatchlist" replace/>;
     }
 };
