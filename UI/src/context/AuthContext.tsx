@@ -1,6 +1,6 @@
 // Authentication context component
 
-import {createContext, type ReactNode, useContext, useEffect, useState} from "react";
+import {createContext, type ReactNode, useContext, useState} from "react";
 
 export type UserRole = "ADMIN" | "INVESTOR" | "ADVISOR"
 
@@ -15,37 +15,17 @@ type AuthContextType = {
 }
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// Define the context provider
+// Define the context provider props
 type AuthProviderProps = {
     children: ReactNode
 };
 
 export function AuthProvider({children}: AuthProviderProps) {
     // Add hooks for the authenticated user details
-    const [userId, setUserId] = useState<string | null>(null);
-    const [username, setUsername] = useState<string | null>(null);
-    const [role, setRole] = useState<UserRole | null>(null);
-    const [token, setToken] = useState<string | null>(null);
-
-    // Syncs authenticated user details with local storage
-    useEffect(() => {
-        const savedUserId: string | null = localStorage.getItem("userId");
-        if (savedUserId) {
-            setUserId(savedUserId);
-        }
-        const savedUsername: string | null = localStorage.getItem("username");
-        if (savedUsername) {
-            setUsername(savedUsername);
-        }
-        const savedRole: UserRole | null = localStorage.getItem("role") as UserRole;
-        if (savedRole) {
-            setRole(savedRole);
-        }
-        const savedToken: string | null = localStorage.getItem("token");
-        if (savedToken) {
-            setToken(savedToken);
-        }
-    }, []);
+    const [userId, setUserId] = useState<string | null>(() => localStorage.getItem("userId"));
+    const [username, setUsername] = useState<string | null>(() => localStorage.getItem("username"));
+    const [role, setRole] = useState<UserRole | null>(() => localStorage.getItem("role") as UserRole);
+    const [token, setToken] = useState<string | null>(() => localStorage.getItem("token"));
 
     // Define login and logout functions
     const login = (

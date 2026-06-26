@@ -137,7 +137,7 @@ class StockOut(BaseModel):
     ticker_symbol: str
     company_name: str
     exchange: str
-    updated_by_id: int
+    updated_by: str
 
     model_config = {"from_attributes": True}
 
@@ -207,6 +207,9 @@ class WatchListCreate(BaseModel):
     owner_id: int
     name: str
 
+class WatchListUpdate(BaseModel):
+    owner_id: Optional[int] = None
+    name: Optional[str] = None
 
 class WatchListOut(BaseModel):
     list_id: int
