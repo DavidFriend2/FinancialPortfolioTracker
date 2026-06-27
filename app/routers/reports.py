@@ -42,7 +42,7 @@ async def transaction_summary(db: AsyncSession = Depends(get_db)):
                AVG(cost)      AS average_cost,
                MIN(cost)      AS minimum_cost,
                MAX(cost)      AS maximum_cost,
-               SUM(shares_qty) AS total_shares
+               SUM(shares_qty)::BIGINT AS total_shares
         FROM portfolio_tracker_schema.transaction
         GROUP BY type
         ORDER BY type

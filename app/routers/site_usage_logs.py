@@ -10,7 +10,7 @@ from app.schemas import SiteUsageLogCreate, SiteUsageLogOut
 router = APIRouter(prefix="/site-usage-logs", tags=["Site Usage Logs"])
 
 _LOG_SELECT = """
-    SELECT log_id, date_time, log_type, user_id, user_type
+    SELECT log_id, date_time, log_type, user_id
     FROM portfolio_tracker_schema.site_usage_log
 """
 
@@ -46,18 +46,16 @@ async def get_site_usage_log(log_id: int, db: AsyncSession = Depends(get_db)):
 async def create_site_usage_log(payload: SiteUsageLogCreate, db: AsyncSession = Depends(get_db)):
     result = await db.execute(
         text("""
-            INSERT INTO portfolio_tracker_schema.site_usage_log (log_type, user_id, user_type)
+            INSERT INTO portfolio_tracker_schema.site_usage_log (log_type, user_id)
             VALUES (
-                :log_type::portfolio_tracker_schema.log_type,
-                :user_id,
-                :user_type::portfolio_tracker_schema.user_type
+                CAST(:log_type AS portfolio_tracker_schema.log_type),
+                :user_id
             )
-            RETURNING log_id, date_time, log_type, user_id, user_type
+            RETURNING log_id, date_time, log_type, user_id
         """),
         {
             "log_type": payload.log_type.value,
             "user_id": payload.user_id,
-            "user_type": payload.user_type.value,
         },
     )
     row = result.mappings().one()
