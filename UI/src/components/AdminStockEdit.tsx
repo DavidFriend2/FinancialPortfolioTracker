@@ -87,7 +87,7 @@ export default function AdminStockEdit() {
                 >
                     Cancel
                 </button>
-                <button type="submit">Edit</button>
+                <button type="submit">Save</button>
             </form>
         </div>
     );

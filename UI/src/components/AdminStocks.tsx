@@ -72,7 +72,7 @@ export default function AdminStocks() {
                             <button onClick={
                                 () => navigate(`/admin/stocks/${stock.ticker_symbol}`)
                             }>
-                                Save
+                                Edit
                             </button>
                             <button onClick={() => handleDelete(stock.ticker_symbol)}>Delete</button>
                         </div>
