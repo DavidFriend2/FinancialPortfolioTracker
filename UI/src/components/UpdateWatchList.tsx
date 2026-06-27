@@ -1,91 +1,90 @@
 import React from 'react';
 import type { FormEvent } from "react";
+import {apiFetch} from "../util/ApiFetch.tsx";
 import { useState, useEffect } from "react";
-import {AuthProvider, useAuth} from "../context/AuthContext.tsx";
+import {useNavigate, useParams} from "react-router-dom";
+import {useAuth} from "../context/AuthContext.tsx";
+import type {WatchList} from "./WatchList.tsx";
 
 export function UpdateWatchList() {
     // Set the consts to store and set Watch List data
-    const [list_id, setList_Id] = useState(0);
+    const {list_id} = useParams();
     const [owner_id, setOwner_Id] = useState(0);
     const [name, setName] = useState("");
     const [date_Added, setDate_Added] = useState("");
 
     const { userId } = useAuth();
+    const navigate = useNavigate();
 
-    // Create the WatchList Type
-    interface WatchList {
-        list_id: number,
-        owner_id: number,
-        name: string,
-        date_Added: string,
-    }
+    // Set error const
+    const [error, setError] = useState("");
 
-    // Set watchList consts
-    const [watchLists, setWatchLists] = useState<WatchList[]>([]);
-    const [selected, setSelected] = useState<WatchList | null>(null);
-
-    // Allow users to only view their owned Watch Lists
+    // Load the current watch list details into the form
     useEffect(() => {
-        const fetchWatchLists = async () => {
-            const response = await fetch(`http://localhost:8000/watchlists/user/${userId}`);
-            const data: WatchList[] = await response.json();
-            setWatchLists(data.filter((w) => w.owner_id == Number(userId)));
-        };
-        fetchWatchLists();
-    }, [userId]);
+        if (!list_id) {
+            return;
+        }
 
-    // Display current values to user
-    if (!selected) {
-        return (
-        <div>
-            <h2>Watch Lists</h2>
-            {watchLists.map((w) => (
-            <button key={w.list_id} onClick={() => { 
-                setSelected(w); 
-                setList_Id(w.list_id);
-                setOwner_Id(w.owner_id); 
-                setName(w.name); 
-                setDate_Added(w.date_Added); 
-            }}>
-                {w.name}
-            </button>
-            ))}
-        </div>
-        );
-    }
+        async function loadWatchList() {
+            try {
+                const watchList = await apiFetch<WatchList>(`/watchlists/${list_id}`);
+                setName(watchList.name)
+                setOwner_Id(watchList.owner_id);
+                setDate_Added(watchList.date_added);
+            } 
+            catch (err: unknown) {
+                setError(err instanceof Error ? err.message : "Could not edit watch list");
+            }
+        }
 
-    // Store data as a multivalued const
-    const data = {
-        list_id: list_id,
-        owner_id: userId,
-        name: name,
-        date_Added: date_Added,
-    };
+        loadWatchList();
+    }, [list_id]);
 
-    // Send data to the backend
-    const handleSubmit = async (e: FormEvent) => {
+    // Submit handler
+    const handleEdit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-
-        const response = await fetch(`http://localhost:8000/watchlists/${list_id}`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data),
-        });
-
-        // Reset fields
-        setList_Id(0);
-        setOwner_Id(0);
-        setName("");
-        setDate_Added("");
-    };
+        try {
+            await apiFetch<void>(`/watchlists/${list_id}`, {
+                method: "PATCH",
+                body: JSON.stringify({
+                    name: name,
+                })
+            });
+            navigate("/watchlist");
+        } catch (err: unknown) {
+            setError(err instanceof Error ? err.message : "Could not edit watch list");
+        }
+    }
 
     return (
-        <div className="UpdateWatchList">
-            {/* Set values and call the handleSubmit function when clicked */}
-            {/* list_id, owner_id, and date_Added may not be set by the user */}
-            <form onSubmit={handleSubmit}>
-                <input value={name} placeholder={selected.name} onChange={(e) => setName(e.target.value)} />
-                <button type="submit">Update Watch List</button>
+        <div className="page-content">
+            <h2>Edit Watch List</h2>
+            <form onSubmit={(e) => handleEdit(e)}>
+                <div>List ID</div>
+                <div>{list_id}</div>
+                <div>Owner ID</div>
+                <div>{owner_id}</div>
+                <label htmlFor="name">Name</label>
+                <input
+                    id="name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Enter Name"
+                    required
+                />
+                <div>Date Added</div>
+                <div>{date_Added}</div>
+                <button type="submit">Save</button>
+                <button type="button" onClick={() => navigate(`/watchlists/${list_id}/stocks`)}>View Stocks</button>
+                {error && <span className="error">{error}</span>}
+                <button
+                    type="button"
+                    id="cancel"
+                    onClick={() => navigate("/watchlist")}
+                >
+                    Cancel
+                </button>
             </form>
         </div>
     );
