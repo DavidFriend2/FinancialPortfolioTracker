@@ -51,6 +51,7 @@ export default function App() {
                             <Route path="/UpdateWatchList" element={<UpdateWatchList />} />
                             <Route path="/WatchList" element={<WatchList />} />
                             <Route path="/watchlists" element={<WatchList />} />
+                            <Route path="/watchlists/user/:owner_id" element={<WatchList />} />
                             <Route path="/watchlists/:list_id" element={<UpdateWatchList />} />
                             <Route path="/watchlists/:list_id/stocks" element={<WatchListStock />} />
                         </Route>
@@ -61,6 +62,7 @@ export default function App() {
                             <Route path="/UpdatePortfolio" element={<UpdatePortfolio />} />
                             <Route path="/Portfolio" element={<Portfolio />} />
                             <Route path="/portfolios" element={<Portfolio />} />
+                            <Route path="/portfolios/investor/:owner_id" element={<Portfolio />} />
                             <Route path="/portfolios/:portfolio_id" element={<UpdatePortfolio />} />
                         </Route>
                     </Routes>

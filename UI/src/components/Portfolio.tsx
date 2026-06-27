@@ -30,13 +30,9 @@ export function Portfolio() {
     useEffect(() => {
         async function loadPortfolios() {
             try {
-                const portfolioResponse = await apiFetch<Portfolio[]>("/portfolios");
                 // Ensure the user can only see their own portfolios
-                const filtered = portfolioResponse.filter(p => p.owner_id === Number(userId));
-                setPortfolios(filtered);
-                if (filtered.length === 0) {
-                    setError("No portfolios found");
-                }
+                const portfolioResponse = await apiFetch<Portfolio[]>(`/portfolios/investor/${userId}`);
+                setPortfolios(portfolioResponse);
             } 
             catch (err: unknown) {
                 setError(err instanceof Error ? err.message : "Could not load portfolios");

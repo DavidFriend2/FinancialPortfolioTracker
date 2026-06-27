@@ -53,7 +53,7 @@ async def create_portfolio(payload: PortfolioCreate, db: AsyncSession = Depends(
     result = await db.execute(
         text("""
             INSERT INTO portfolio_tracker_schema.portfolio (name, cash_balance, type, owner_id)
-            VALUES (:name, :cash_balance, :type::portfolio_tracker_schema.portfolio_type, :owner_id)
+            VALUES (:name, :cash_balance, CAST(:type AS portfolio_tracker_schema.portfolio_type), :owner_id)
             RETURNING portfolio_id
         """),
         {
@@ -85,7 +85,7 @@ async def update_portfolio(portfolio_id: int, payload: PortfolioUpdate, db: Asyn
             UPDATE portfolio_tracker_schema.portfolio
             SET name         = COALESCE(:name, name),
                 cash_balance = COALESCE(:cash_balance, cash_balance),
-                type         = COALESCE(:type::portfolio_tracker_schema.portfolio_type, type)
+                type         = COALESCE(CAST(:type AS portfolio_tracker_schema.portfolio_type), type)
             WHERE portfolio_id = :id
         """),
         {
