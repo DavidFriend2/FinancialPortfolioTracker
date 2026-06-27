@@ -4,8 +4,9 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.auth import require_admin_user
+from app.auth import require_user_type
 from app.database import get_db
+from app.models import UserType
 from app.schemas import StockCreate, StockUpdate, StockOut
 
 router = APIRouter(prefix="/stocks", tags=["Stocks"])
@@ -42,7 +43,7 @@ async def get_stock(ticker_symbol: str, db: AsyncSession = Depends(get_db)):
 async def create_stock(
     payload: StockCreate,
     db: AsyncSession = Depends(get_db),
-    _admin = Depends(require_admin_user),
+    _admin = Depends(require_user_type(UserType.ADMIN)),
 ):
     await db.execute(
         text("""
@@ -69,7 +70,7 @@ async def update_stock(
     ticker_symbol: str,
     payload: StockUpdate,
     db: AsyncSession = Depends(get_db),
-    _admin = Depends(require_admin_user),
+    _admin = Depends(require_user_type(UserType.ADMIN)),
 ):
     ticker = ticker_symbol.upper()
     check = await db.execute(
@@ -106,7 +107,7 @@ async def update_stock(
 async def delete_stock(
     ticker_symbol: str,
     db: AsyncSession = Depends(get_db),
-    _admin = Depends(require_admin_user),
+    _admin = Depends(require_user_type(UserType.ADMIN)),
 ):
     ticker = ticker_symbol.upper()
 
