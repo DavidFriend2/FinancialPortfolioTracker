@@ -1,97 +1,111 @@
 import React from 'react';
 import type { FormEvent } from "react";
+import {apiFetch} from "../util/ApiFetch.tsx";
 import { useState, useEffect } from "react";
-import {AuthProvider, useAuth} from "../context/AuthContext.tsx";
+import {useNavigate, useParams} from "react-router-dom";
+import {useAuth} from "../context/AuthContext.tsx";
+import type { Portfolio } from './Portfolio.tsx';
 
 export function UpdatePortfolio() {
     // Set the consts to store and set Portfolio data
-    const [portfolio_id, setPortfolio_id] = useState(1);
+    const {portfolio_id} = useParams();
     const [name, setName] = useState("");
-    const [cash_balance, setCash_balance] = useState(0);
+    const [cash_balance, setCash_balance] = useState("");
     const [type, setType] = useState("");
-    const [owner_id, setOwner_id] = useState(60);
+    const [owner_id, setOwner_id] = useState(0);
 
     const { userId } = useAuth();
+    const navigate = useNavigate();
 
-    // Create the Portfolio Type
-    interface Portfolio {
-        portfolio_id: number;
-        name: string;
-        cash_balance: number;
-        type: string;
-        owner_id: number;
-    }
+    // Set error const
+    const [error, setError] = useState("");
 
-    // Set Portfolio consts
-    const [portfolios, setPortfolios] = useState<Portfolio[]>([]);
-    const [selected, setSelected] = useState<Portfolio | null>(null);
-
-    // Allow users to only view their owned portfolios
+    // Load the current portfolio details into the form
     useEffect(() => {
-        const fetchPortfolios = async () => {
-            const response = await fetch(`http://localhost:8000/portfolios/investor/${userId}`);
-            const data: Portfolio[] = await response.json();
-            setPortfolios(data);
-        };
-        fetchPortfolios();
-    }, [userId]);
+        if (!portfolio_id) {
+            return;
+        }
 
-    // Display current values to user
-    if (!selected) {
-        return (
-        <div>
-            <h2>Portfolios</h2>
-            {portfolios.map((p) => (
-            <button key={p.portfolio_id} onClick={() => { 
-                setSelected(p); 
-                setPortfolio_id(p.portfolio_id);
-                setName(p.name); 
-                setCash_balance(p.cash_balance); 
-                setType(p.type); 
-            }}>
-                {p.name}
-            </button>
-            ))}
-        </div>
-        );
-    }
+        async function loadPortfolio() {
+            try {
+                const portfolio = await apiFetch<Portfolio>(`/portfolios/${portfolio_id}`);
+                setName(portfolio.name)
+                setCash_balance(portfolio.cash_balance);
+                setType(portfolio.type);
+                setOwner_id(portfolio.owner_id);
+            } 
+            catch (err: unknown) {
+                setError(err instanceof Error ? err.message : "Could not edit portfolio");
+            }
+        }
 
-    // Store data as a multivalued const
-    const data = {
-        portfolio_id: portfolio_id,
-        name: name,
-        cash_balance: cash_balance,
-        type: type,
-        owner_id: userId,
-    };
+        loadPortfolio();
+    }, [portfolio_id]);
 
-    // Send data to the backend
-    const handleSubmit = async (e: FormEvent) => {
+    // Submit handler
+    const handleEdit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-
-        const response = await fetch(`http://localhost:8000/portfolios/${portfolio_id}`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data),
-        });
-
-        // Reset fields
-        setPortfolio_id(1);
-        setName("");
-        setCash_balance(0);
-        setType("");
-        setOwner_id(60);
-    };
+        try {
+            await apiFetch<void>(`/portfolios/${portfolio_id}`, {
+                method: "PATCH",
+                body: JSON.stringify({
+                    owner_id: Number(userId),
+                    name: name,
+                    cash_balance: parseFloat(cash_balance),
+                    type: type.toUpperCase(),
+                })
+            });
+            navigate("/portfolios");
+        } 
+        catch (err: unknown) {
+            setError(err instanceof Error ? err.message : "Could not edit portfolio");
+        }
+    }
 
     return (
-        <div className="UpdatePortfolio">
-            {/* Set values and call the handleSubmit function when clicked */}
-            {/* portfolio_id and owner_id may not be set by the user */}
-            <form onSubmit={handleSubmit}>
-                <input value={name} placeholder={selected.name} onChange={(e) => setName(e.target.value)} />
-                <input value={cash_balance} placeholder={selected.cash_balance.toString()} onChange={(e) => setCash_balance(parseFloat(e.target.value))} />
-                <input value={type} placeholder={selected.type} onChange={(e) => setType(e.target.value.toUpperCase())} />
-                <button type="submit">Update Portfolio</button>
+        <div className="page-content">
+            <h2>Edit Portfolio</h2>
+            <form onSubmit={(e) => handleEdit(e)}>
+                <div>Portfolio ID</div>
+                <div>{portfolio_id}</div>
+                <label htmlFor="name">Name</label>
+                <input
+                    id="name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Enter Name"
+                    required
+                />
+                <label htmlFor="cash_balance">Cash Balance</label>
+                <input
+                    id="cash_balance"
+                    type="text"
+                    value={cash_balance}
+                    onChange={(e) => setCash_balance(e.target.value)}
+                    placeholder="Enter Cash Balance"
+                    required
+                />
+                <label htmlFor="type">Type</label>
+                <input
+                    id="type"
+                    type="text"
+                    value={type}
+                    onChange={(e) => setType(e.target.value)}
+                    placeholder="Enter Type"
+                    required
+                />
+                <div>Owner ID</div>
+                <div>{owner_id}</div>
+                {error && <span className="error">{error}</span>}
+                <button
+                    type="button"
+                    id="cancel"
+                    onClick={() => navigate("/portfolios")}
+                >
+                    Cancel
+                </button>
+                <button type="submit">Save</button>
             </form>
         </div>
     );

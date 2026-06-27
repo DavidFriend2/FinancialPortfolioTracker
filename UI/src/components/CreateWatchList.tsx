@@ -1,7 +1,9 @@
 import React from 'react';
 import type { FormEvent } from "react";
+import {apiFetch} from "../util/ApiFetch.tsx";
 import { useState } from "react";
-import {AuthProvider, useAuth} from "../context/AuthContext.tsx";
+import {useNavigate} from "react-router-dom";
+import {useAuth} from "../context/AuthContext.tsx";
 
 export function CreateWatchList() {
     // Set the consts to store and set Watch List data
@@ -9,41 +11,52 @@ export function CreateWatchList() {
     const [owner_id, setOwner_Id] = useState(0);
     const [name, setName] = useState("");
     const [date_Added, setDate_Added] = useState("");
+    const [error, setError] = useState("");
 
     const { userId } = useAuth();
+
+    const navigate = useNavigate();
     
-    // Store data as a multivalued const
-    const data = {
-        list_id: list_id,
-        owner_id: userId,
-        name: name,
-        date_Added: date_Added,
-    };
-
-    // Send data to the backend
-    const handleSubmit = async (e: FormEvent) => {
+    // Submit handler
+    const handleCreate = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-
-        const response = await fetch("http://localhost:8000/watchlists", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data),
-        });
-
-        // Reset fields
-        setList_Id(0);
-        setOwner_Id(0);
-        setName("");
-        setDate_Added("");
-    };
+        try {
+            await apiFetch<void>("/watchlists", {
+                method: "POST",
+                body: JSON.stringify({
+                    owner_id: Number(userId),
+                    name: name,
+                })
+            });
+            navigate("/watchlists");
+        } 
+        catch (e: unknown) {
+            setError(e instanceof Error ? e.message : "Could not add watch list");
+        }
+    }
 
     return (
-        <div className="CreateWatchList">
-            {/* Set values and call the handleSubmit function when clicked */}
-            {/* list_Id, owner_id, and date_Added may not be set by the user */}
-            <form onSubmit={handleSubmit}>
-                <input value={name} placeholder="Watch List Name" onChange={(e) => setName(e.target.value)} />
-                <button type="submit">Create Watch List</button>
+        <div className="page-content">
+            <h2>Create Watch List</h2>
+            <form onSubmit={(e) => handleCreate(e)}>
+                <label htmlFor="name">Name</label>
+                <input
+                    id="name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Enter Name"
+                    required
+                />
+                {error && <span className="error">{error}</span>}
+                <button
+                    type="button"
+                    id="cancel"
+                    onClick={() => navigate("/watchlists")}
+                >
+                    Cancel
+                </button>
+                <button type="submit">Create</button>
             </form>
         </div>
     );
