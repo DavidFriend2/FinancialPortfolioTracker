@@ -50,6 +50,7 @@ class UserOut(BaseModel):
     username: str
     email: str
     is_admin: bool
+    user_type: str
 
     model_config = {"from_attributes": True}
 
@@ -62,8 +63,10 @@ class FinancialAdvisorCreate(BaseModel):
 
 
 class FinancialAdvisorOut(BaseModel):
-    license_no: int
     user_id: int
+    license_no: int
+    username: str
+    email: str
 
     model_config = {"from_attributes": True}
 
@@ -82,6 +85,8 @@ class InvestorUpdate(BaseModel):
 class InvestorOut(BaseModel):
     user_id: int
     advisor_id: Optional[int] = None
+    username: str
+    email: str
 
     model_config = {"from_attributes": True}
 
@@ -107,6 +112,7 @@ class PortfolioOut(BaseModel):
     cash_balance: Decimal
     type: PortfolioType
     owner_id: int
+    owner_username: str
 
     model_config = {"from_attributes": True}
 
@@ -174,6 +180,7 @@ class TransactionOut(BaseModel):
     type: TransactionType
     portfolio_id: int
     ticker_symbol: str
+    company_name: str
 
     model_config = {"from_attributes": True}
 
@@ -229,6 +236,8 @@ class WatchesAdd(BaseModel):
 class WatchesOut(BaseModel):
     watch_list_id: int
     ticker_symbol: str
+    company_name: str
+    exchange: str
 
     model_config = {"from_attributes": True}
 
