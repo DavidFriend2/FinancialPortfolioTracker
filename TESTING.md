@@ -44,8 +44,6 @@ WHERE schema_name = 'portfolio_tracker_schema';
 -- Row counts for every table
 SELECT 'user'                 AS tbl, COUNT(*) FROM portfolio_tracker_schema.user
 UNION ALL
-SELECT 'administrator',               COUNT(*) FROM portfolio_tracker_schema.administrator
-UNION ALL
 SELECT 'financial_advisor',           COUNT(*) FROM portfolio_tracker_schema.financial_advisor
 UNION ALL
 SELECT 'investor',                    COUNT(*) FROM portfolio_tracker_schema.investor
@@ -400,14 +398,13 @@ curl http://localhost:8000/site-usage-logs/1
 # Create a log entry
 curl -X POST http://localhost:8000/site-usage-logs \
   -H "Content-Type: application/json" \
-  -d "{\"log_type\": \"LOGIN\", \"user_id\": 1, \"user_type\": \"ADVISOR\"}"
+  -d "{\"log_type\": \"LOGIN\", \"user_id\": 1}"
 
 # Delete
 curl -X DELETE http://localhost:8000/site-usage-logs/1
 ```
 
-Valid `log_type` values: `LOGIN`, `PAGE_VISIT`, `SESSION_START`  
-Valid `user_type` values: `INVESTOR`, `ADVISOR`
+Valid `log_type` values: `LOGIN`, `PAGE_VISIT`, `SESSION_START`
 
 ---
 

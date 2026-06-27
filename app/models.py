@@ -190,6 +190,5 @@ class SiteUsageLog(Base):
     date_time = Column("date_time", DateTime, nullable=False, server_default=func.now())
     log_type = Column("log_type", Enum(LogType, schema=SCHEMA, name="log_type"), nullable=False)
     user_id = Column("user_id", BigInteger, ForeignKey(f"{SCHEMA}.user.user_id"), nullable=False)
-    user_type = Column("user_type", Enum(UserType, schema=SCHEMA, name="user_type"), nullable=False)
 
     user = relationship("User", back_populates="site_logs")

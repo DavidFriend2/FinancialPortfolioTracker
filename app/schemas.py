@@ -238,7 +238,6 @@ class WatchesOut(BaseModel):
 class SiteUsageLogCreate(BaseModel):
     log_type: LogType
     user_id: int
-    user_type: UserType
 
 
 class SiteUsageLogOut(BaseModel):
@@ -246,7 +245,6 @@ class SiteUsageLogOut(BaseModel):
     date_time: datetime
     log_type: LogType
     user_id: int
-    user_type: UserType
 
     model_config = {"from_attributes": True}
 
