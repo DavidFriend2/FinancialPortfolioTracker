@@ -28,13 +28,9 @@ export function WatchList() {
     useEffect(() => {
         async function loadWatchLists() {
             try {
-                const watchListResponse = await apiFetch<WatchList[]>("/watchlists");
                 // Ensure the user can only see their own watch lists
-                const filtered = watchListResponse.filter(w => w.owner_id === Number(userId));
-                setWatchLists(filtered);
-                if (filtered.length === 0) {
-                    setError("No watch lists found");
-                }
+                const watchListResponse = await apiFetch<WatchList[]>(`/watchlists/user/${userId}`);
+                setWatchLists(watchListResponse);
             } 
             catch (err: unknown) {
                 setError(err instanceof Error ? err.message : "Could not load watch lists");
