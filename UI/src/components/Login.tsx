@@ -6,6 +6,7 @@ import {useState} from "react";
 import {apiFetch} from "../util/ApiFetch.tsx";
 import "./Login.css";
 import * as React from "react";
+import {createUsageLog} from "./SiteUsageLogger.tsx";
 
 // Define a location state type for redirecting after login
 type LocationState = {
@@ -46,6 +47,8 @@ export default function Login() {
                 body: JSON.stringify({username, password})
             });
             login(response.user_id, response.username, response.role, response.token);
+            await createUsageLog("LOGIN", response.user_id);
+            await createUsageLog("SESSION_START", response.user_id)
             navigate(from, {replace: true});
         } catch (err: unknown) {
             setError(err instanceof Error ? err.message : "Invalid username or password");
