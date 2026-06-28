@@ -44,8 +44,6 @@ WHERE schema_name = 'portfolio_tracker_schema';
 -- Row counts for every table
 SELECT 'user'                 AS tbl, COUNT(*) FROM portfolio_tracker_schema.user
 UNION ALL
-SELECT 'administrator',               COUNT(*) FROM portfolio_tracker_schema.administrator
-UNION ALL
 SELECT 'financial_advisor',           COUNT(*) FROM portfolio_tracker_schema.financial_advisor
 UNION ALL
 SELECT 'investor',                    COUNT(*) FROM portfolio_tracker_schema.investor
@@ -275,17 +273,22 @@ curl http://localhost:8000/stocks/AAPL
 
 # Create
 curl -X POST http://localhost:8000/stocks \
+  -H "Authorization: Bearer <ADMIN_TOKEN>" \
   -H "Content-Type: application/json" \
   -d "{\"ticker_symbol\": \"PLTR\", \"company_name\": \"Palantir Technologies Inc\", \"exchange\": \"NYSE\", \"updated_by_id\": 1}"
 
 # Update
 curl -X PATCH http://localhost:8000/stocks/PLTR \
+  -H "Authorization: Bearer <ADMIN_TOKEN>" \
   -H "Content-Type: application/json" \
   -d "{\"exchange\": \"NASDAQ\"}"
 
 # Delete
-curl -X DELETE http://localhost:8000/stocks/PLTR
+curl -X DELETE http://localhost:8000/stocks/PLTR \
+  -H "Authorization: Bearer <ADMIN_TOKEN>"
 ```
+
+Stock create, update, and delete require an administrator token.
 
 ---
 
@@ -395,14 +398,34 @@ curl http://localhost:8000/site-usage-logs/1
 # Create a log entry
 curl -X POST http://localhost:8000/site-usage-logs \
   -H "Content-Type: application/json" \
-  -d "{\"log_type\": \"LOGIN\", \"user_id\": 1, \"user_type\": \"ADVISOR\"}"
+  -d "{\"log_type\": \"LOGIN\", \"user_id\": 1}"
 
 # Delete
 curl -X DELETE http://localhost:8000/site-usage-logs/1
 ```
 
-Valid `log_type` values: `LOGIN`, `PAGE_VISIT`, `SESSION_START`  
-Valid `user_type` values: `INVESTOR`, `ADVISOR`
+Valid `log_type` values: `LOGIN`, `PAGE_VISIT`, `SESSION_START`
+
+---
+
+### Reports
+
+```bash
+# Portfolio cash summary
+curl http://localhost:8000/reports/portfolio-cash-summary
+
+# Transaction summary grouped by BUY/SELL
+curl http://localhost:8000/reports/transaction-summary
+
+# Historical price summary for one stock
+curl http://localhost:8000/reports/stock-price-summary/AAPL
+
+# Number of stocks listed on each exchange
+curl http://localhost:8000/reports/stock-count-by-exchange
+
+# Site usage logs grouped by log type
+curl http://localhost:8000/reports/site-usage-summary
+```
 
 ---
 

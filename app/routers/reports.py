@@ -1,0 +1,103 @@
+""" Statistical report endpoints using SQL aggregate functions """
+
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.database import get_db
+from app.schemas import (
+    PortfolioCashSummaryOut,
+    SiteUsageSummaryOut,
+    StockCountByExchangeOut,
+    StockPriceSummaryOut,
+    TransactionSummaryOut,
+)
+
+router = APIRouter(prefix="/reports", tags=["Reports"])
+
+
+@router.get("/portfolio-cash-summary", response_model=PortfolioCashSummaryOut)
+async def portfolio_cash_summary(db: AsyncSession = Depends(get_db)):
+    result = await db.execute(text(
+        """
+        SELECT COUNT(portfolio_id) AS portfolio_count,
+               SUM(cash_balance)  AS total_cash_balance,
+               AVG(cash_balance)  AS average_cash_balance,
+               MIN(cash_balance)  AS minimum_cash_balance,
+               MAX(cash_balance)  AS maximum_cash_balance
+        FROM portfolio_tracker_schema.portfolio
+        """
+    ))
+    row = result.mappings().one()
+    return PortfolioCashSummaryOut(**row)
+
+
+@router.get("/transaction-summary", response_model=list[TransactionSummaryOut])
+async def transaction_summary(db: AsyncSession = Depends(get_db)):
+    result = await db.execute(text(
+        """
+        SELECT type            AS transaction_type,
+               COUNT(transaction_id) AS transaction_count,
+               SUM(cost)      AS total_cost,
+               AVG(cost)      AS average_cost,
+               MIN(cost)      AS minimum_cost,
+               MAX(cost)      AS maximum_cost,
+               SUM(shares_qty)::BIGINT AS total_shares
+        FROM portfolio_tracker_schema.transaction
+        GROUP BY type
+        ORDER BY type
+        """
+    ))
+    return [TransactionSummaryOut(**row) for row in result.mappings().all()]
+
+
+@router.get("/stock-price-summary/{ticker_symbol}", response_model=StockPriceSummaryOut)
+async def stock_price_summary(ticker_symbol: str, db: AsyncSession = Depends(get_db)):
+    normalized_ticker = ticker_symbol.upper()
+    result = await db.execute(text(
+        """
+        SELECT ticker_symbol,
+               COUNT(stock_price_id) AS price_count,
+               AVG(price)            AS average_price,
+               MIN(price)            AS minimum_price,
+               MAX(price)            AS maximum_price
+        FROM portfolio_tracker_schema.historical_stock_price
+        WHERE ticker_symbol = :ticker_symbol
+        GROUP BY ticker_symbol
+        """
+    ), {"ticker_symbol": normalized_ticker})
+    row = result.mappings().one_or_none()
+    if row is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No historical prices found for stock",
+        )
+    return StockPriceSummaryOut(**row)
+
+
+@router.get("/stock-count-by-exchange", response_model=list[StockCountByExchangeOut])
+async def stock_count_by_exchange(db: AsyncSession = Depends(get_db)):
+    result = await db.execute(text(
+        """
+        SELECT exchange,
+               COUNT(ticker_symbol) AS stock_count
+        FROM portfolio_tracker_schema.stock
+        GROUP BY exchange
+        ORDER BY exchange
+        """
+    ))
+    return [StockCountByExchangeOut(**row) for row in result.mappings().all()]
+
+
+@router.get("/site-usage-summary", response_model=list[SiteUsageSummaryOut])
+async def site_usage_summary(db: AsyncSession = Depends(get_db)):
+    result = await db.execute(text(
+        """
+        SELECT log_type,
+               COUNT(log_id) AS log_count
+        FROM portfolio_tracker_schema.site_usage_log
+        GROUP BY log_type
+        ORDER BY log_type
+        """
+    ))
+    return [SiteUsageSummaryOut(**row) for row in result.mappings().all()]

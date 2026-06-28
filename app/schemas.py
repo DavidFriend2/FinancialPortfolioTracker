@@ -247,7 +247,6 @@ class WatchesOut(BaseModel):
 class SiteUsageLogCreate(BaseModel):
     log_type: LogType
     user_id: int
-    user_type: UserType
 
 
 class SiteUsageLogOut(BaseModel):
@@ -255,6 +254,43 @@ class SiteUsageLogOut(BaseModel):
     date_time: datetime
     log_type: LogType
     user_id: int
-    user_type: UserType
 
     model_config = {"from_attributes": True}
+
+
+# -- Reports ---------------------------------------------------------------
+
+class PortfolioCashSummaryOut(BaseModel):
+    portfolio_count: int
+    total_cash_balance: Decimal
+    average_cash_balance: Decimal
+    minimum_cash_balance: Decimal
+    maximum_cash_balance: Decimal
+
+
+class TransactionSummaryOut(BaseModel):
+    transaction_type: TransactionType
+    transaction_count: int
+    total_cost: Decimal
+    average_cost: Decimal
+    minimum_cost: Decimal
+    maximum_cost: Decimal
+    total_shares: int
+
+
+class StockPriceSummaryOut(BaseModel):
+    ticker_symbol: str
+    price_count: int
+    average_price: Decimal
+    minimum_price: Decimal
+    maximum_price: Decimal
+
+
+class StockCountByExchangeOut(BaseModel):
+    exchange: str
+    stock_count: int
+
+
+class SiteUsageSummaryOut(BaseModel):
+    log_type: LogType
+    log_count: int

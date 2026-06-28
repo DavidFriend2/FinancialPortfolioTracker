@@ -1,10 +1,12 @@
-""" Endpoints for Stock management (admin use cases) """
+""" Endpoints for Stock management """
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.auth import require_user_type
 from app.database import get_db
+from app.models import UserType
 from app.schemas import StockCreate, StockUpdate, StockOut
 
 router = APIRouter(prefix="/stocks", tags=["Stocks"])
@@ -38,7 +40,11 @@ async def get_stock(ticker_symbol: str, db: AsyncSession = Depends(get_db)):
 
 
 @router.post("", response_model=StockOut, status_code=status.HTTP_201_CREATED)
-async def create_stock(payload: StockCreate, db: AsyncSession = Depends(get_db)):
+async def create_stock(
+    payload: StockCreate,
+    db: AsyncSession = Depends(get_db),
+    _admin = Depends(require_user_type(UserType.ADMIN)),
+):
     await db.execute(
         text("""
             INSERT INTO portfolio_tracker_schema.stock (ticker_symbol, company_name, exchange, updated_by_id)
@@ -60,7 +66,12 @@ async def create_stock(payload: StockCreate, db: AsyncSession = Depends(get_db))
 
 
 @router.patch("/{ticker_symbol}", response_model=StockOut)
-async def update_stock(ticker_symbol: str, payload: StockUpdate, db: AsyncSession = Depends(get_db)):
+async def update_stock(
+    ticker_symbol: str,
+    payload: StockUpdate,
+    db: AsyncSession = Depends(get_db),
+    _admin = Depends(require_user_type(UserType.ADMIN)),
+):
     ticker = ticker_symbol.upper()
     check = await db.execute(
         text("SELECT 1 FROM portfolio_tracker_schema.stock WHERE ticker_symbol = :ticker"),
@@ -68,6 +79,7 @@ async def update_stock(ticker_symbol: str, payload: StockUpdate, db: AsyncSessio
     )
     if not check.one_or_none():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Stock not found")
+
     await db.execute(
         text("""
             UPDATE portfolio_tracker_schema.stock
@@ -92,7 +104,11 @@ async def update_stock(ticker_symbol: str, payload: StockUpdate, db: AsyncSessio
 
 
 @router.delete("/{ticker_symbol}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_stock(ticker_symbol: str, db: AsyncSession = Depends(get_db)):
+async def delete_stock(
+    ticker_symbol: str,
+    db: AsyncSession = Depends(get_db),
+    _admin = Depends(require_user_type(UserType.ADMIN)),
+):
     ticker = ticker_symbol.upper()
 
     check = await db.execute(
@@ -109,7 +125,7 @@ async def delete_stock(ticker_symbol: str, db: AsyncSession = Depends(get_db)):
     if txn_count.scalar() > 0:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail="Cannot delete stock with existing transactions — financial records must be preserved",
+            detail="Cannot delete stock with existing transactions - financial records must be preserved",
         )
 
     await db.execute(

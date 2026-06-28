@@ -56,7 +56,13 @@ async def create_transaction(payload: TransactionCreate, db: AsyncSession = Depe
         text("""
             INSERT INTO portfolio_tracker_schema.transaction
                 (cost, shares_qty, type, portfolio_id, ticker_symbol)
-            VALUES (:cost, :shares_qty, :type::portfolio_tracker_schema.transaction_type, :portfolio_id, :ticker_symbol)
+            VALUES (
+                :cost,
+                :shares_qty,
+                CAST(:type AS portfolio_tracker_schema.transaction_type),
+                :portfolio_id,
+                :ticker_symbol
+            )
             RETURNING transaction_id
         """),
         {
