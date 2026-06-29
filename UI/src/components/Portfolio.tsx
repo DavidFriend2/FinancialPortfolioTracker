@@ -48,12 +48,8 @@ export function Portfolio() {
         if (confirmed) {
             await apiFetch<void>(`/portfolios/${portfolio_id}`, {method: "DELETE"});
                 
-            const portfolioResponse = await apiFetch<Portfolio[]>("/portfolios");
-            const filtered = portfolioResponse.filter(p => p.owner_id === Number(userId));
-            setPortfolios(filtered);
-            if (filtered.length === 0) {
-                setError("No portfolios found");
-            }
+            const portfolioResponse = await apiFetch<Portfolio[]>(`/portfolios/investor/${userId}`);
+            setPortfolios(portfolioResponse);
         }
     };  
 

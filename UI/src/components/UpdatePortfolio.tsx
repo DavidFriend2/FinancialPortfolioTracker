@@ -97,6 +97,8 @@ export function UpdatePortfolio() {
                 />
                 <div>Owner ID</div>
                 <div>{owner_id}</div>
+                <button type="submit">Save</button>
+                <button type="button" onClick={() => navigate(`/transactions/portfolio/${portfolio_id}`)}>View Transactions</button>
                 {error && <span className="error">{error}</span>}
                 <button
                     type="button"
@@ -105,7 +107,6 @@ export function UpdatePortfolio() {
                 >
                     Cancel
                 </button>
-                <button type="submit">Save</button>
             </form>
         </div>
     );

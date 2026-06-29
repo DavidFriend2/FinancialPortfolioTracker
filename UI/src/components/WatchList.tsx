@@ -46,12 +46,8 @@ export function WatchList() {
         if (confirmed) {
             await apiFetch<void>(`/watchlists/${list_id}`, {method: "DELETE"});
                 
-            const watchListResponse = await apiFetch<WatchList[]>("/watchlists");
-            const filtered = watchListResponse.filter(w => w.owner_id === Number(userId));
-            setWatchLists(filtered);
-            if (filtered.length === 0) {
-                setError("No watch lists found");
-            }
+            const watchListResponse = await apiFetch<WatchList[]>(`/watchlists/user/${userId}`);
+            setWatchLists(watchListResponse);
         }
     };  
 

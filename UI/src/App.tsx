@@ -13,6 +13,7 @@ import PublicRoute from "./routes/PublicRoute.tsx";
 import {CreatePortfolio} from "./components/CreatePortfolio.tsx";
 import {UpdatePortfolio} from "./components/UpdatePortfolio.tsx";
 import {Portfolio} from "./components/Portfolio.tsx";
+import {PortfolioTransaction} from './components/PortfolioTransaction.tsx';
 import {CreateWatchList} from "./components/CreateWatchList.tsx";
 import {UpdateWatchList} from "./components/UpdateWatchList.tsx";
 import {WatchList} from "./components/WatchList.tsx";
@@ -60,12 +61,13 @@ export default function App() {
 
                         {/* Protected investor routes */}
                         <Route element={<ProtectedRoute allowedRoles={["INVESTOR"]}/>}>
-                            <Route path="/CreatePortfolio" element={<CreatePortfolio/>}/>
-                            <Route path="/UpdatePortfolio" element={<UpdatePortfolio/>}/>
-                            <Route path="/Portfolio" element={<Portfolio/>}/>
-                            <Route path="/portfolios" element={<Portfolio/>}/>
-                            <Route path="/portfolios/investor/:owner_id" element={<Portfolio/>}/>
-                            <Route path="/portfolios/:portfolio_id" element={<UpdatePortfolio/>}/>
+                            <Route path="/CreatePortfolio" element={<CreatePortfolio/>} />
+                            <Route path="/UpdatePortfolio" element={<UpdatePortfolio/>} />
+                            <Route path="/Portfolio" element={<Portfolio/>} />
+                            <Route path="/portfolios" element={<Portfolio/>} />
+                            <Route path="/portfolios/investor/:owner_id" element={<Portfolio/>} />
+                            <Route path="/portfolios/:portfolio_id" element={<UpdatePortfolio/>} />
+                            <Route path="/transactions/portfolio/:portfolio_id" element={<PortfolioTransaction/>} />
                         </Route>
                     </Routes>
                 </section>

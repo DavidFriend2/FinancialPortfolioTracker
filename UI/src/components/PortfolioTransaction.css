@@ -1,0 +1,17 @@
+.transaction-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 600px;
+    gap: 0.5em;
+    margin: 0 auto 0.5em auto;
+    align-items: center;
+}
+
+.transaction-display {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    width: 100%;
+    align-items: center;
+    gap: 0.5em;
+    margin-bottom: 0.5em;
+}
