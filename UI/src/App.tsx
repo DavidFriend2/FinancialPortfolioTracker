@@ -20,11 +20,13 @@ import {WatchList} from "./components/WatchList.tsx";
 import {WatchListStock} from "./components/WatchListStock.tsx";
 import AdminStockCreate from "./components/AdminStockCreate.tsx";
 import AdminStockEdit from "./components/AdminStockEdit.tsx";
+import SiteUsageLogger from "./components/SiteUsageLogger.tsx";
 
 export default function App() {
     return (
         <AuthProvider>
             <BrowserRouter>
+                <SiteUsageLogger/>
                 <HeaderNav/>
                 <section id="center">
                     <Routes>
@@ -48,23 +50,23 @@ export default function App() {
 
                         {/* Protected investor and advisor routes */}
                         <Route element={<ProtectedRoute allowedRoles={["INVESTOR", "ADVISOR"]}/>}>
-                            <Route path="/CreateWatchList" element={<CreateWatchList />} />
-                            <Route path="/UpdateWatchList" element={<UpdateWatchList />} />
-                            <Route path="/WatchList" element={<WatchList />} />
-                            <Route path="/watchlists" element={<WatchList />} />
-                            <Route path="/watchlists/user/:owner_id" element={<WatchList />} />
-                            <Route path="/watchlists/:list_id" element={<UpdateWatchList />} />
-                            <Route path="/watchlists/:list_id/stocks" element={<WatchListStock />} />
+                            <Route path="/CreateWatchList" element={<CreateWatchList/>}/>
+                            <Route path="/UpdateWatchList" element={<UpdateWatchList/>}/>
+                            <Route path="/WatchList" element={<WatchList/>}/>
+                            <Route path="/watchlists" element={<WatchList/>}/>
+                            <Route path="/watchlists/user/:owner_id" element={<WatchList/>}/>
+                            <Route path="/watchlists/:list_id" element={<UpdateWatchList/>}/>
+                            <Route path="/watchlists/:list_id/stocks" element={<WatchListStock/>}/>
                         </Route>
 
                         {/* Protected investor routes */}
                         <Route element={<ProtectedRoute allowedRoles={["INVESTOR"]}/>}>
-                            <Route path="/CreatePortfolio" element={<CreatePortfolio />} />
-                            <Route path="/UpdatePortfolio" element={<UpdatePortfolio />} />
-                            <Route path="/Portfolio" element={<Portfolio />} />
-                            <Route path="/portfolios" element={<Portfolio />} />
-                            <Route path="/portfolios/investor/:owner_id" element={<Portfolio />} />
-                            <Route path="/portfolios/:portfolio_id" element={<UpdatePortfolio />} />
+                            <Route path="/CreatePortfolio" element={<CreatePortfolio/>} />
+                            <Route path="/UpdatePortfolio" element={<UpdatePortfolio/>} />
+                            <Route path="/Portfolio" element={<Portfolio/>} />
+                            <Route path="/portfolios" element={<Portfolio/>} />
+                            <Route path="/portfolios/investor/:owner_id" element={<Portfolio/>} />
+                            <Route path="/portfolios/:portfolio_id" element={<UpdatePortfolio/>} />
                             <Route path="/transactions/portfolio/:portfolio_id" element={<PortfolioTransaction/>} />
                         </Route>
                     </Routes>
