@@ -2,7 +2,7 @@
 
 import {createContext, type ReactNode, useContext, useState} from "react";
 
-export type UserRole = "ADMIN" | "INVESTOR" | "ADVISOR"
+export type UserRole = "ADMIN" | "INVESTOR" | "ADVISOR";
 
 // Define the authentication context
 type AuthContextType = {
@@ -12,7 +12,7 @@ type AuthContextType = {
     token: string | null,
     login: (userId: string, username: string, role: UserRole, token: string) => void,
     logout: () => void
-}
+};
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 // Define the context provider props
@@ -61,7 +61,7 @@ export function AuthProvider({children}: AuthProviderProps) {
 export function useAuth() {
     const context = useContext(AuthContext);
     if (!context) {
-        throw new Error('AuthContext not found')
+        throw new Error('AuthContext not found');
     }
     return context;
 }
