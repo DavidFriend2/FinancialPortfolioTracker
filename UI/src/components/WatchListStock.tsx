@@ -75,6 +75,7 @@ export function WatchListStock() {
     return (
         <div className="watchlist-detail">
             <h2>Watch List Stocks</h2>
+            <hr/>
             {error && <span className="error">{error}</span>}
             <div className="watchlist-stock-row">
                 <h3>Ticker Symbol</h3>
