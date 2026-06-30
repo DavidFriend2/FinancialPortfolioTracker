@@ -4,6 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { apiFetch } from "../util/ApiFetch.tsx";
 import "./PortfolioTransaction.css";
 
+// Transaction type
 export type PortfolioTransaction = {
     transaction_id: number;
     cost: number;
@@ -12,6 +13,11 @@ export type PortfolioTransaction = {
     type: "BUY" | "SELL";
     portfolio_id: number;
     ticker_symbol: string;
+}
+
+// The current price of the stocks in the list
+export type HistoricalStockPriceOut = {
+    current_price: number;
 }
 
 export function PortfolioTransaction() {
@@ -24,6 +30,7 @@ export function PortfolioTransaction() {
 
     // Transaction state and error consts
     const [transactions, setTransactions] = useState<PortfolioTransaction[]>([]);
+    const [latestPrices, setLatestPrices] = useState<Record<string, HistoricalStockPriceOut>>({});
     const [error, setError] = useState("");
 
     // Allow navigation
@@ -45,6 +52,26 @@ export function PortfolioTransaction() {
         }
         loadTransactions();
     }, [portfolio_id]);
+
+    
+    // Load current stock prices
+    useEffect(() => {
+        async function loadLatestPrices() {
+            const result: Record<string, HistoricalStockPriceOut> = {};
+            for (const transaction of transactions) {
+                try {
+                    const response = await apiFetch<HistoricalStockPriceOut>(`/reports/historical-stock-price/${transaction.ticker_symbol}/latest`);
+                    result[transaction.ticker_symbol] = response;
+                } catch (err) {
+                    console.log(err);
+                }
+            }
+            setLatestPrices(result);
+        }
+        if (transactions.length > 0) {
+            loadLatestPrices();
+        }
+    }, [transactions]);
 
     // Add Transaction to portfolio
     const handleAdd = async () => {
@@ -138,18 +165,21 @@ export function PortfolioTransaction() {
                         <div/>
                     </div>
                     <hr/>
-                    {transactions.map((transaction, index) => (
-                        <div className="transaction-display" key={index}>
-                            <div>{transaction.transaction_id}</div>
-                            <div>{transaction.cost}</div>
-                            <div>{transaction.type}</div>
-                            <div>{transaction.date_time}</div>
-                            <div>{transaction.shares_qty}</div>
-                            <div>{transaction.portfolio_id}</div>
-                            <div>{transaction.ticker_symbol}</div>
-                            <button onClick={() => handleDelete(transaction.transaction_id)}>Remove</button>
-                        </div>
-                    ))}
+                    {transactions.map((transaction, index) => {
+                        const latest = latestPrices[transaction.ticker_symbol];
+                        return(
+                            <div className="transaction-display" key={index}>
+                                <div>{transaction.transaction_id}</div>
+                                {latest && <div>Current Price: ${Number(latest.current_price).toFixed(2)}</div>}
+                                <div>{transaction.type}</div>
+                                <div>{transaction.date_time}</div>
+                                <div>{transaction.shares_qty}</div>
+                                <div>{transaction.portfolio_id}</div>
+                                <div>{transaction.ticker_symbol}</div>
+                                <button onClick={() => handleDelete(transaction.transaction_id)}>Remove</button>
+                            </div>
+                        );
+                    })}
                     <hr/>
                     <button onClick={() => navigate("/portfolio")}>Back</button>
                 </div>
