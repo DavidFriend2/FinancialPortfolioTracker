@@ -54,6 +54,9 @@ class UserOut(BaseModel):
 
     model_config = {"from_attributes": True}
 
+class UserPasswordResetIn(BaseModel):
+    new_password: str
+
 
 # ── Financial Advisor ──────────────────────────────────────────────────────────
 

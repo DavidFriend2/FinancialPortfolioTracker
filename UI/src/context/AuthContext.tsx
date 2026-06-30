@@ -1,6 +1,7 @@
 // Authentication context component
 
-import {createContext, type ReactNode, useContext, useState} from "react";
+import {createContext, type ReactNode, useContext, useEffect, useState} from "react";
+import {setLogoutHandler} from "../util/LogoutHandler.tsx";
 
 export type UserRole = "ADMIN" | "INVESTOR" | "ADVISOR";
 
@@ -51,6 +52,10 @@ export function AuthProvider({children}: AuthProviderProps) {
         localStorage.removeItem("token");
         setToken(null);
     }
+
+    useEffect(() => {
+        setLogoutHandler(logout);
+    }, [logout]);
 
     return (
         <AuthContext.Provider value={{userId, username, role, token, login, logout}}>{children}</AuthContext.Provider>

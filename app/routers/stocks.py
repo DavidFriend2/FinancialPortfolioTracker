@@ -12,18 +12,18 @@ from app.schemas import StockCreate, StockUpdate, StockOut
 router = APIRouter(prefix="/stocks", tags=["Stocks"])
 
 _STOCK_SELECT = """
-    SELECT s.ticker_symbol,
-           s.company_name,
-           s.exchange,
-           u.username AS updated_by
-    FROM portfolio_tracker_schema.stock s
-    INNER JOIN portfolio_tracker_schema."user" u ON s.updated_by_id = u.user_id
-"""
+                SELECT s.ticker_symbol,
+                       s.company_name,
+                       s.exchange,
+                       u.username AS updated_by
+                FROM portfolio_tracker_schema.stock s
+                         INNER JOIN portfolio_tracker_schema."user" u ON s.updated_by_id = u.user_id \
+                """
 
 
 @router.get("", response_model=list[StockOut])
 async def list_stocks(db: AsyncSession = Depends(get_db)):
-    result = await db.execute(text(_STOCK_SELECT))
+    result = await db.execute(text(_STOCK_SELECT + "ORDER BY ticker_symbol"))
     return result.mappings().all()
 
 
@@ -41,15 +41,15 @@ async def get_stock(ticker_symbol: str, db: AsyncSession = Depends(get_db)):
 
 @router.post("", response_model=StockOut, status_code=status.HTTP_201_CREATED)
 async def create_stock(
-    payload: StockCreate,
-    db: AsyncSession = Depends(get_db),
-    _admin = Depends(require_user_type(UserType.ADMIN)),
+        payload: StockCreate,
+        db: AsyncSession = Depends(get_db),
+        _admin=Depends(require_user_type(UserType.ADMIN)),
 ):
     await db.execute(
         text("""
-            INSERT INTO portfolio_tracker_schema.stock (ticker_symbol, company_name, exchange, updated_by_id)
-            VALUES (:ticker, :company_name, :exchange, :updated_by_id)
-        """),
+             INSERT INTO portfolio_tracker_schema.stock (ticker_symbol, company_name, exchange, updated_by_id)
+             VALUES (:ticker, :company_name, :exchange, :updated_by_id)
+             """),
         {
             "ticker": payload.ticker_symbol.upper(),
             "company_name": payload.company_name,
@@ -67,10 +67,10 @@ async def create_stock(
 
 @router.patch("/{ticker_symbol}", response_model=StockOut)
 async def update_stock(
-    ticker_symbol: str,
-    payload: StockUpdate,
-    db: AsyncSession = Depends(get_db),
-    _admin = Depends(require_user_type(UserType.ADMIN)),
+        ticker_symbol: str,
+        payload: StockUpdate,
+        db: AsyncSession = Depends(get_db),
+        _admin=Depends(require_user_type(UserType.ADMIN)),
 ):
     ticker = ticker_symbol.upper()
     check = await db.execute(
@@ -82,12 +82,12 @@ async def update_stock(
 
     await db.execute(
         text("""
-            UPDATE portfolio_tracker_schema.stock
-            SET company_name  = COALESCE(:company_name, company_name),
-                exchange      = COALESCE(:exchange, exchange),
-                updated_by_id = COALESCE(:updated_by_id, updated_by_id)
-            WHERE ticker_symbol = :ticker
-        """),
+             UPDATE portfolio_tracker_schema.stock
+             SET company_name  = COALESCE(:company_name, company_name),
+                 exchange      = COALESCE(:exchange, exchange),
+                 updated_by_id = COALESCE(:updated_by_id, updated_by_id)
+             WHERE ticker_symbol = :ticker
+             """),
         {
             "ticker": ticker,
             "company_name": payload.company_name,
@@ -105,9 +105,9 @@ async def update_stock(
 
 @router.delete("/{ticker_symbol}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_stock(
-    ticker_symbol: str,
-    db: AsyncSession = Depends(get_db),
-    _admin = Depends(require_user_type(UserType.ADMIN)),
+        ticker_symbol: str,
+        db: AsyncSession = Depends(get_db),
+        _admin=Depends(require_user_type(UserType.ADMIN)),
 ):
     ticker = ticker_symbol.upper()
 
