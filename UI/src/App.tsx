@@ -73,6 +73,7 @@ export default function App() {
                             <Route path="/portfolios/investor/:owner_id" element={<Portfolio/>} />
                             <Route path="/portfolios/:portfolio_id" element={<UpdatePortfolio/>} />
                             <Route path="/transactions/portfolio/:portfolio_id" element={<PortfolioTransaction/>} />
+                            <Route path="/reports/historical-stock-price/:ticker_symbol/latest" element={<PortfolioTransaction/>}/>
                         </Route>
                     </Routes>
                 </section>
