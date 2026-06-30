@@ -7,6 +7,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import get_db
 from app.schemas import (
     PortfolioCashSummaryOut,
+    WatchesStockSummaryOut,
+    HistoricalStockPriceOut,
+    WatchListStockCountOut,
     SiteUsageSummaryOut,
     StockCountByExchangeOut,
     StockPriceSummaryOut,
@@ -32,6 +35,45 @@ async def portfolio_cash_summary(db: AsyncSession = Depends(get_db)):
     row = result.mappings().one()
     return PortfolioCashSummaryOut(**row)
 
+@router.get("/watches-stock-summary/{ticker_symbol}", response_model=WatchesStockSummaryOut)
+async def watches_stock_summary(ticker_symbol: str, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(text(
+        """
+        SELECT AVG(price) AS average_price,
+               MIN(price) AS minimum_price,
+               MAX(price) AS maximum_price
+        FROM portfolio_tracker_schema.historical_stock_price
+        WHERE ticker_symbol = :ticker_symbol
+        """
+    ), {"ticker_symbol": ticker_symbol.upper()})
+    row = result.mappings().one()
+    return WatchesStockSummaryOut(**row)
+
+@router.get("/historical-stock-price/{ticker_symbol}/latest", response_model=HistoricalStockPriceOut)
+async def latest_price(ticker_symbol: str, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(text(
+        """
+        SELECT price AS current_price, date_time, ticker_symbol
+        FROM portfolio_tracker_schema.historical_stock_price
+        WHERE ticker_symbol = :ticker_symbol
+        ORDER BY date_time DESC
+        LIMIT 1
+        """
+    ), {"ticker_symbol": ticker_symbol.upper()})
+    row = result.mappings().one()
+    return HistoricalStockPriceOut(**row)
+
+@router.get("/watchlists/{list_id}/stock-count", response_model=WatchListStockCountOut)
+async def watchlist_stock_count(list_id: int, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(text(
+        """
+        SELECT COUNT(*) AS stock_count
+        FROM portfolio_tracker_schema.watches
+        WHERE watch_list_id = :list_id
+        """
+    ), {"list_id": list_id})
+    row = result.mappings().one()
+    return row
 
 @router.get("/transaction-summary", response_model=list[TransactionSummaryOut])
 async def transaction_summary(db: AsyncSession = Depends(get_db)):
