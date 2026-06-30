@@ -23,7 +23,10 @@ export default function HeaderNav() {
             ];
             break;
         case "ADVISOR":
-            navItems = [{display: "Watch List", path: "/WatchList"}];
+            navItems = [
+                {display: "Watch List", path: "/WatchList"},
+                {display: "Clients", path: "/Clients"}
+            ];
             break;
         default:
             return (<></>);
