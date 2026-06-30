@@ -45,8 +45,6 @@ export default function AdminDashboard() {
         loadDashboardMetrics();
     }, []);
 
-    console.log(accountMetrics);
-
     return (
         <div className="page-content">
             {error && <span className="error">{error}</span>}

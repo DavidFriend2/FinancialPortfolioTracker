@@ -1,4 +1,6 @@
 // Utility function for API calls
+import {handleLogout} from "./LogoutHandler.tsx";
+
 export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
     const API_BASE_URL = "http://localhost:8000"
     const token = localStorage.getItem("token")
@@ -17,7 +19,9 @@ export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): 
 
     if (response.ok) {
         return responseJson as T;
-    } else {
-        throw new Error(responseJson?.detail ?? "An unknown error occurred");
     }
+    if (response.status === 401) {
+        handleLogout();
+    }
+    throw new Error(responseJson?.detail ?? "An unknown error occurred");
 }

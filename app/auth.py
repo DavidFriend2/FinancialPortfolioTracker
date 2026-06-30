@@ -103,3 +103,6 @@ def generate_token(data: dict):
     expiration = datetime.now(UTC) + timedelta(minutes=TOKEN_EXPIRATION_MINUTES)
     token_data = data.copy() | {'exp': expiration}
     return jwt.encode(token_data, SECRET_KEY, algorithm=ALGORITHM)
+
+def get_password_hash(password: str):
+    return password_hasher.hash(password)

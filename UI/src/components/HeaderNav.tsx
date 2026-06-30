@@ -13,6 +13,7 @@ export default function HeaderNav() {
             navItems = [
                 {display: "Dashboard", path: "/admin/dashboard"},
                 {display: "Stocks", path: "/admin/stocks"},
+                {display: "Users", path: "/admin/users"}
             ];
             break;
         case "INVESTOR":
