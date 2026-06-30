@@ -292,5 +292,13 @@ class StockCountByExchangeOut(BaseModel):
 
 
 class SiteUsageSummaryOut(BaseModel):
-    log_type: LogType
-    log_count: int
+    start_date: date
+    end_date: date
+    login_count: int
+    page_visit_count: int
+    session_start_count: int
+
+class AccountMetricsOut(BaseModel):
+    admin_count: int
+    investor_count: int
+    advisor_count: int

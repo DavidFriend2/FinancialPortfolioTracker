@@ -8,24 +8,24 @@ export default function HeaderNav() {
     const {role, logout} = useAuth();
 
     let navItems: { display: string, path: string }[];
-    if (role === "ADMIN") {
-        navItems = [
-            {display: "Stocks", path: "/admin/stocks"},
-        ];
-    } 
-    else if (role == "ADVISOR") {
-        navItems = [
-            { display: "Watch List", path: "/WatchList" },
-        ];
-    }
-    else if (role == "INVESTOR") {
-        navItems = [
-            { display: "Portfolio", path: "/Portfolio" },
-            { display: "Watch List", path: "/WatchList" },
-        ];
-    }
-    else {
-        return (<></>);
+    switch (role) {
+        case "ADMIN":
+            navItems = [
+                {display: "Dashboard", path: "/admin/dashboard"},
+                {display: "Stocks", path: "/admin/stocks"},
+            ];
+            break;
+        case "INVESTOR":
+            navItems = [
+                {display: "Portfolio", path: "/Portfolio"},
+                {display: "Watch List", path: "/WatchList"}
+            ];
+            break;
+        case "ADVISOR":
+            navItems = [{display: "Watch List", path: "/WatchList"}];
+            break;
+        default:
+            return (<></>);
     }
 
     return (
