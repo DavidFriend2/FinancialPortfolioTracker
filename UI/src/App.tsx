@@ -21,6 +21,7 @@ import {WatchListStock} from "./components/WatchListStock.tsx";
 import AdminStockCreate from "./components/AdminStockCreate.tsx";
 import AdminStockEdit from "./components/AdminStockEdit.tsx";
 import SiteUsageLogger from "./components/SiteUsageLogger.tsx";
+import AdminDashboard from "./components/AdminDashboard.tsx";
 
 export default function App() {
     return (
@@ -46,6 +47,7 @@ export default function App() {
                             <Route path="/admin/stocks" element={<AdminStocks/>}/>
                             <Route path="/admin/stocks/create" element={<AdminStockCreate/>}/>
                             <Route path="/admin/stocks/:tickerSymbol" element={<AdminStockEdit/>}/>
+                            <Route path="/admin/dashboard" element={<AdminDashboard/>}/>
                         </Route>
 
                         {/* Protected investor and advisor routes */}

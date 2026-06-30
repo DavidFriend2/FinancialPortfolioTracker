@@ -1,0 +1,19 @@
+#dashboard-metrics > span {
+    font-style: italic;
+    font-size: small;
+}
+
+#dashboard-metrics > h2 {
+    margin-bottom: 0;
+}
+
+hr {
+    margin-bottom: 2em;
+}
+
+#dashboard-metrics > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin: 2em auto 2em auto;
+    row-gap: 0.5em;
+}
