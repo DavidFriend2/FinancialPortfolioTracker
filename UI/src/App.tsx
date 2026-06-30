@@ -59,6 +59,9 @@ export default function App() {
                             <Route path="/watchlists/user/:owner_id" element={<WatchList/>}/>
                             <Route path="/watchlists/:list_id" element={<UpdateWatchList/>}/>
                             <Route path="/watchlists/:list_id/stocks" element={<WatchListStock/>}/>
+                            <Route path="/reports/watches-stock-summary/:ticker_symbol" element={<WatchListStock/>}/>
+                            <Route path="/reports/historical-stock-price/:ticker_symbol/latest" element={<WatchListStock/>}/>
+                            <Route path="/reports/watchlists/:list_id/stock-count" element={<WatchListStock/>}/>
                         </Route>
 
                         {/* Protected investor routes */}

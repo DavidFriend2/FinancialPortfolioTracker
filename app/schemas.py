@@ -268,6 +268,20 @@ class PortfolioCashSummaryOut(BaseModel):
     maximum_cash_balance: Decimal
 
 
+class WatchesStockSummaryOut(BaseModel):
+    average_price: Decimal
+    minimum_price: Decimal
+    maximum_price: Decimal
+
+
+class HistoricalStockPriceOut(BaseModel):
+    current_price: Decimal
+
+
+class WatchListStockCountOut(BaseModel):
+    stock_count: Decimal
+
+
 class TransactionSummaryOut(BaseModel):
     transaction_type: TransactionType
     transaction_count: int
