@@ -11,6 +11,7 @@ from app.schemas import (
     StockCountByExchangeOut,
     StockPriceSummaryOut,
     TransactionSummaryOut,
+    AccountMetricsOut
 )
 
 router = APIRouter(prefix="/reports", tags=["Reports"])
@@ -21,10 +22,10 @@ async def portfolio_cash_summary(db: AsyncSession = Depends(get_db)):
     result = await db.execute(text(
         """
         SELECT COUNT(portfolio_id) AS portfolio_count,
-               SUM(cash_balance)  AS total_cash_balance,
-               AVG(cash_balance)  AS average_cash_balance,
-               MIN(cash_balance)  AS minimum_cash_balance,
-               MAX(cash_balance)  AS maximum_cash_balance
+               SUM(cash_balance)   AS total_cash_balance,
+               AVG(cash_balance)   AS average_cash_balance,
+               MIN(cash_balance)   AS minimum_cash_balance,
+               MAX(cash_balance)   AS maximum_cash_balance
         FROM portfolio_tracker_schema.portfolio
         """
     ))
@@ -36,12 +37,12 @@ async def portfolio_cash_summary(db: AsyncSession = Depends(get_db)):
 async def transaction_summary(db: AsyncSession = Depends(get_db)):
     result = await db.execute(text(
         """
-        SELECT type            AS transaction_type,
-               COUNT(transaction_id) AS transaction_count,
-               SUM(cost)      AS total_cost,
-               AVG(cost)      AS average_cost,
-               MIN(cost)      AS minimum_cost,
-               MAX(cost)      AS maximum_cost,
+        SELECT type                    AS transaction_type,
+               COUNT(transaction_id)   AS transaction_count,
+               SUM(cost)               AS total_cost,
+               AVG(cost)               AS average_cost,
+               MIN(cost)               AS minimum_cost,
+               MAX(cost)               AS maximum_cost,
                SUM(shares_qty)::BIGINT AS total_shares
         FROM portfolio_tracker_schema.transaction
         GROUP BY type
@@ -89,15 +90,48 @@ async def stock_count_by_exchange(db: AsyncSession = Depends(get_db)):
     return [StockCountByExchangeOut(**row) for row in result.mappings().all()]
 
 
-@router.get("/site-usage-summary", response_model=list[SiteUsageSummaryOut])
+@router.get("/site-usage-summary", response_model=SiteUsageSummaryOut)
 async def site_usage_summary(db: AsyncSession = Depends(get_db)):
     result = await db.execute(text(
         """
-        SELECT log_type,
-               COUNT(log_id) AS log_count
+        SELECT DATE(MIN(date_time))                               AS start_date,
+               DATE(MAX(date_time))                               AS end_date,
+               COUNT(*) FILTER (WHERE log_type = 'LOGIN')         AS login_count,
+               COUNT(*) FILTER (WHERE log_type = 'PAGE_VISIT')    AS page_visit_count,
+               COUNT(*) FILTER (WHERE log_type = 'SESSION_START') AS session_start_count
         FROM portfolio_tracker_schema.site_usage_log
-        GROUP BY log_type
-        ORDER BY log_type
         """
     ))
-    return [SiteUsageSummaryOut(**row) for row in result.mappings().all()]
+    summary = result.mappings().one_or_none()
+    if summary is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No site usage logs found"
+        )
+
+    return SiteUsageSummaryOut(**summary)
+
+
+@router.get("/account-metrics", response_model=AccountMetricsOut)
+async def account_metrics(db: AsyncSession = Depends(get_db)):
+    result = await db.execute(text(
+        """
+        SELECT COUNT(u.*) FILTER (WHERE u.is_admin = TRUE) AS admin_count,
+               COUNT(i.*)                                  AS investor_count,
+               COUNT(fa.*)                                 AS advisor_count
+        FROM portfolio_tracker_schema."user" u
+                 LEFT JOIN portfolio_tracker_schema.investor i
+                           ON u.user_id = i.user_id
+                 LEFT JOIN portfolio_tracker_schema.financial_advisor fa
+                           ON u.user_id = fa.user_id;
+        """
+    ))
+
+    metrics = result.mappings().one_or_none()
+    if metrics is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No account metrics found"
+        )
+
+    return AccountMetricsOut(**metrics)
