@@ -131,6 +131,19 @@ async def reset_password(
     await db.commit()
 
 
+@router.post("/admins", status_code=status.HTTP_201_CREATED)
+async def create_admin(
+        payload: UserCreate,
+        db: AsyncSession = Depends(get_db),
+        _admin=Depends(require_user_type(UserType.ADMIN))
+):
+    try:
+        await create_user(payload, db, is_admin=True)
+        await db.commit()
+    except Exception as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+
+
 async def create_user(payload: UserCreate, db: AsyncSession, is_admin: bool = False):
     username_check = await db.execute(
         text('SELECT * FROM portfolio_tracker_schema."user" WHERE username = :username'),
