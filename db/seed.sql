@@ -1414,4 +1414,8 @@ VALUES (1240, 4, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portf
        (1804, 4, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
         (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
        (968, 2, 'BUY', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (662, 7, 'SELL', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
+        (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1)),
+       (301, 4, 'SELL', (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio ORDER BY RANDOM() LIMIT 1),
         (SELECT ticker_symbol FROM portfolio_tracker_schema.stock ORDER BY RANDOM() LIMIT 1));

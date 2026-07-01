@@ -14,7 +14,7 @@ from app.schemas import (
     StockCountByExchangeOut,
     StockPriceSummaryOut,
     TransactionSummaryOut,
-    AccountMetricsOut
+    AccountMetricsOut, TransactionTotalsSummaryOut
 )
 
 router = APIRouter(prefix="/reports", tags=["Reports"])
@@ -35,6 +35,7 @@ async def portfolio_cash_summary(db: AsyncSession = Depends(get_db)):
     row = result.mappings().one()
     return PortfolioCashSummaryOut(**row)
 
+
 @router.get("/watches-stock-summary/{ticker_symbol}", response_model=WatchesStockSummaryOut)
 async def watches_stock_summary(ticker_symbol: str, db: AsyncSession = Depends(get_db)):
     result = await db.execute(text(
@@ -48,6 +49,7 @@ async def watches_stock_summary(ticker_symbol: str, db: AsyncSession = Depends(g
     ), {"ticker_symbol": ticker_symbol.upper()})
     row = result.mappings().one()
     return WatchesStockSummaryOut(**row)
+
 
 @router.get("/historical-stock-price/{ticker_symbol}/latest", response_model=LatestHistoricalStockPriceOut)
 async def latest_price(ticker_symbol: str, db: AsyncSession = Depends(get_db)):
@@ -63,6 +65,7 @@ async def latest_price(ticker_symbol: str, db: AsyncSession = Depends(get_db)):
     row = result.mappings().one()
     return HistoricalStockPriceOut(**row)
 
+
 @router.get("/watchlists/{list_id}/stock-count", response_model=WatchListStockCountOut)
 async def watchlist_stock_count(list_id: int, db: AsyncSession = Depends(get_db)):
     result = await db.execute(text(
@@ -74,6 +77,7 @@ async def watchlist_stock_count(list_id: int, db: AsyncSession = Depends(get_db)
     ), {"list_id": list_id})
     row = result.mappings().one()
     return row
+
 
 @router.get("/transaction-summary", response_model=list[TransactionSummaryOut])
 async def transaction_summary(db: AsyncSession = Depends(get_db)):
@@ -136,12 +140,16 @@ async def stock_count_by_exchange(db: AsyncSession = Depends(get_db)):
 async def site_usage_summary(db: AsyncSession = Depends(get_db)):
     result = await db.execute(text(
         """
-        SELECT DATE(MIN(date_time))                               AS start_date,
-               DATE(MAX(date_time))                               AS end_date,
-               COUNT(*) FILTER (WHERE log_type = 'LOGIN')         AS login_count,
-               COUNT(*) FILTER (WHERE log_type = 'PAGE_VISIT')    AS page_visit_count,
-               COUNT(*) FILTER (WHERE log_type = 'SESSION_START') AS session_start_count
-        FROM portfolio_tracker_schema.site_usage_log
+        SELECT MIN(date)                                                  AS start_date,
+               MAX(date)                                                  AS end_date,
+               AVG(daily_count) FILTER (WHERE log_type = 'LOGIN')         AS login_daily_avg,
+               AVG(daily_count) FILTER (WHERE log_type = 'PAGE_VISIT')    AS page_visit_daily_avg,
+               AVG(daily_count) FILTER (WHERE log_type = 'SESSION_START') AS session_start_daily_avg
+        FROM (SELECT DATE(date_time) AS date,
+                     log_type,
+                     COUNT(*)        AS daily_count
+              FROM portfolio_tracker_schema.site_usage_log
+              GROUP BY date, log_type) log_daily_counts
         """
     ))
     summary = result.mappings().one_or_none()
@@ -177,3 +185,25 @@ async def account_metrics(db: AsyncSession = Depends(get_db)):
         )
 
     return AccountMetricsOut(**metrics)
+
+
+@router.get("/transaction-totals-summary", response_model=TransactionTotalsSummaryOut)
+async def account_metrics(db: AsyncSession = Depends(get_db)):
+    result = await db.execute(text(
+        """
+        SELECT DATE(MIN(date_time))                   AS start_date,
+               DATE(MAX(date_time))                   AS end_date,
+               SUM(cost) FILTER (WHERE type = 'BUY')  AS buy_total,
+               SUM(cost) FILTER (WHERE type = 'SELL') AS sell_total
+        FROM portfolio_tracker_schema.transaction
+        """
+    ))
+
+    metrics = result.mappings().one_or_none()
+    if metrics is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No transaction metrics found"
+        )
+
+    return TransactionTotalsSummaryOut(**metrics)
