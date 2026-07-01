@@ -25,6 +25,7 @@ import AdminDashboard from "./components/AdminDashboard.tsx";
 import AdminUserList from "./components/AdminUserList.tsx";
 import AdminResetPassword from "./components/AdminResetPassword.tsx";
 import Signup from "./components/Signup.tsx";
+import AdminSignup from "./components/AdminSignup.tsx";
 import {Clients} from "./components/Clients.tsx";
 
 export default function App() {
@@ -55,6 +56,7 @@ export default function App() {
                             <Route path="/admin/dashboard" element={<AdminDashboard/>}/>
                             <Route path="/admin/users" element={<AdminUserList/>}/>
                             <Route path="/admin/users/:userId/reset-password" element={<AdminResetPassword/>}/>
+                            <Route path="/admin/signup" element={<AdminSignup/>}/>
                         </Route>
 
                         {/* Protected investor and advisor routes */}

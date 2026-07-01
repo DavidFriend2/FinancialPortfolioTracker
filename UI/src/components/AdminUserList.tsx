@@ -58,6 +58,12 @@ export default function AdminUserList() {
                         <h3>Username</h3>
                         <h3>Email</h3>
                         <h3>Role</h3>
+                        <button
+                            id="register-admin"
+                            onClick={() => navigate("/admin/signup")}
+                        >
+                            Register Administrator
+                        </button>
                     </div>
                     <hr/>
                     {users.map((user, index) => (

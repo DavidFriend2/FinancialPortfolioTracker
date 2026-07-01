@@ -6,3 +6,9 @@
     gap: 1em;
     margin-bottom: 1em;
 }
+
+#register-admin {
+    grid-column: 4 / 6;
+    width: 60%;
+    margin-left: auto;
+}
