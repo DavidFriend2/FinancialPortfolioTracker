@@ -29,7 +29,7 @@ class LoginOut(BaseModel):
 class UserCreate(BaseModel):
     username: str
     email: EmailStr
-    password_hash: str
+    password: str
 
     @field_validator("username")
     @classmethod
@@ -54,15 +54,15 @@ class UserOut(BaseModel):
 
     model_config = {"from_attributes": True}
 
+
 class UserPasswordResetIn(BaseModel):
     new_password: str
 
 
 # ── Financial Advisor ──────────────────────────────────────────────────────────
 
-class FinancialAdvisorCreate(BaseModel):
+class FinancialAdvisorCreate(UserCreate):
     license_no: int
-    user_id: int
 
 
 class FinancialAdvisorOut(BaseModel):
@@ -75,10 +75,6 @@ class FinancialAdvisorOut(BaseModel):
 
 
 # ── Investor ───────────────────────────────────────────────────────────────────
-
-class InvestorCreate(BaseModel):
-    user_id: int
-    advisor_id: Optional[int] = None
 
 
 class InvestorUpdate(BaseModel):
@@ -217,9 +213,11 @@ class WatchListCreate(BaseModel):
     owner_id: int
     name: str
 
+
 class WatchListUpdate(BaseModel):
     owner_id: Optional[int] = None
     name: Optional[str] = None
+
 
 class WatchListOut(BaseModel):
     list_id: int
@@ -314,6 +312,7 @@ class SiteUsageSummaryOut(BaseModel):
     login_count: int
     page_visit_count: int
     session_start_count: int
+
 
 class AccountMetricsOut(BaseModel):
     admin_count: int
