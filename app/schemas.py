@@ -90,6 +90,10 @@ class InvestorOut(BaseModel):
     model_config = {"from_attributes": True}
 
 
+class InvestorAssign(BaseModel):
+    advisor_id: int
+
+
 # ── Portfolio ──────────────────────────────────────────────────────────────────
 
 class PortfolioCreate(BaseModel):
