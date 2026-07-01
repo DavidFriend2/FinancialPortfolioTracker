@@ -8,7 +8,7 @@ from app.database import get_db
 from app.schemas import (
     PortfolioCashSummaryOut,
     WatchesStockSummaryOut,
-    HistoricalStockPriceOut,
+    LatestHistoricalStockPriceOut,
     WatchListStockCountOut,
     SiteUsageSummaryOut,
     StockCountByExchangeOut,
@@ -49,7 +49,7 @@ async def watches_stock_summary(ticker_symbol: str, db: AsyncSession = Depends(g
     row = result.mappings().one()
     return WatchesStockSummaryOut(**row)
 
-@router.get("/historical-stock-price/{ticker_symbol}/latest", response_model=HistoricalStockPriceOut)
+@router.get("/historical-stock-price/{ticker_symbol}/latest", response_model=LatestHistoricalStockPriceOut)
 async def latest_price(ticker_symbol: str, db: AsyncSession = Depends(get_db)):
     result = await db.execute(text(
         """

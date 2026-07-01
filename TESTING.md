@@ -429,6 +429,50 @@ curl http://localhost:8000/reports/site-usage-summary
 
 ---
 
+### Performance
+
+```bash
+# Stock performance from first historical price to latest historical price
+curl http://localhost:8000/performance/stocks/AAPL
+
+# Portfolio performance using transactions, latest historical prices, and cash balance.
+# If portfolio 1 has no holdings in your seed, use any portfolio_id from /transactions.
+curl http://localhost:8000/performance/portfolios/1
+```
+
+
+#### External current stock prices
+
+The live current-price endpoint uses Alpha Vantage. To test it, create a free Alpha Vantage API key, then put it in a local `.env` file in the project root.
+
+Create or edit this file:
+
+```text
+FinancialPortfolioTracker/.env
+```
+
+Add this line and replace the placeholder with your real API key:
+
+```env
+ALPHA_VANTAGE_API_KEY=your_api_key_here
+```
+
+The `.env` file is listed in `.gitignore`, so your API key should stay local and should not be committed.
+
+After editing `.env`, restart the API server so the backend can read the new key:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Then test the live price endpoint:
+
+```bash
+curl http://localhost:8000/performance/stocks/AAPL/current-price
+```
+
+---
+
 ## 5. Troubleshooting
 
 | Symptom | Likely cause |

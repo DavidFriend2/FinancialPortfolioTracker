@@ -29,7 +29,7 @@ class LoginOut(BaseModel):
 class UserCreate(BaseModel):
     username: str
     email: EmailStr
-    password_hash: str
+    password: str
 
     @field_validator("username")
     @classmethod
@@ -54,15 +54,15 @@ class UserOut(BaseModel):
 
     model_config = {"from_attributes": True}
 
+
 class UserPasswordResetIn(BaseModel):
     new_password: str
 
 
 # ── Financial Advisor ──────────────────────────────────────────────────────────
 
-class FinancialAdvisorCreate(BaseModel):
+class FinancialAdvisorCreate(UserCreate):
     license_no: int
-    user_id: int
 
 
 class FinancialAdvisorOut(BaseModel):
@@ -75,10 +75,6 @@ class FinancialAdvisorOut(BaseModel):
 
 
 # ── Investor ───────────────────────────────────────────────────────────────────
-
-class InvestorCreate(BaseModel):
-    user_id: int
-    advisor_id: Optional[int] = None
 
 
 class InvestorUpdate(BaseModel):
@@ -221,9 +217,11 @@ class WatchListCreate(BaseModel):
     owner_id: int
     name: str
 
+
 class WatchListUpdate(BaseModel):
     owner_id: Optional[int] = None
     name: Optional[str] = None
+
 
 class WatchListOut(BaseModel):
     list_id: int
@@ -281,8 +279,10 @@ class WatchesStockSummaryOut(BaseModel):
     maximum_price: Decimal
 
 
-class HistoricalStockPriceOut(BaseModel):
+class LatestHistoricalStockPriceOut(BaseModel):
     current_price: Decimal
+    date_time: datetime
+    ticker_symbol: str
 
 
 class WatchListStockCountOut(BaseModel):
@@ -319,7 +319,51 @@ class SiteUsageSummaryOut(BaseModel):
     page_visit_count: int
     session_start_count: int
 
+
 class AccountMetricsOut(BaseModel):
     admin_count: int
     investor_count: int
     advisor_count: int
+
+
+# -- Performance -----------------------------------------------------------
+
+class StockPerformanceOut(BaseModel):
+    ticker_symbol: str
+    company_name: str
+    first_price: Decimal
+    first_price_date: datetime
+    latest_price: Decimal
+    latest_price_date: datetime
+    price_change: Decimal
+    percent_change: Decimal
+
+
+class HoldingPerformanceOut(BaseModel):
+    ticker_symbol: str
+    company_name: str
+    shares_owned: int
+    cost_basis: Decimal
+    latest_price: Decimal
+    current_value: Decimal
+    gain_loss: Decimal
+    percent_return: Decimal
+
+
+class PortfolioPerformanceOut(BaseModel):
+    portfolio_id: int
+    portfolio_name: str
+    cash_balance: Decimal
+    holdings_value: Decimal
+    total_value: Decimal
+    cost_basis: Decimal
+    gain_loss: Decimal
+    percent_return: Decimal
+    holdings: list[HoldingPerformanceOut]
+
+
+class CurrentStockPriceOut(BaseModel):
+    ticker_symbol: str
+    price: Decimal
+    source: str
+    fetched_at: datetime

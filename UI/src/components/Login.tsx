@@ -79,7 +79,10 @@ export default function Login() {
                     required
                 />
                 {error && <span className="error">{error}</span>}
-                <button type="submit">Log In</button>
+                <div>
+                    <button type="button" onClick={() => navigate("/signup")}>Sign Up</button>
+                    <button type="submit">Log In</button>
+                </div>
             </form>
         </div>
     );

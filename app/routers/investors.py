@@ -5,18 +5,19 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.schemas import InvestorCreate, InvestorUpdate, InvestorOut, InvestorAssign
+from app.routers.users import create_user
+from app.schemas import InvestorUpdate, InvestorOut, UserCreate, InvestorAssign
 
 router = APIRouter(prefix="/investors", tags=["Investors"])
 
 _INVESTOR_SELECT = """
-    SELECT i.user_id,
-           i.advisor_id,
-           u.username,
-           u.email
-    FROM portfolio_tracker_schema.investor i
-    JOIN portfolio_tracker_schema."user" u ON i.user_id = u.user_id
-"""
+                   SELECT i.user_id,
+                          i.advisor_id,
+                          u.username,
+                          u.email
+                   FROM portfolio_tracker_schema.investor i
+                            JOIN portfolio_tracker_schema."user" u ON i.user_id = u.user_id \
+                   """
 
 
 @router.get("", response_model=list[InvestorOut])
@@ -38,18 +39,22 @@ async def get_investor(user_id: int, db: AsyncSession = Depends(get_db)):
 
 
 @router.post("", response_model=InvestorOut, status_code=status.HTTP_201_CREATED)
-async def create_investor(payload: InvestorCreate, db: AsyncSession = Depends(get_db)):
-    await db.execute(
-        text("""
-            INSERT INTO portfolio_tracker_schema.investor (user_id, advisor_id)
-            VALUES (:user_id, :advisor_id)
-        """),
-        {"user_id": payload.user_id, "advisor_id": payload.advisor_id},
-    )
-    await db.commit()
+async def create_investor(payload: UserCreate, db: AsyncSession = Depends(get_db)):
+    try:
+        async with db.begin():
+            user_id = await create_user(payload, db)
+            await db.execute(text(
+                """
+                INSERT INTO portfolio_tracker_schema.investor (user_id)
+                VALUES (:user_id)
+                """
+            ), {"user_id": user_id})
+    except Exception as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+
     result = await db.execute(
         text(_INVESTOR_SELECT + " WHERE i.user_id = :id"),
-        {"id": payload.user_id},
+        {"id": user_id},
     )
     return result.mappings().one()
 
@@ -64,10 +69,10 @@ async def update_investor(user_id: int, payload: InvestorUpdate, db: AsyncSessio
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Investor not found")
     await db.execute(
         text("""
-            UPDATE portfolio_tracker_schema.investor
-            SET advisor_id = COALESCE(:advisor_id, advisor_id)
-            WHERE user_id = :id
-        """),
+             UPDATE portfolio_tracker_schema.investor
+             SET advisor_id = COALESCE(:advisor_id, advisor_id)
+             WHERE user_id = :id
+             """),
         {"id": user_id, "advisor_id": payload.advisor_id},
     )
     await db.commit()
@@ -89,11 +94,10 @@ async def delete_investor(user_id: int, db: AsyncSession = Depends(get_db)):
 
     await db.execute(
         text("""
-            DELETE FROM portfolio_tracker_schema.transaction
-            WHERE portfolio_id IN (
-                SELECT portfolio_id FROM portfolio_tracker_schema.portfolio WHERE owner_id = :id
-            )
-        """),
+             DELETE
+             FROM portfolio_tracker_schema.transaction
+             WHERE portfolio_id IN (SELECT portfolio_id FROM portfolio_tracker_schema.portfolio WHERE owner_id = :id)
+             """),
         {"id": user_id},
     )
     await db.execute(
