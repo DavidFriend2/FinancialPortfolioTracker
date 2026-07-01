@@ -11,13 +11,19 @@ h1, h2 {
 }
 
 #login-form > label {
-    margin-right: 1em;
+    margin-left: 1em;
 }
 
-#login-form > button {
+#login-form > div {
     grid-column: 1 / 3;
-    width: 25%;
-    margin: auto;
+    display: flex;
+    justify-content: center;
+    gap: 1em;
+    margin-top: 1em;
+}
+
+#login-form > div > button {
+    width: 25%
 }
 
 .error {

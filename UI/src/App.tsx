@@ -24,6 +24,7 @@ import SiteUsageLogger from "./components/SiteUsageLogger.tsx";
 import AdminDashboard from "./components/AdminDashboard.tsx";
 import AdminUserList from "./components/AdminUserList.tsx";
 import AdminResetPassword from "./components/AdminResetPassword.tsx";
+import Signup from "./components/Signup.tsx";
 
 export default function App() {
     return (
@@ -37,6 +38,7 @@ export default function App() {
                         <Route element={<PublicRoute/>}>
                             <Route path="/login" element={<Login/>}/>
                             <Route path="/db-connection" element={<DbConnectionStatus/>}/>
+                            <Route path="/signup" element={<Signup/>}/>
                         </Route>
 
                         {/* Protected routes for any role */}
@@ -64,20 +66,22 @@ export default function App() {
                             <Route path="/watchlists/:list_id" element={<UpdateWatchList/>}/>
                             <Route path="/watchlists/:list_id/stocks" element={<WatchListStock/>}/>
                             <Route path="/reports/watches-stock-summary/:ticker_symbol" element={<WatchListStock/>}/>
-                            <Route path="/reports/historical-stock-price/:ticker_symbol/latest" element={<WatchListStock/>}/>
+                            <Route path="/reports/historical-stock-price/:ticker_symbol/latest"
+                                   element={<WatchListStock/>}/>
                             <Route path="/reports/watchlists/:list_id/stock-count" element={<WatchListStock/>}/>
                         </Route>
 
                         {/* Protected investor routes */}
                         <Route element={<ProtectedRoute allowedRoles={["INVESTOR"]}/>}>
-                            <Route path="/CreatePortfolio" element={<CreatePortfolio/>} />
-                            <Route path="/UpdatePortfolio" element={<UpdatePortfolio/>} />
-                            <Route path="/Portfolio" element={<Portfolio/>} />
-                            <Route path="/portfolios" element={<Portfolio/>} />
-                            <Route path="/portfolios/investor/:owner_id" element={<Portfolio/>} />
-                            <Route path="/portfolios/:portfolio_id" element={<UpdatePortfolio/>} />
-                            <Route path="/transactions/portfolio/:portfolio_id" element={<PortfolioTransaction/>} />
-                            <Route path="/reports/historical-stock-price/:ticker_symbol/latest" element={<PortfolioTransaction/>}/>
+                            <Route path="/CreatePortfolio" element={<CreatePortfolio/>}/>
+                            <Route path="/UpdatePortfolio" element={<UpdatePortfolio/>}/>
+                            <Route path="/Portfolio" element={<Portfolio/>}/>
+                            <Route path="/portfolios" element={<Portfolio/>}/>
+                            <Route path="/portfolios/investor/:owner_id" element={<Portfolio/>}/>
+                            <Route path="/portfolios/:portfolio_id" element={<UpdatePortfolio/>}/>
+                            <Route path="/transactions/portfolio/:portfolio_id" element={<PortfolioTransaction/>}/>
+                            <Route path="/reports/historical-stock-price/:ticker_symbol/latest"
+                                   element={<PortfolioTransaction/>}/>
                         </Route>
                     </Routes>
                 </section>
