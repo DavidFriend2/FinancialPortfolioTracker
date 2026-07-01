@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import {useAuth} from "../context/AuthContext.tsx";
 import {useNavigate} from "react-router-dom";
 import {apiFetch} from "../util/ApiFetch.tsx";
+import "./WatchList.css";
 
 // Create the WatchList Type
 export type WatchList = {

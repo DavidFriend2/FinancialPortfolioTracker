@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
 from app.routers.users import create_user
-from app.schemas import InvestorUpdate, InvestorOut, UserCreate
+from app.schemas import InvestorUpdate, InvestorOut, UserCreate, InvestorAssign
 
 router = APIRouter(prefix="/investors", tags=["Investors"])
 
@@ -109,3 +109,45 @@ async def delete_investor(user_id: int, db: AsyncSession = Depends(get_db)):
         {"id": user_id},
     )
     await db.commit()
+
+
+@router.get("/username/{username}", response_model=InvestorOut)
+async def get_investor_by_username(username: str, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(text(
+        """
+        SELECT i.user_id, i.advisor_id, u.username, u.email
+        FROM portfolio_tracker_schema.investor i
+        JOIN portfolio_tracker_schema."user" u ON i.user_id = u.user_id
+        WHERE u.username = :username
+        """
+    ), {"username": username})
+    row = result.mappings().one_or_none()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Investor not found")
+    return InvestorOut(**row)
+
+
+@router.patch("/{user_id}/advisor")
+async def investor_assign(user_id: int, payload: InvestorAssign, db: AsyncSession = Depends(get_db)):
+    await db.execute(text(
+        """
+        UPDATE portfolio_tracker_schema.investor
+        SET advisor_id = :advisor_id
+        WHERE user_id = :user_id
+        """
+    ), {"user_id": user_id, "advisor_id": payload.advisor_id})
+    await db.commit()
+    return {"message": "Advisor assigned"}
+
+
+@router.delete("/{user_id}/advisor")
+async def unassign_advisor(user_id: int, db: AsyncSession = Depends(get_db)):
+    await db.execute(text(
+        """
+        UPDATE portfolio_tracker_schema.investor
+        SET advisor_id = NULL
+        WHERE user_id = :user_id
+        """
+    ), {"user_id": user_id})
+    await db.commit()
+    return {"message": "Advisor unassigned"}

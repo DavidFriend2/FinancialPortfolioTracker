@@ -1,0 +1,17 @@
+.clients-table-title {
+    display: grid;
+    grid-template-columns: 1fr 1fr 100px;
+    width: 600px;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0 auto 0.5em auto;
+}
+
+.clients-table-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 100px;
+    width: 600px;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0 auto 0.5em auto;
+}

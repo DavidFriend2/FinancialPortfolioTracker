@@ -25,6 +25,7 @@ import AdminDashboard from "./components/AdminDashboard.tsx";
 import AdminUserList from "./components/AdminUserList.tsx";
 import AdminResetPassword from "./components/AdminResetPassword.tsx";
 import Signup from "./components/Signup.tsx";
+import {Clients} from "./components/Clients.tsx";
 
 export default function App() {
     return (
@@ -69,6 +70,11 @@ export default function App() {
                             <Route path="/reports/historical-stock-price/:ticker_symbol/latest"
                                    element={<WatchListStock/>}/>
                             <Route path="/reports/watchlists/:list_id/stock-count" element={<WatchListStock/>}/>
+                        </Route>
+
+                        {/* Protected advisor routes */}
+                        <Route element={<ProtectedRoute allowedRoles={["ADVISOR"]}/>}>
+                            <Route path="/Clients" element={<Clients/>}/>
                         </Route>
 
                         {/* Protected investor routes */}
