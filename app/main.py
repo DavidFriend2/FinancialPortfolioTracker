@@ -9,6 +9,7 @@ from app.routers import (
     users,
     financial_advisors,
     investors,
+    performance,
     portfolios,
     reports,
     stocks,
@@ -33,6 +34,7 @@ app.include_router(login.router)
 app.include_router(users.router)
 app.include_router(financial_advisors.router)
 app.include_router(investors.router)
+app.include_router(performance.router)
 app.include_router(portfolios.router)
 app.include_router(reports.router)
 app.include_router(stocks.router)

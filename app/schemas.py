@@ -277,8 +277,10 @@ class WatchesStockSummaryOut(BaseModel):
     maximum_price: Decimal
 
 
-class HistoricalStockPriceOut(BaseModel):
+class LatestHistoricalStockPriceOut(BaseModel):
     current_price: Decimal
+    date_time: datetime
+    ticker_symbol: str
 
 
 class WatchListStockCountOut(BaseModel):
@@ -319,3 +321,46 @@ class AccountMetricsOut(BaseModel):
     admin_count: int
     investor_count: int
     advisor_count: int
+
+
+# -- Performance -----------------------------------------------------------
+
+class StockPerformanceOut(BaseModel):
+    ticker_symbol: str
+    company_name: str
+    first_price: Decimal
+    first_price_date: datetime
+    latest_price: Decimal
+    latest_price_date: datetime
+    price_change: Decimal
+    percent_change: Decimal
+
+
+class HoldingPerformanceOut(BaseModel):
+    ticker_symbol: str
+    company_name: str
+    shares_owned: int
+    cost_basis: Decimal
+    latest_price: Decimal
+    current_value: Decimal
+    gain_loss: Decimal
+    percent_return: Decimal
+
+
+class PortfolioPerformanceOut(BaseModel):
+    portfolio_id: int
+    portfolio_name: str
+    cash_balance: Decimal
+    holdings_value: Decimal
+    total_value: Decimal
+    cost_basis: Decimal
+    gain_loss: Decimal
+    percent_return: Decimal
+    holdings: list[HoldingPerformanceOut]
+
+
+class CurrentStockPriceOut(BaseModel):
+    ticker_symbol: str
+    price: Decimal
+    source: str
+    fetched_at: datetime
