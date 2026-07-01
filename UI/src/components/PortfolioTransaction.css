@@ -15,3 +15,17 @@
     gap: 0.5em;
     margin-bottom: 0.5em;
 }
+
+.portfolio-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.portfolio-stats h3 {
+    margin: 0;
+}
+
+.portfolio-stats hr {
+    margin: 0;
+}

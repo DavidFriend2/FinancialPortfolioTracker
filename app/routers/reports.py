@@ -14,7 +14,9 @@ from app.schemas import (
     StockCountByExchangeOut,
     StockPriceSummaryOut,
     TransactionSummaryOut,
-    AccountMetricsOut
+    AccountMetricsOut,
+    TotalClientCashBalancesOut,
+    TransactionStatsOut
 )
 
 router = APIRouter(prefix="/reports", tags=["Reports"])
@@ -61,7 +63,7 @@ async def latest_price(ticker_symbol: str, db: AsyncSession = Depends(get_db)):
         """
     ), {"ticker_symbol": ticker_symbol.upper()})
     row = result.mappings().one()
-    return HistoricalStockPriceOut(**row)
+    return LatestHistoricalStockPriceOut(**row)
 
 @router.get("/watchlists/{list_id}/stock-count", response_model=WatchListStockCountOut)
 async def watchlist_stock_count(list_id: int, db: AsyncSession = Depends(get_db)):
@@ -177,3 +179,90 @@ async def account_metrics(db: AsyncSession = Depends(get_db)):
         )
 
     return AccountMetricsOut(**metrics)
+
+
+@router.get("/{advisor_id}/total_client_cash_balances", response_model=TotalClientCashBalancesOut)
+async def total_client_cash_balances(
+    advisor_id: int,
+    db: AsyncSession = Depends(get_db),
+):
+    result = await db.execute(
+        text(
+            """
+            SELECT SUM(p.cash_balance) AS total_client_cash_balances
+            FROM portfolio_tracker_schema.portfolio p
+            JOIN portfolio_tracker_schema.investor i ON p.owner_id = i.user_id
+            WHERE i.advisor_id = :advisor_id
+            """
+        ),
+        {"advisor_id": advisor_id},
+    )
+
+    metrics = result.mappings().one_or_none()
+    if metrics is None or metrics["total_client_cash_balances"] is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No clients found"
+        )
+
+    return TotalClientCashBalancesOut(**metrics)
+
+
+@router.get("/portfolio/{portfolio_id}/buy-stats", response_model=TransactionStatsOut)
+async def portfolio_buy_stats(
+    portfolio_id: int,
+    db: AsyncSession = Depends(get_db),
+):
+    result = await db.execute(
+        text(
+            """
+            SELECT
+                MIN(t.cost) AS min_cost,
+                MAX(t.cost) AS max_cost,
+                AVG(t.cost) AS avg_cost,
+                SUM(t.cost) AS sum_cost
+            FROM portfolio_tracker_schema.transaction t
+            WHERE t.portfolio_id = :portfolio_id AND t.type = 'BUY'
+            """
+        ),
+        {"portfolio_id": portfolio_id},
+    )
+
+    metrics = result.mappings().one_or_none()
+    if metrics is None or metrics["sum_cost"] is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No buy transactions found"
+        )
+
+    return TransactionStatsOut(**metrics)
+
+
+@router.get("/portfolio/{portfolio_id}/sell-stats", response_model=TransactionStatsOut)
+async def portfolio_sell_stats(
+    portfolio_id: int,
+    db: AsyncSession = Depends(get_db),
+):
+    result = await db.execute(
+        text(
+            """
+            SELECT
+                MIN(t.cost) AS min_cost,
+                MAX(t.cost) AS max_cost,
+                AVG(t.cost) AS avg_cost,
+                SUM(t.cost) AS sum_cost
+            FROM portfolio_tracker_schema.transaction t
+            WHERE t.portfolio_id = :portfolio_id AND t.type = 'SELL'
+            """
+        ),
+        {"portfolio_id": portfolio_id},
+    )
+
+    metrics = result.mappings().one_or_none()
+    if metrics is None or metrics["sum_cost"] is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No sell transactions found"
+        )
+
+    return TransactionStatsOut(**metrics)
