@@ -315,15 +315,22 @@ class StockCountByExchangeOut(BaseModel):
 class SiteUsageSummaryOut(BaseModel):
     start_date: date
     end_date: date
-    login_count: int
-    page_visit_count: int
-    session_start_count: int
+    login_daily_avg: float
+    page_visit_daily_avg: float
+    session_start_daily_avg: float
 
 
 class AccountMetricsOut(BaseModel):
     admin_count: int
     investor_count: int
     advisor_count: int
+
+
+class TransactionTotalsSummaryOut(BaseModel):
+    start_date: date
+    end_date: date
+    buy_total: float
+    sell_total: float
 
 
 # -- Performance -----------------------------------------------------------
