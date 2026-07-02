@@ -14,13 +14,10 @@ from app.schemas import (
     StockCountByExchangeOut,
     StockPriceSummaryOut,
     TransactionSummaryOut,
-<<<<<<< HEAD
     AccountMetricsOut,
     TotalClientCashBalancesOut,
     TransactionStatsOut
-=======
-    AccountMetricsOut, TransactionTotalsSummaryOut
->>>>>>> 8b84e718caa16f4e78774e86a0effff1a1cdb66e
+    TransactionTotalsSummaryOut
 )
 
 router = APIRouter(prefix="/reports", tags=["Reports"])
