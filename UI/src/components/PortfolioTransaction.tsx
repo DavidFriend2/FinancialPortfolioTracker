@@ -28,6 +28,11 @@ export type TransactionStats = {
     sum_cost: number;
 }
 
+// Number of total Transactions in a portfolio
+export type TransactionCount = {
+    transaction_count: number;
+}
+
 export function PortfolioTransaction() {
     // Transaction consts
     const [cost, setCost] = useState("");
@@ -41,6 +46,7 @@ export function PortfolioTransaction() {
     const [latestPrices, setLatestPrices] = useState<Record<string, HistoricalStockPriceOut>>({});
     const [buyStats, setBuyStats] = useState<TransactionStats | null>(null);
     const [sellStats, setSellStats] = useState<TransactionStats | null>(null);
+    const [totalCount, setTotalCount] = useState<TransactionCount | null>(null);
     const [error, setError] = useState("");
 
     // Allow navigation
@@ -83,9 +89,21 @@ export function PortfolioTransaction() {
             }
         }
 
+        // Load total transaction count for this portfolio
+        async function loadTotalCount() {
+            try {
+                const response = await apiFetch<TransactionCount>(`/reports/portfolio/${portfolio_id}/transaction-count`);
+                setTotalCount(response);
+            }
+            catch (err: unknown) {
+                setTotalCount(null);
+            }
+        }
+
         loadTransactions();
         loadBuyStats();
         loadSellStats();
+        loadTotalCount();
     }, [portfolio_id]);
 
     // Load current stock prices
@@ -164,8 +182,20 @@ export function PortfolioTransaction() {
                 }
             }
 
+            // Load total transaction count for this portfolio
+            async function loadTotalCount() {
+                try {
+                    const response = await apiFetch<TransactionCount>(`/reports/portfolio/${portfolio_id}/transaction-count`);
+                    setTotalCount(response);
+                }
+                catch (err: unknown) {
+                    setTotalCount(null);
+                }
+            }
+
             loadBuyStats();
             loadSellStats();
+            loadTotalCount();
 
             // reset values
             setTicker("");
@@ -214,13 +244,25 @@ export function PortfolioTransaction() {
                 }
             }
 
+            // Load total transaction count for this portfolio
+            async function loadTotalCount() {
+                try {
+                    const response = await apiFetch<TransactionCount>(`/reports/portfolio/${portfolio_id}/transaction-count`);
+                    setTotalCount(response);
+                }
+                catch (err: unknown) {
+                    setTotalCount(null);
+                }
+            }
+
             loadBuyStats();
             loadSellStats();
+            loadTotalCount();
     };
 
     return (
         <div className="page-content">
-            <h2>Transactions</h2>
+            {totalCount && <h2>Total Transactions: {totalCount.transaction_count}</h2>}
             <hr/>
             {error && <span className="error">{error}</span>}
             {buyStats && (
