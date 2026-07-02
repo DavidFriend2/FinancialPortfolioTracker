@@ -3,6 +3,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
+from datetime import date
 
 from app.database import get_db
 from app.schemas import (
@@ -162,7 +163,13 @@ async def site_usage_summary(db: AsyncSession = Depends(get_db)):
             detail="No site usage logs found"
         )
 
-    return SiteUsageSummaryOut(**summary)
+    return SiteUsageSummaryOut(
+        start_date=summary.get('start_date') or date.today(),
+        end_date=summary.get('end_date') or date.today(),
+        login_daily_avg=summary.get('login_daily_avg') or 0,
+        page_visit_daily_avg=summary.get('page_visit_daily_avg') or 0,
+        session_start_daily_avg=summary.get('session_start_daily_avg') or 0
+    )
 
 
 @router.get("/account-metrics", response_model=AccountMetricsOut)
@@ -187,20 +194,24 @@ async def account_metrics(db: AsyncSession = Depends(get_db)):
             detail="No account metrics found"
         )
 
-    return AccountMetricsOut(**metrics)
+    return AccountMetricsOut(
+        admin_count=metrics.get('admin_count') or 0,
+        investor_count=metrics.get('investor_count') or 0,
+        advisor_count=metrics.get('advisor_count') or 0
+    )
 
 
 @router.get("/{advisor_id}/total_client_cash_balances", response_model=TotalClientCashBalancesOut)
 async def total_client_cash_balances(
-    advisor_id: int,
-    db: AsyncSession = Depends(get_db),
+        advisor_id: int,
+        db: AsyncSession = Depends(get_db),
 ):
     result = await db.execute(
         text(
             """
             SELECT SUM(p.cash_balance) AS total_client_cash_balances
             FROM portfolio_tracker_schema.portfolio p
-            JOIN portfolio_tracker_schema.investor i ON p.owner_id = i.user_id
+                     JOIN portfolio_tracker_schema.investor i ON p.owner_id = i.user_id
             WHERE i.advisor_id = :advisor_id
             """
         ),
@@ -219,19 +230,19 @@ async def total_client_cash_balances(
 
 @router.get("/portfolio/{portfolio_id}/buy-stats", response_model=TransactionStatsOut)
 async def portfolio_buy_stats(
-    portfolio_id: int,
-    db: AsyncSession = Depends(get_db),
+        portfolio_id: int,
+        db: AsyncSession = Depends(get_db),
 ):
     result = await db.execute(
         text(
             """
-            SELECT
-                MIN(t.cost) AS min_cost,
-                MAX(t.cost) AS max_cost,
-                AVG(t.cost) AS avg_cost,
-                SUM(t.cost) AS sum_cost
+            SELECT MIN(t.cost) AS min_cost,
+                   MAX(t.cost) AS max_cost,
+                   AVG(t.cost) AS avg_cost,
+                   SUM(t.cost) AS sum_cost
             FROM portfolio_tracker_schema.transaction t
-            WHERE t.portfolio_id = :portfolio_id AND t.type = 'BUY'
+            WHERE t.portfolio_id = :portfolio_id
+              AND t.type = 'BUY'
             """
         ),
         {"portfolio_id": portfolio_id},
@@ -249,19 +260,19 @@ async def portfolio_buy_stats(
 
 @router.get("/portfolio/{portfolio_id}/sell-stats", response_model=TransactionStatsOut)
 async def portfolio_sell_stats(
-    portfolio_id: int,
-    db: AsyncSession = Depends(get_db),
+        portfolio_id: int,
+        db: AsyncSession = Depends(get_db),
 ):
     result = await db.execute(
         text(
             """
-            SELECT
-                MIN(t.cost) AS min_cost,
-                MAX(t.cost) AS max_cost,
-                AVG(t.cost) AS avg_cost,
-                SUM(t.cost) AS sum_cost
+            SELECT MIN(t.cost) AS min_cost,
+                   MAX(t.cost) AS max_cost,
+                   AVG(t.cost) AS avg_cost,
+                   SUM(t.cost) AS sum_cost
             FROM portfolio_tracker_schema.transaction t
-            WHERE t.portfolio_id = :portfolio_id AND t.type = 'SELL'
+            WHERE t.portfolio_id = :portfolio_id
+              AND t.type = 'SELL'
             """
         ),
         {"portfolio_id": portfolio_id},
@@ -276,7 +287,7 @@ async def portfolio_sell_stats(
 
     return TransactionStatsOut(**metrics)
 
-    
+
 @router.get("/transaction-totals-summary", response_model=TransactionTotalsSummaryOut)
 async def account_metrics(db: AsyncSession = Depends(get_db)):
     result = await db.execute(text(
@@ -296,4 +307,9 @@ async def account_metrics(db: AsyncSession = Depends(get_db)):
             detail="No transaction metrics found"
         )
 
-    return TransactionTotalsSummaryOut(**metrics)
+    return TransactionTotalsSummaryOut(
+        start_date=metrics.get('start_date') or date.today(),
+        end_date=metrics.get('end_date') or date.today(),
+        buy_total=metrics.get('buy_total') or 0,
+        sell_total=metrics.get('sell_total') or 0
+    )
