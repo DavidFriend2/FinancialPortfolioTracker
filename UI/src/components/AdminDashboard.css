@@ -17,3 +17,7 @@ hr {
     margin: 2em auto 2em auto;
     row-gap: 0.5em;
 }
+
+#dashboard-metrics > #transaction-summary {
+    grid-template-columns: 1fr 1fr;
+}
