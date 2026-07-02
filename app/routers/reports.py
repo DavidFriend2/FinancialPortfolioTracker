@@ -16,7 +16,7 @@ from app.schemas import (
     TransactionSummaryOut,
     AccountMetricsOut,
     TotalClientCashBalancesOut,
-    TransactionStatsOut
+    TransactionStatsOut,
     TransactionTotalsSummaryOut
 )
 
