@@ -275,6 +275,8 @@ async def portfolio_sell_stats(
         )
 
     return TransactionStatsOut(**metrics)
+
+    
 @router.get("/transaction-totals-summary", response_model=TransactionTotalsSummaryOut)
 async def account_metrics(db: AsyncSession = Depends(get_db)):
     result = await db.execute(text(
