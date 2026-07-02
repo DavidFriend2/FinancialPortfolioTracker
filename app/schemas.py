@@ -337,6 +337,10 @@ class TransactionStatsOut(BaseModel):
     sum_cost: Decimal
 
     
+class TransactionCountOut(BaseModel):
+    transaction_count: int
+
+
 class TransactionTotalsSummaryOut(BaseModel):
     start_date: date
     end_date: date

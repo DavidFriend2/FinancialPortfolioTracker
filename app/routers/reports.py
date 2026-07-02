@@ -18,6 +18,7 @@ from app.schemas import (
     AccountMetricsOut,
     TotalClientCashBalancesOut,
     TransactionStatsOut,
+    TransactionCountOut,
     TransactionTotalsSummaryOut
 )
 
@@ -286,6 +287,26 @@ async def portfolio_sell_stats(
         )
 
     return TransactionStatsOut(**metrics)
+
+
+@router.get("/portfolio/{portfolio_id}/transaction-count", response_model=TransactionCountOut)
+async def portfolio_transaction_count(
+    portfolio_id: int,
+    db: AsyncSession = Depends(get_db),
+):
+    result = await db.execute(
+        text(
+            """
+            SELECT COUNT(*) AS transaction_count
+            FROM portfolio_tracker_schema.transaction t
+            WHERE t.portfolio_id = :portfolio_id
+            """
+        ),
+        {"portfolio_id": portfolio_id},
+    )
+
+    metrics = result.mappings().one()
+    return TransactionCountOut(**metrics)
 
 
 @router.get("/transaction-totals-summary", response_model=TransactionTotalsSummaryOut)
