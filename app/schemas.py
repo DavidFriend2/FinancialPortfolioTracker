@@ -326,6 +326,17 @@ class AccountMetricsOut(BaseModel):
     advisor_count: int
 
 
+class TotalClientCashBalancesOut(BaseModel):
+    total_client_cash_balances: Decimal
+
+
+class TransactionStatsOut(BaseModel):
+    min_cost: Decimal
+    max_cost: Decimal
+    avg_cost: Decimal
+    sum_cost: Decimal
+
+    
 class TransactionTotalsSummaryOut(BaseModel):
     start_date: date
     end_date: date

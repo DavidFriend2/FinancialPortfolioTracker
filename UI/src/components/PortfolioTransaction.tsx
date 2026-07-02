@@ -20,6 +20,14 @@ export type HistoricalStockPriceOut = {
     current_price: number;
 }
 
+// Aggregate stats for a portfolio's transactions
+export type TransactionStats = {
+    min_cost: number;
+    max_cost: number;
+    avg_cost: number;
+    sum_cost: number;
+}
+
 export function PortfolioTransaction() {
     // Transaction consts
     const [cost, setCost] = useState("");
@@ -31,6 +39,8 @@ export function PortfolioTransaction() {
     // Transaction state and error consts
     const [transactions, setTransactions] = useState<PortfolioTransaction[]>([]);
     const [latestPrices, setLatestPrices] = useState<Record<string, HistoricalStockPriceOut>>({});
+    const [buyStats, setBuyStats] = useState<TransactionStats | null>(null);
+    const [sellStats, setSellStats] = useState<TransactionStats | null>(null);
     const [error, setError] = useState("");
 
     // Allow navigation
@@ -50,10 +60,34 @@ export function PortfolioTransaction() {
                 setError(err instanceof Error ? err.message : "Could not load transactions");
             }
         }
+
+        // Load aggregate stats for this portfolio's buys
+        async function loadBuyStats() {
+            try {
+                const response = await apiFetch<TransactionStats>(`/reports/portfolio/${portfolio_id}/buy-stats`);
+                setBuyStats(response);
+            }
+            catch (err: unknown) {
+                setBuyStats(null);
+            }
+        }
+
+        // Load aggregate stats for this portfolio's sells
+        async function loadSellStats() {
+            try {
+                const response = await apiFetch<TransactionStats>(`/reports/portfolio/${portfolio_id}/sell-stats`);
+                setSellStats(response);
+            }
+            catch (err: unknown) {
+                setSellStats(null);
+            }
+        }
+
         loadTransactions();
+        loadBuyStats();
+        loadSellStats();
     }, [portfolio_id]);
 
-    
     // Load current stock prices
     useEffect(() => {
         async function loadLatestPrices() {
@@ -73,21 +107,65 @@ export function PortfolioTransaction() {
         }
     }, [transactions]);
 
+    // Fetch current price for whatever ticker is being typed
+    useEffect(() => {
+        async function loadPriceForTypedTicker() {
+            if (!ticker) {
+                return;
+            }
+            try {
+                const response = await apiFetch<HistoricalStockPriceOut>(`/reports/historical-stock-price/${ticker.toUpperCase()}/latest`);
+                setLatestPrices(prev => ({ ...prev, [ticker.toUpperCase()]: response }));
+            }
+            catch (err: unknown) {
+                console.log(err);
+            }
+        }
+        loadPriceForTypedTicker();
+    }, [ticker]);
+
     // Add Transaction to portfolio
     const handleAdd = async () => {
         try {
             await apiFetch<void>(`/transactions`, {
                 method: "POST",
                 body: JSON.stringify({ 
-                    cost: parseFloat(cost),
+                    cost: latestPrices[ticker.toUpperCase()] 
+                        ? latestPrices[ticker.toUpperCase()].current_price * parseInt(shares_qty)
+                        : undefined,
                     shares_qty: parseInt(shares_qty),
                     type: type,
                     portfolio_id: portfolio_id,
                     ticker_symbol: ticker.toUpperCase()
                 }),
             });
+
             const response = await apiFetch<PortfolioTransaction[]>(`/transactions/portfolio/${portfolio_id}`);
             setTransactions(response);
+
+            // Reload aggregate stats for this portfolio
+            async function loadBuyStats() {
+                try {
+                    const response = await apiFetch<TransactionStats>(`/reports/portfolio/${portfolio_id}/buy-stats`);
+                    setBuyStats(response);
+                }
+                catch (err: unknown) {
+                    setBuyStats(null);
+                }
+            }
+
+            async function loadSellStats() {
+                try {
+                    const response = await apiFetch<TransactionStats>(`/reports/portfolio/${portfolio_id}/sell-stats`);
+                    setSellStats(response);
+                }
+                catch (err: unknown) {
+                    setSellStats(null);
+                }
+            }
+
+            loadBuyStats();
+            loadSellStats();
 
             // reset values
             setTicker("");
@@ -104,10 +182,40 @@ export function PortfolioTransaction() {
     const handleDelete = async (transaction_id: number) => {
         const confirmed = window.confirm(`Remove ${transaction_id} from portfolio?`);
         if (confirmed) {
-            await apiFetch<void>(`/transactions/${transaction_id}`, 
-                { method: "DELETE" });
-            setTransactions(prev => prev.filter(s => s.transaction_id !== transaction_id));
+            try {
+                await apiFetch<void>(`/transactions/${transaction_id}`, 
+                    { method: "DELETE" });
+                setTransactions(prev => prev.filter(s => s.transaction_id !== transaction_id));
+            }
+            catch (err: unknown) {
+                setError(err instanceof Error ? err.message : "Could not delete transaction");
+                return;
+            }
         }
+
+        // Reload aggregate stats for this portfolio
+            async function loadBuyStats() {
+                try {
+                    const response = await apiFetch<TransactionStats>(`/reports/portfolio/${portfolio_id}/buy-stats`);
+                    setBuyStats(response);
+                }
+                catch (err: unknown) {
+                    setBuyStats(null);
+                }
+            }
+
+            async function loadSellStats() {
+                try {
+                    const response = await apiFetch<TransactionStats>(`/reports/portfolio/${portfolio_id}/sell-stats`);
+                    setSellStats(response);
+                }
+                catch (err: unknown) {
+                    setSellStats(null);
+                }
+            }
+
+            loadBuyStats();
+            loadSellStats();
     };
 
     return (
@@ -115,17 +223,40 @@ export function PortfolioTransaction() {
             <h2>Transactions</h2>
             <hr/>
             {error && <span className="error">{error}</span>}
+            {buyStats && (
+                <div className="portfolio-stats">
+                    <h3>Buy Statistics</h3>
+                    <hr/>
+                    <div>Min Cost: ${Number(buyStats.min_cost).toFixed(2)}</div>
+                    <div>Max Cost: ${Number(buyStats.max_cost).toFixed(2)}</div>
+                    <div>Avg Cost: ${Number(buyStats.avg_cost).toFixed(2)}</div>
+                    <div>Sum Cost: ${Number(buyStats.sum_cost).toFixed(2)}</div>
+                </div>
+            )}
+            {sellStats && (
+                <div className="portfolio-stats">
+                    <h3>Sell Statistics</h3>
+                    <hr/>
+                    <div>Min Cost: ${Number(sellStats.min_cost).toFixed(2)}</div>
+                    <div>Max Cost: ${Number(sellStats.max_cost).toFixed(2)}</div>
+                    <div>Avg Cost: ${Number(sellStats.avg_cost).toFixed(2)}</div>
+                    <div>Sum Cost: ${Number(sellStats.sum_cost).toFixed(2)}</div>
+                </div>
+            )}
+            <hr/>
             {
                 <div id="transaction-table">
+                    <h3>Manage Transaction</h3>
+                    <hr/>
                     <div className="transaction-row">
                         <label htmlFor="cost">Cost</label>
                         <input
                             id="cost"
                             type="text"
-                            value={cost}
-                            onChange={(e) => setCost(e.target.value)}
-                            placeholder="Enter Cost"
-                            required
+                            value={latestPrices[ticker.toUpperCase()] ? 
+                                Number(latestPrices[ticker.toUpperCase()].current_price).toFixed(2) : ""}
+                            readOnly
+                            placeholder="Current Price (Automatic)"
                         />
                         <label htmlFor="type">Type</label>
                         <select value={type} onChange={(e) => setType(e.target.value)}>
@@ -154,6 +285,8 @@ export function PortfolioTransaction() {
                     </div>
                     <button onClick={handleAdd}>Add Transaction</button>
                     <hr/>
+                    <h3>Transactions</h3>
+                    <hr/>
                     <div className="transaction-display">
                         <h3>Transaction ID</h3>
                         <h3>Cost</h3>
@@ -170,7 +303,7 @@ export function PortfolioTransaction() {
                         return(
                             <div className="transaction-display" key={index}>
                                 <div>{transaction.transaction_id}</div>
-                                {latest && <div>Current Price: ${Number(latest.current_price).toFixed(2)}</div>}
+                                {latest && <div>Current Price: ${Number(latest.current_price * transaction.shares_qty).toFixed(2)}</div>}
                                 <div>{transaction.type}</div>
                                 <div>{transaction.date_time}</div>
                                 <div>{transaction.shares_qty}</div>

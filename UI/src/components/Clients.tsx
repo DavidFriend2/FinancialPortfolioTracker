@@ -12,12 +12,18 @@ export type Client = {
     username: string,
 }
 
+// Get total cash balance of Clients
+type TotalClientCashBalances = {
+    total_client_cash_balances: number,
+}
+
 export function Clients() {
     // Set user from authentication
     const { userId } = useAuth();
 
     // Set client consts
     const [clients, setClients] = useState<Client[]>([]);
+    const [totalCashBalance, setTotalCashBalance] = useState<number | null>(null);
     const [username, setUsername] = useState("");
     const [error, setError] = useState("");
 
@@ -34,7 +40,20 @@ export function Clients() {
             }
         }
 
+        async function loadTotalCashBalance() {
+            try {
+                const balanceResponse = await apiFetch<TotalClientCashBalances>(
+                    `/reports/${userId}/total_client_cash_balances`
+                );
+                setTotalCashBalance(balanceResponse.total_client_cash_balances);
+            }
+            catch (err: unknown) {
+                setTotalCashBalance(0);
+            }
+        }
+
         loadClients();
+        loadTotalCashBalance();
     }, [userId]);
 
     // Assign a client to an investor
@@ -58,6 +77,17 @@ export function Clients() {
             const clientResponse = await apiFetch<Client[]>(`/financial-advisors/${userId}/clients`);
             setClients(clientResponse);
             setUsername("");
+
+            // Refresh total client amount
+            try {
+                const balanceResponse = await apiFetch<TotalClientCashBalances>(
+                    `/reports/${userId}/total_client_cash_balances`
+                );
+                setTotalCashBalance(balanceResponse.total_client_cash_balances);
+            }
+            catch (err: unknown) {
+                setTotalCashBalance(0);
+            }
         } 
         catch (err: unknown) {
             setError(err instanceof Error ? err.message : "Could not assign client");
@@ -68,8 +98,25 @@ export function Clients() {
     const handleUnassign = async (investor_id: number) => {
         const confirmed = window.confirm(`Unassign client ${investor_id}?`);
         if (confirmed) {
-            await apiFetch<void>(`/investors/${investor_id}/advisor`, { method: "DELETE" });
-            setClients(prev => prev.filter(c => c.user_id !== investor_id));
+            try {
+                await apiFetch<void>(`/investors/${investor_id}/advisor`, { method: "DELETE" });
+                setClients(prev => prev.filter(c => c.user_id !== investor_id));
+            }
+            catch (err: unknown) {
+                setError(err instanceof Error ? err.message : "Could not unassign client");
+                return;
+            }
+        }
+
+        // Refresh total client amount
+        try {
+            const balanceResponse = await apiFetch<TotalClientCashBalances>(
+                `/reports/${userId}/total_client_cash_balances`
+            );
+            setTotalCashBalance(balanceResponse.total_client_cash_balances);
+        }
+        catch (err: unknown) {
+            setTotalCashBalance(0);
         }
     };
 
@@ -78,6 +125,14 @@ export function Clients() {
             <h2>Clients</h2>
             <hr/>
             {error && <span className="error">{error}</span>}
+            <div id="clients-summary">
+                <h3>Total Client Cash Balance:{" "}
+                    {totalCashBalance !== null
+                        ? totalCashBalance.toLocaleString(undefined, { style: "currency", currency: "USD" })
+                        : "Loading..."}
+                </h3>
+            </div>
+            <hr/>
             <div id="clients-table">
                 <div>
                     <input
